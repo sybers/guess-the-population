@@ -18,8 +18,3 @@ const play = () => router.push('/play')
     </div>
   </div>
 </template>
-
-<route lang="yaml">
-meta:
-  layout: home
-</route>

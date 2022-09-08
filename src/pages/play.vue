@@ -3,45 +3,43 @@ import { computed } from 'vue'
 const game = useGameStore()
 
 const flagURL = computed(() => new URL(`../../export/${game.currentCountry.flag}`, import.meta.url))
+
+game.start(5)
 </script>
 
 <template>
   <div v-if="game.state === 'not_started'">
-    Game not started, start game ?
-    <br>
-    <button @click="game.start(2)">
-      Start game
-    </button>
+    Starting game...
   </div>
   <div v-else-if="game.state === 'playing'">
     <div>
+      <img max-w-sm mx-auto my-4 rounded-md :src="flagURL" alt="Country flag">
       <h1 text-lg>
-        What's the population of the following country?
+        What's the population of...
       </h1>
       <h2 text-2xl font-bold>
         {{ game.currentCountry.name }}
       </h2>
-      <img max-w-sm mx-auto my-4 :src="flagURL" alt="Country flag">
       <template v-if="!game.currentRoundCompleted">
-        <input v-model="game.currentGuess" placeholder="Enter your guess" type="number">
+        <GSmartNumberInput v-model="game.currentGuess" autofocus w-xl placeholder="Type in a number (e.g. 12k, 48M, 1.2B)" @keyup.enter="game.completeRound" />
         <br>
-        <button @click="game.completeRound">
+        <GButton :disabled="!game.isCurrentGuessValid" @click="game.completeRound">
           Validate answer
-        </button>
+        </GButton>
       </template>
       <template v-else>
-        Your answer: {{ game.currentGuess.toLocaleString() }}<br>
+        Your answer: {{ game.currentGuessAsNumber.toLocaleString() }}<br>
         Correct answer: {{ game.currentCountry.population.toLocaleString() }}<br>
-        <template v-if="game.currentGuess === game.currentCountry.population">
+        <template v-if="game.currentGuessAsNumber === game.currentCountry.population">
           Wow ! this is the perfect answer !
         </template>
         <template v-else>
           points: {{ game.currentRoundPoints }}
         </template>
         <br>
-        <button @click="game.nextRound">
+        <GButton @click="game.nextRound">
           Next round
-        </button>
+        </GButton>
       </template>
     </div>
   </div>
@@ -51,8 +49,3 @@ const flagURL = computed(() => new URL(`../../export/${game.currentCountry.flag}
     You scored: {{ game.score }}
   </div>
 </template>
-
-<route lang="yaml">
-meta:
-  layout: home
-</route>
