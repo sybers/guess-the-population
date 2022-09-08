@@ -1,6 +1,8 @@
 import { acceptHMRUpdate, defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 import countriesJSON from '../../export/countries.json'
+import { parseCompactNumber } from '~/lib/compact-numbers'
+import { calculateScore, percentageToAnswer } from '~/lib/score'
 
 type GameState = 'not_started' | 'playing' | 'finished'
 
@@ -18,16 +20,6 @@ interface GameRound {
   points: number
 }
 
-function calculateRoundPoints(percentageToAnswer: number): number {
-  if (percentageToAnswer < 5)
-    return 5000
-
-  if (percentageToAnswer > 100)
-    return 0
-
-  return Math.abs(Math.round(5000 - (5000 * percentageToAnswer) / 100))
-}
-
 export const useGameStore = defineStore('game', () => {
   const previousRounds = ref<GameRound[]>([])
   const numberofRounds = ref(1)
@@ -42,12 +34,16 @@ export const useGameStore = defineStore('game', () => {
   const currentCountryIndex = ref(0)
   const currentCountry = computed(() => countriesNotInPreviousRounds.value[currentCountryIndex.value])
 
-  const currentGuess = ref(0)
-  const currentGuessDistanceToAnswer = computed(() => Math.abs(100 - (currentGuess.value / currentCountry.value.population * 100)))
-  const currentRoundPoints = computed(() => calculateRoundPoints(currentGuessDistanceToAnswer.value))
+  const currentGuess = ref('')
+  const currentGuessAsNumber = computed(() => parseCompactNumber(currentGuess.value))
+  const isCurrentGuessValid = computed(() => !isNaN(currentGuessAsNumber.value))
+  const currentGuessDistanceToAnswer = computed(() => percentageToAnswer(currentCountry.value.population, currentGuessAsNumber.value))
+  const currentRoundPoints = computed(() => calculateScore(currentCountry.value.population, currentGuessAsNumber.value))
 
   const currentRoundCompleted = ref(false)
   const completeRound = () => {
+    if (!isCurrentGuessValid.value)
+      return
     currentRoundCompleted.value = true
   }
 
@@ -59,11 +55,12 @@ export const useGameStore = defineStore('game', () => {
     else {
       previousRounds.value.push({
         country: currentCountry.value,
-        guess: currentGuess.value,
+        guess: currentGuessAsNumber.value,
         distanceToAnswer: currentGuessDistanceToAnswer.value,
-        points: calculateRoundPoints(currentGuessDistanceToAnswer.value),
+        points: currentRoundPoints.value,
       })
 
+      currentGuess.value = ''
       currentRoundCompleted.value = false
       currentCountryIndex.value = selectRandomCountry()
     }
@@ -73,7 +70,7 @@ export const useGameStore = defineStore('game', () => {
     numberofRounds.value = numberOfRounds
     state.value = 'playing'
 
-    nextRound()
+    currentCountryIndex.value = selectRandomCountry()
   }
 
   return {
@@ -83,6 +80,8 @@ export const useGameStore = defineStore('game', () => {
     previousRounds,
     numberofRounds,
     currentGuess,
+    currentGuessAsNumber,
+    isCurrentGuessValid,
     currentGuessDistanceToAnswer,
     currentRoundCompleted,
 
