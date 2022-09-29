@@ -1,6 +1,6 @@
 <script setup lang="ts">
-const router = useRouter()
-const play = () => router.push('/play')
+const router = useRouter();
+const play = () => router.push('/play');
 </script>
 
 <template>

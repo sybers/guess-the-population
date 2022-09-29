@@ -163,6 +163,8 @@ declare global {
   const useFocusWithin: typeof import('@vueuse/core')['useFocusWithin']
   const useFps: typeof import('@vueuse/core')['useFps']
   const useFullscreen: typeof import('@vueuse/core')['useFullscreen']
+  const useGameHistoryStore: typeof import('./store/gameHistory')['useGameHistoryStore']
+  const useGameRoundStore: typeof import('./store/gameRound')['useGameRoundStore']
   const useGameStore: typeof import('./store/game')['useGameStore']
   const useGamepad: typeof import('@vueuse/core')['useGamepad']
   const useGeolocation: typeof import('@vueuse/core')['useGeolocation']
@@ -436,6 +438,8 @@ declare module '@vue/runtime-core' {
     readonly useFocusWithin: UnwrapRef<typeof import('@vueuse/core')['useFocusWithin']>
     readonly useFps: UnwrapRef<typeof import('@vueuse/core')['useFps']>
     readonly useFullscreen: UnwrapRef<typeof import('@vueuse/core')['useFullscreen']>
+    readonly useGameHistoryStore: UnwrapRef<typeof import('./store/gameHistory')['useGameHistoryStore']>
+    readonly useGameRoundStore: UnwrapRef<typeof import('./store/gameRound')['useGameRoundStore']>
     readonly useGameStore: UnwrapRef<typeof import('./store/game')['useGameStore']>
     readonly useGamepad: UnwrapRef<typeof import('@vueuse/core')['useGamepad']>
     readonly useGeolocation: UnwrapRef<typeof import('@vueuse/core')['useGeolocation']>

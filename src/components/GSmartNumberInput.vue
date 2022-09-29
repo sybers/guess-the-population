@@ -4,15 +4,15 @@ const props = defineProps({
     type: String,
     required: true,
   },
-})
+});
 
-const emit = defineEmits(['update:modelValue'])
+const emit = defineEmits(['update:modelValue']);
 
 const onUpdateModelValue = (event: Event) => {
-  const value = (event.target as HTMLInputElement).value
+  const value = (event.target as HTMLInputElement).value;
 
-  emit('update:modelValue', value)
-}
+  emit('update:modelValue', value);
+};
 </script>
 
 <template>

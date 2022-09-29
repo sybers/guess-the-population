@@ -15,7 +15,7 @@ useHead({
       href: computed(() => preferredDark.value ? '/favicon-dark.svg' : '/favicon.svg'),
     },
   ],
-})
+});
 </script>
 
 <template>

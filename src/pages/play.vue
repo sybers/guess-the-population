@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-const game = useGameStore()
+import { computed } from 'vue';
+const game = useGameStore();
 
-const flagURL = computed(() => new URL(`../../export/${game.currentCountry.flag}`, import.meta.url))
+const flagURL = computed(() => new URL(`../../export/${game.currentCountry.flag}`, import.meta.url));
 
-game.start(5)
+game.start(5);
 </script>
 
 <template>
@@ -20,21 +20,21 @@ game.start(5)
       <h2 text-2xl font-bold>
         {{ game.currentCountry.name }}
       </h2>
-      <template v-if="!game.currentRoundCompleted">
-        <GSmartNumberInput v-model="game.currentGuess" autofocus w-xl placeholder="Type in a number (e.g. 12k, 48M, 1.2B)" @keyup.enter="game.completeRound" />
+      <template v-if="!game.round.isCompleted">
+        <GSmartNumberInput v-model="game.round.guess" autofocus w-xl placeholder="Type in a number (e.g. 12k, 48M, 1.2B)" @keyup.enter="game.round.complete" />
         <br>
-        <GButton :disabled="!game.isCurrentGuessValid" @click="game.completeRound">
+        <GButton :disabled="!game.round.isGuessValid" @click="game.round.complete">
           Validate answer
         </GButton>
       </template>
       <template v-else>
-        Your answer: {{ game.currentGuessAsNumber.toLocaleString() }}<br>
+        Your answer: {{ game.round.guessAsNumber.toLocaleString() }}<br>
         Correct answer: {{ game.currentCountry.population.toLocaleString() }}<br>
-        <template v-if="game.currentGuessAsNumber === game.currentCountry.population">
+        <template v-if="game.round.guessAsNumber === game.currentCountry.population">
           Wow ! this is the perfect answer !
         </template>
         <template v-else>
-          points: {{ game.currentRoundPoints }}
+          points: {{ game.roundScore }}
         </template>
         <br>
         <GButton @click="game.nextRound">
@@ -46,6 +46,6 @@ game.start(5)
   <div v-else-if="game.state === 'finished'">
     Game finished !
     <br>
-    You scored: {{ game.score }}
+    You scored: {{ game.history.totalScore }}
   </div>
 </template>
