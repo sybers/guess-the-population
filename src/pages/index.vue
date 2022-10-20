@@ -1,20 +1,20 @@
 <script setup lang="ts">
+import { useRouter } from 'vue-router';
+
 const router = useRouter();
 const play = () => router.push('/play');
 </script>
 
 <template>
-  <div>
-    <div>
-      <h1 text-2xl>
-        Guess the population
-      </h1>
-      <button
-        btn m-3 text-sm
-        @click="play"
-      >
-        Start new game
-      </button>
-    </div>
+  <div class="text-center">
+    <h1 class="text-2xl">
+      Guess the population
+    </h1>
+    <button
+      class="btn m-3 text-sm"
+      @click="play"
+    >
+      Start new game
+    </button>
   </div>
 </template>

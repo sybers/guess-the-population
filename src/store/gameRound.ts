@@ -1,5 +1,5 @@
 import { acceptHMRUpdate, defineStore } from 'pinia';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 
 import { parseCompactNumber } from '~/lib/compact-numbers';
 
@@ -19,9 +19,17 @@ export interface GameRound {
 
 export const useGameRoundStore = defineStore('gameRound', () => {
   const guess = ref('');
+  const isCompleted = ref(false);
   const guessAsNumber = computed(() => parseCompactNumber(guess.value));
   const isGuessValid = computed(() => !isNaN(guessAsNumber.value));
-  const isCompleted = ref(false);
+
+  const reset = () => {
+    if (!isCompleted.value)
+      return;
+
+    guess.value = '';
+    isCompleted.value = false;
+  };
 
   const complete = () => {
     if (!isGuessValid.value)
@@ -35,6 +43,7 @@ export const useGameRoundStore = defineStore('gameRound', () => {
     isGuessValid,
     isCompleted,
     complete,
+    reset,
   };
 });
 

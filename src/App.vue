@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import { computed } from 'vue';
+import { useHead } from '@vueuse/head';
+import { isDark, preferredDark } from '~/composables/dark';
+
 useHead({
   title: 'Guess the population',
   meta: [

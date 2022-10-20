@@ -40,6 +40,8 @@ export const useGameStore = defineStore('game', () => {
         points: roundScore.value,
       });
 
+      round.reset();
+
       selectRandomCountry();
     }
   };
