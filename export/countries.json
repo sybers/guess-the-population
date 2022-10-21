@@ -17,35 +17,11 @@
     "population": 42228429,
     "flag": "flags/dz.svg"
   },
-  "as": {
-    "name": "American Samoa",
-    "code": "as",
-    "population": 55465,
-    "flag": "flags/as.svg"
-  },
-  "ad": {
-    "name": "Andorra",
-    "code": "ad",
-    "population": 77006,
-    "flag": "flags/ad.svg"
-  },
   "ao": {
     "name": "Angola",
     "code": "ao",
     "population": 30809762,
     "flag": "flags/ao.svg"
-  },
-  "ai": {
-    "name": "Anguilla",
-    "code": "ai",
-    "population": 15094,
-    "flag": "flags/ai.svg"
-  },
-  "ag": {
-    "name": "Antigua and Barbuda",
-    "code": "ag",
-    "population": 96286,
-    "flag": "flags/ag.svg"
   },
   "ar": {
     "name": "Argentina",
@@ -131,12 +107,6 @@
     "population": 11485048,
     "flag": "flags/bj.svg"
   },
-  "bm": {
-    "name": "Bermuda",
-    "code": "bm",
-    "population": 63973,
-    "flag": "flags/bm.svg"
-  },
   "bt": {
     "name": "Bhutan",
     "code": "bt",
@@ -161,23 +131,11 @@
     "population": 2254126,
     "flag": "flags/bw.svg"
   },
-  "bv": {
-    "name": "Bouvet Island",
-    "code": "bv",
-    "population": 0,
-    "flag": "flags/bv.svg"
-  },
   "br": {
     "name": "Brazil",
     "code": "br",
     "population": 209469333,
     "flag": "flags/br.svg"
-  },
-  "io": {
-    "name": "British Indian Ocean Territory",
-    "code": "io",
-    "population": 0,
-    "flag": "flags/io.svg"
   },
   "bn": {
     "name": "Brunei",
@@ -227,12 +185,6 @@
     "population": 543767,
     "flag": "flags/cv.svg"
   },
-  "ky": {
-    "name": "Cayman Islands",
-    "code": "ky",
-    "population": 64174,
-    "flag": "flags/ky.svg"
-  },
   "cf": {
     "name": "Central African Republic",
     "code": "cf",
@@ -257,18 +209,6 @@
     "population": 1392730000,
     "flag": "flags/cn.svg"
   },
-  "cx": {
-    "name": "Christmas Island",
-    "code": "cx",
-    "population": 1402,
-    "flag": "flags/cx.svg"
-  },
-  "cc": {
-    "name": "Cocos (Keeling) Islands",
-    "code": "cc",
-    "population": 596,
-    "flag": "flags/cc.svg"
-  },
   "co": {
     "name": "Colombia",
     "code": "co",
@@ -286,12 +226,6 @@
     "code": "cg",
     "population": 5244363,
     "flag": "flags/cg.svg"
-  },
-  "ck": {
-    "name": "Cook Islands",
-    "code": "ck",
-    "population": 17379,
-    "flag": "flags/ck.svg"
   },
   "cr": {
     "name": "Costa Rica",
@@ -334,12 +268,6 @@
     "code": "dj",
     "population": 958920,
     "flag": "flags/dj.svg"
-  },
-  "dm": {
-    "name": "Dominica",
-    "code": "dm",
-    "population": 71625,
-    "flag": "flags/dm.svg"
   },
   "do": {
     "name": "Dominican Republic",
@@ -395,18 +323,6 @@
     "population": 109224559,
     "flag": "flags/et.svg"
   },
-  "fk": {
-    "name": "Falkland Islands",
-    "code": "fk",
-    "population": 2840,
-    "flag": "flags/fk.svg"
-  },
-  "fo": {
-    "name": "Faroe Islands",
-    "code": "fo",
-    "population": 48497,
-    "flag": "flags/fo.svg"
-  },
   "fj": {
     "name": "Fiji Islands",
     "code": "fj",
@@ -436,12 +352,6 @@
     "code": "pf",
     "population": 277679,
     "flag": "flags/pf.svg"
-  },
-  "tf": {
-    "name": "French Southern territories",
-    "code": "tf",
-    "population": 0,
-    "flag": "flags/tf.svg"
   },
   "ga": {
     "name": "Gabon",
@@ -473,23 +383,11 @@
     "population": 29767108,
     "flag": "flags/gh.svg"
   },
-  "gi": {
-    "name": "Gibraltar",
-    "code": "gi",
-    "population": 33718,
-    "flag": "flags/gi.svg"
-  },
   "gr": {
     "name": "Greece",
     "code": "gr",
     "population": 10731726,
     "flag": "flags/gr.svg"
-  },
-  "gl": {
-    "name": "Greenland",
-    "code": "gl",
-    "population": 56025,
-    "flag": "flags/gl.svg"
   },
   "gd": {
     "name": "Grenada",
@@ -538,18 +436,6 @@
     "code": "ht",
     "population": 11123176,
     "flag": "flags/ht.svg"
-  },
-  "hm": {
-    "name": "Heard Island and McDonald Islands",
-    "code": "hm",
-    "population": 0,
-    "flag": "flags/hm.svg"
-  },
-  "va": {
-    "name": "Holy See (Vatican City State)",
-    "code": "va",
-    "population": 825,
-    "flag": "flags/va.svg"
   },
   "hn": {
     "name": "Honduras",
@@ -707,12 +593,6 @@
     "population": 6678567,
     "flag": "flags/ly.svg"
   },
-  "li": {
-    "name": "Liechtenstein",
-    "code": "li",
-    "population": 37910,
-    "flag": "flags/li.svg"
-  },
   "lt": {
     "name": "Lithuania",
     "code": "lt",
@@ -767,12 +647,6 @@
     "population": 484630,
     "flag": "flags/mt.svg"
   },
-  "mh": {
-    "name": "Marshall Islands",
-    "code": "mh",
-    "population": 58413,
-    "flag": "flags/mh.svg"
-  },
   "mq": {
     "name": "Martinique",
     "code": "mq",
@@ -809,23 +683,11 @@
     "population": 2706049,
     "flag": "flags/md.svg"
   },
-  "mc": {
-    "name": "Monaco",
-    "code": "mc",
-    "population": 38682,
-    "flag": "flags/mc.svg"
-  },
   "mn": {
     "name": "Mongolia",
     "code": "mn",
     "population": 3170208,
     "flag": "flags/mn.svg"
-  },
-  "ms": {
-    "name": "Montserrat",
-    "code": "ms",
-    "population": 5900,
-    "flag": "flags/ms.svg"
   },
   "ma": {
     "name": "Morocco",
@@ -850,12 +712,6 @@
     "code": "na",
     "population": 2448255,
     "flag": "flags/na.svg"
-  },
-  "nr": {
-    "name": "Nauru",
-    "code": "nr",
-    "population": 12704,
-    "flag": "flags/nr.svg"
   },
   "np": {
     "name": "Nepal",
@@ -905,29 +761,11 @@
     "population": 195874740,
     "flag": "flags/ng.svg"
   },
-  "nu": {
-    "name": "Niue",
-    "code": "nu",
-    "population": 1624,
-    "flag": "flags/nu.svg"
-  },
-  "nf": {
-    "name": "Norfolk Island",
-    "code": "nf",
-    "population": 2169,
-    "flag": "flags/nf.svg"
-  },
   "kp": {
     "name": "North Korea",
     "code": "kp",
     "population": 25549819,
     "flag": "flags/kp.svg"
-  },
-  "mp": {
-    "name": "Northern Mariana Islands",
-    "code": "mp",
-    "population": 56882,
-    "flag": "flags/mp.svg"
   },
   "no": {
     "name": "Norway",
@@ -946,12 +784,6 @@
     "code": "pk",
     "population": 212215030,
     "flag": "flags/pk.svg"
-  },
-  "pw": {
-    "name": "Palau",
-    "code": "pw",
-    "population": 17907,
-    "flag": "flags/pw.svg"
   },
   "ps": {
     "name": "Palestine",
@@ -1037,18 +869,6 @@
     "population": 12301939,
     "flag": "flags/rw.svg"
   },
-  "sh": {
-    "name": "Saint Helena",
-    "code": "sh",
-    "population": 6600,
-    "flag": "flags/sh.svg"
-  },
-  "kn": {
-    "name": "Saint Kitts and Nevis",
-    "code": "kn",
-    "population": 52441,
-    "flag": "flags/kn.svg"
-  },
   "lc": {
     "name": "Saint Lucia",
     "code": "lc",
@@ -1060,12 +880,6 @@
     "code": "ws",
     "population": 196130,
     "flag": "flags/ws.svg"
-  },
-  "sm": {
-    "name": "San Marino",
-    "code": "sm",
-    "population": 33785,
-    "flag": "flags/sm.svg"
   },
   "st": {
     "name": "Sao Tome and Principe",
@@ -1090,12 +904,6 @@
     "code": "rs",
     "population": 6963764,
     "flag": "flags/rs.svg"
-  },
-  "sc": {
-    "name": "Seychelles",
-    "code": "sc",
-    "population": 96762,
-    "flag": "flags/sc.svg"
   },
   "sl": {
     "name": "Sierra Leone",
@@ -1169,12 +977,6 @@
     "population": 575991,
     "flag": "flags/sr.svg"
   },
-  "sj": {
-    "name": "Svalbard and Jan Mayen",
-    "code": "sj",
-    "population": 2572,
-    "flag": "flags/sj.svg"
-  },
   "sz": {
     "name": "Swaziland",
     "code": "sz",
@@ -1229,12 +1031,6 @@
     "population": 7889094,
     "flag": "flags/tg.svg"
   },
-  "tk": {
-    "name": "Tokelau",
-    "code": "tk",
-    "population": 1411,
-    "flag": "flags/tk.svg"
-  },
   "to": {
     "name": "Tonga",
     "code": "to",
@@ -1264,18 +1060,6 @@
     "code": "tm",
     "population": 5850908,
     "flag": "flags/tm.svg"
-  },
-  "tc": {
-    "name": "Turks and Caicos Islands",
-    "code": "tc",
-    "population": 37665,
-    "flag": "flags/tc.svg"
-  },
-  "tv": {
-    "name": "Tuvalu",
-    "code": "tv",
-    "population": 11508,
-    "flag": "flags/tv.svg"
   },
   "ug": {
     "name": "Uganda",
@@ -1307,12 +1091,6 @@
     "population": 326687501,
     "flag": "flags/us.svg"
   },
-  "um": {
-    "name": "United States Minor Outlying Islands",
-    "code": "um",
-    "population": 300,
-    "flag": "flags/um.svg"
-  },
   "uy": {
     "name": "Uruguay",
     "code": "uy",
@@ -1342,12 +1120,6 @@
     "code": "vn",
     "population": 95540395,
     "flag": "flags/vn.svg"
-  },
-  "wf": {
-    "name": "Wallis and Futuna",
-    "code": "wf",
-    "population": 15289,
-    "flag": "flags/wf.svg"
   },
   "eh": {
     "name": "Western Sahara",

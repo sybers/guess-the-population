@@ -63,6 +63,10 @@ async function main() {
     if (!matchingFlag?.flag_base64 || !matchingPopulation)
       continue;
 
+    // filter out countries with small populations
+    if (matchingPopulation.population < 100_000)
+      continue;
+
     const fileName = await base64SVGImageToFile(
       abbreviation,
       matchingFlag.flag_base64,
