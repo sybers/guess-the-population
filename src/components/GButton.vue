@@ -1,5 +1,20 @@
+<script setup lang="ts">
+const props = defineProps({
+  type: {
+    type: String,
+    default: 'primary',
+    validator: (type: string) => ['primary', 'secondary', 'danger'].includes(type),
+  },
+  size: {
+    type: String,
+    default: 'medium',
+    validator: (size: string) => ['small', 'medium', 'large'].includes(size),
+  },
+});
+</script>
+
 <template>
-  <button class="g-button" v-bind="$attrs">
+  <button class="g-button" :class="[`g-button--${props.type}`, `g-button--${props.size}`]" v-bind="$attrs">
     <slot />
   </button>
 </template>
@@ -9,37 +24,86 @@
   position: relative;
   padding: 4px 8px;
   border-radius: 4px;
-  background-color: #23a6d5;
-  color: white;
   cursor: pointer;
-  transition: background-color .2s ease;
+  font-weight: bold;
 
   &:disabled {
     pointer-events: none;
-    background-color: gray;
-    color: lightgray;
   }
 
-  &:hover {
-    background-color: #1383ab;
+  &--primary {
+    color: var(--color-heading);
+    background-color: var(--color-primary);
 
-    &::before {
-      transform: translateX(4px) translateY(4px);
+    &:hover {
+      box-shadow: 2px 2px 0 var(--color-primary-darker);
+      transform: translate(-2px, -2px);
+    }
+
+    &:active {
+      box-shadow: inset 2px 2px 0 var(--color-primary-darker);
+      transform: none;
+    }
+
+    &:disabled {
+      background-color: gray;
+      color: lightgray;
     }
   }
 
-  &::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    border-radius: 4px;
-    background-color: #e73c7e;
-    transform: translateX(2px) translateY(2px);
-    transition: transform .2s ease;
+  &--secondary {
+    color: var(--color-primary);
+    background-color: var(--color-bg);
+    border: 2px solid var(--color-primary);
+
+    &:hover {
+      box-shadow: 2px 2px 0 var(--color-primary-darker);
+      transform: translate(-2px, -2px);
+    }
+
+    &:active {
+      box-shadow: inset 2px 2px 0 var(--color-primary-darker);
+      transform: none;
+    }
+
+    &:disabled {
+      border-color: gray;
+      color: gray;
+    }
+  }
+
+  &--destructive {
+    background-color: var(--color-danger);
+
+    &:hover {
+      box-shadow: 2px 2px 0 var(--color-danger-darker);
+      transform: translate(-2px, -2px);
+    }
+
+    &:active {
+      box-shadow: inset 2px 2px 0px var(--color-danger-darker);
+      transform: none;
+    }
+
+    &:disabled {
+      background-color: gray;
+      color: lightgray;
+    }
+  }
+
+  &--small {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+
+  &--medium {
+    font-size: 16px;
+    padding: 12px 16px;
+  }
+
+  &--large {
+    font-size: 20px;
+    padding: 14px 24px;
   }
 }
 </style>
