@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
+import GTwoPanes from '~/components/GTwoPanes.vue';
+import GLogo from '~/components/GLogo.vue';
 import GButton from '~/components/GButton.vue';
 import GSettingCard from '~/components/GSettingCard.vue';
 
@@ -14,30 +16,44 @@ const selectedDifficulty = ref('medium');
 </script>
 
 <template>
-  <div class="text-center">
-    <h1 class="text-2xl">
-      Guess the population
-    </h1>
-    <div>
-      <div>Rounds</div>
-      <div>Number of countries you have to guess per game.</div>
-      <div class="flex gap-6">
-        <GSettingCard v-for="round in roundsSetting" :key="round" :active="selectedRound === round" @click="selectedRound = round">
-          {{ round }}
-        </GSettingCard>
+  <GTwoPanes>
+    <template #left>
+      <GLogo class="mb-4 ml-auto mr-0" />
+      <p class="max-w-xs text-[var(--color-text-body)] ml-auto mr-0">
+        Can you guess the population of
+        all the countries in the world? 😏
+      </p>
+    </template>
+    <template #right>
+      <div>
+        <div class="font-bold text-2xl">
+          Rounds
+        </div>
+        <div class="color-[var(--color-text-body)]">
+          Number of countries you have to guess per game.
+        </div>
+        <div class="mt-4 flex gap-6">
+          <GSettingCard v-for="round in roundsSetting" :key="round" :active="selectedRound === round" @click="selectedRound = round">
+            {{ round }}
+          </GSettingCard>
+        </div>
       </div>
-    </div>
-    <div>
-      <div>Difficulty</div>
-      <div>How close you have to be to the correct answer.</div>
-      <div class="flex gap-6">
-        <GSettingCard v-for="difficulty in difficultiesSetting" :key="difficulty" :active="selectedDifficulty === difficulty" @click="selectedDifficulty = difficulty">
-          {{ difficulty }}
-        </GSettingCard>
+      <div class="mt-8">
+        <div class="font-bold text-2xl">
+          Difficulty
+        </div>
+        <div class="color-[var(--color-text-body)]">
+          How close you have to be to the correct answer.
+        </div>
+        <div class="mt-4 flex gap-6">
+          <GSettingCard v-for="difficulty in difficultiesSetting" :key="difficulty" :active="selectedDifficulty === difficulty" @click="selectedDifficulty = difficulty">
+            {{ difficulty }}
+          </GSettingCard>
+        </div>
       </div>
-    </div>
-    <GButton @click="play">
-      Start game
-    </GButton>
-  </div>
+      <GButton class="mt-8" @click="play">
+        Start game
+      </GButton>
+    </template>
+  </GTwoPanes>
 </template>

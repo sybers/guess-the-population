@@ -11,14 +11,14 @@ const props = defineProps({
 });
 
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(75, 800 / 600, 0.1, 1000);
+const camera = new THREE.PerspectiveCamera(75, 800 / 500, 0.1, 1000);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setPixelRatio(window.devicePixelRatio);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
-camera.position.z = 3;
+camera.position.z = 2.65;
 
 const loader = new THREE.TextureLoader();
 

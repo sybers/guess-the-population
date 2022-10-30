@@ -9,7 +9,7 @@ useHead({
     { name: 'description', content: 'Are you able to guess the country population?' },
     {
       name: 'theme-color',
-      content: computed(() => isDark.value ? '#00aba9' : '#ffffff'),
+      content: computed(() => isDark.value ? '#5278FF' : '#5278FF'),
     },
   ],
   link: [
