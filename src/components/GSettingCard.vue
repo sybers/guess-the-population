@@ -24,7 +24,7 @@ const props = defineProps({
   opacity: 0.7;
   font-size: 24px;
   font-weight: 900;
-  cursor: default;
+  cursor: pointer;
   -webkit-user-select: none;
 
   &--active {

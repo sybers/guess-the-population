@@ -16,5 +16,16 @@ const onUpdateModelValue = (event: Event) => {
 </script>
 
 <template>
-  <input v-autofocus class="my-3 b-none bg-transparent font-bold px-4 py-2 rounded-2 focus:bg-dark hover:bg-dark" type="text" v-bind="$attrs" :value="props.modelValue" @input="onUpdateModelValue">
+  <input v-autofocus class="g-smart-number-input" type="text" v-bind="$attrs" :value="props.modelValue" @input="onUpdateModelValue">
 </template>
+
+<style scoped lang="scss">
+.g-smart-number-input {
+  padding: 16px 28px;
+  font-size: 32px;
+  border: 2px solid var(--color-primary);
+  border-radius: 4px;
+  color: var(--color-text-heading);
+  background-color: var(--color-bg-muted);
+}
+</style>
