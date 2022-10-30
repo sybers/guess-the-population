@@ -55,8 +55,8 @@ const animate = () => {
     for (let vertexIndex = 0; vertexIndex < positionAttribute.count; vertexIndex++) {
       vertex.fromBufferAttribute(positionAttribute, vertexIndex);
 
-      const waveX1 = 0.25 * Math.sin(vertex.x * 2 + t * 3);
-      const waveX2 = 0.125 * Math.sin(vertex.x * 3 + t * 2);
+      const waveX1 = 0.15 * Math.sin(vertex.x * 2 + t * 3);
+      const waveX2 = 0.1 * Math.sin(vertex.x * 3 + t * 2);
       const waveY1 = 0.05 * Math.sin(vertex.y * 2 + t * 0.5);
       const mult = (vertex.x + 2.5) / 5;
 
@@ -106,12 +106,3 @@ onUnmounted(() => stopAnimation());
 <template>
   <div ref="flagContainer" class="g-flag" @resize="onResize" />
 </template>
-
-<style lang="scss">
-.g-flag {
-  & > canvas {
-    width: 100%;
-    height: 250px;
-  }
-}
-</style>
