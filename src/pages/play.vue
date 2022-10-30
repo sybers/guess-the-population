@@ -8,19 +8,15 @@ import GButton from '~/components/GButton.vue';
 import GFlag from '~/components/GFlag.vue';
 
 const game = useGameStore();
-
 const flagURL = computed(() => new URL(`../../export/${game.currentCountry.flag}`, import.meta.url));
 
 game.start(5);
 </script>
 
 <template>
-  <div v-if="game.state === 'not_started'">
-    Starting game...
-  </div>
-  <div v-else-if="game.state === 'playing'" class="text-center">
+  <div v-if="game.state === 'playing'" class="text-center">
     <GGameHeaderBar />
-    <GFlag class="mx-auto my-4" :src="flagURL.toString()" />
+    <GFlag class="mx-auto my-4 h-xs lg:h-md" :src="flagURL.toString()" />
     <h1 class="text-lg">
       What's the population of...
     </h1>
