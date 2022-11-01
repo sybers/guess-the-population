@@ -14,7 +14,7 @@ const toggleLocales = () => {
 </script>
 
 <template>
-  <nav class="absolute bottom-4 left-8 text-xl">
+  <nav class="g-footer">
     <GModal>
       About
 
@@ -40,6 +40,20 @@ const toggleLocales = () => {
 </template>
 
 <style scoped lang="scss">
+.g-footer {
+  position: fixed;
+  bottom: 1rem;
+  right: 2rem;
+
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+
+  @media (min-width: 1024px) {
+    right: unset;
+    left: 2rem;
+  }
+}
+
 .about-link {
   display: flex;
   align-items: center;

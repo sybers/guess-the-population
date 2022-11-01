@@ -5,16 +5,27 @@ import { useGameRoundStore } from './gameRound';
 import { useGameHistoryStore } from './gameHistory';
 import { calculateScore, percentageToAnswer } from '~/lib/score';
 
-type GameState = 'not_started' | 'playing' | 'finished';
+export enum GameState {
+  NotStarted = 1,
+  Playing,
+  Finished,
+}
+export interface Country {
+  name: string
+  code: string
+  population: number
+  flag: string
+}
 
 export const useGameStore = defineStore('game', () => {
   const round = useGameRoundStore();
   const history = useGameHistoryStore();
 
-  const state = ref<GameState>('not_started');
+  const state = ref<GameState>(GameState.NotStarted);
   const numberofRounds = ref(1);
 
-  const countries = ref(Object.values(countriesJSON));
+  // const flagUrlForCountry =(country)
+  const countries = ref<Country[]>(Object.values(countriesJSON));
   const countriesNotInPreviousRounds = computed(() => {
     return countries.value.filter(country => history.previousRounds.findIndex(round => round.country.code === country.code) === -1);
   });
@@ -30,7 +41,7 @@ export const useGameStore = defineStore('game', () => {
   };
   const nextRound = () => {
     if (history.previousRounds.length >= numberofRounds.value) {
-      state.value = 'finished';
+      state.value = GameState.Finished;
     }
     else {
       history.add({
@@ -48,7 +59,7 @@ export const useGameStore = defineStore('game', () => {
 
   const start = (numberOfRounds: number) => {
     numberofRounds.value = numberOfRounds;
-    state.value = 'playing';
+    state.value = GameState.Playing;
 
     selectRandomCountry();
   };

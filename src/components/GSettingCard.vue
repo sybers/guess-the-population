@@ -8,7 +8,7 @@ const props = defineProps({
 </script>
 
 <template>
-  <div class="g-setting-card w-[120px] h-[120px]" :class="{ 'g-setting-card--active': props.active }">
+  <div class="g-setting-card font-900 w-[80px] h-[80px] lg:w-[120px] lg:h-[120px] lg:text-xl" :class="{ 'g-setting-card--active': props.active }">
     <span><slot /></span>
   </div>
 </template>
@@ -22,8 +22,6 @@ const props = defineProps({
   border-radius: 12px;
   border: 4px solid transparent;
   opacity: 0.7;
-  font-size: 24px;
-  font-weight: 900;
   cursor: pointer;
   -webkit-user-select: none;
 

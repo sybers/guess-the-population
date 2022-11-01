@@ -1,25 +1,26 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { useRouter } from 'vue-router';
+import { useGameStore } from '~/store/game';
 import GTwoPanes from '~/components/GTwoPanes.vue';
 import GLogo from '~/components/GLogo.vue';
 import GButton from '~/components/GButton.vue';
 import GSettingCard from '~/components/GSettingCard.vue';
 
-const router = useRouter();
-const play = () => router.push('/play');
+const game = useGameStore();
 
 const roundsSetting = ref([5, 10, 15]);
 const selectedRound = ref(5);
 const difficultiesSetting = ref(['easy', 'medium', 'hard']);
 const selectedDifficulty = ref('medium');
+
+const play = () => game.start(selectedRound.value);
 </script>
 
 <template>
   <GTwoPanes>
     <template #left>
-      <GLogo class="mb-4 ml-auto mr-0" />
-      <p class="max-w-xs text-[var(--color-text-body)] ml-auto mr-0">
+      <GLogo class="mb-4 max-w-sm lg:max-w-lg lg:ml-auto lg:mr-0" />
+      <p class="max-w-xs text-[var(--color-text-body)] lg:ml-auto lg:mr-0 lg:text-right">
         Can you guess the population of
         all the countries in the world? 😏
       </p>
@@ -38,7 +39,7 @@ const selectedDifficulty = ref('medium');
           </GSettingCard>
         </div>
       </div>
-      <div class="mt-8">
+      <div class="mt-4">
         <div class="font-bold text-2xl">
           Difficulty
         </div>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { onKeyDown } from '@vueuse/core';
-import { useGameStore } from '~/store/game';
+import { GameState, useGameStore } from '~/store/game';
 
 import { formatCompactNumber } from '~/lib/compact-numbers';
 
@@ -13,20 +13,16 @@ import GFlag from '~/components/GFlag.vue';
 const game = useGameStore();
 const flagURL = computed(() => new URL(`../../export/${game.currentCountry.flag}`, import.meta.url));
 
-game.start(5);
-
 onKeyDown('Enter', () => {
-  if (game.state === 'playing' && game.round.isCompleted)
+  if (game.state === GameState.Playing && game.round.isCompleted)
     game.nextRound();
-  else if (game.state === 'finished')
-    location.replace('/');
 });
 </script>
 
 <template>
-  <GTwoPanes v-if="game.state === 'playing'">
+  <GTwoPanes>
     <template #left>
-      <div class="-mb-8">
+      <div class="-mb-4 lg:-mb-8 lg:text-right">
         <p class="text-[var(--color-text-body)]">
           What's the population of...
         </p>
@@ -50,10 +46,10 @@ onKeyDown('Enter', () => {
       <template v-else>
         <div class="g-round-result">
           <div>
-            <span class="text-lg">Your guess</span>
-            <div class="g-game-answer">
+            <span class="text-xs">Your guess</span>
+            <span class="g-game-answer">
               {{ formatCompactNumber(game.round.guessAsNumber).toUpperCase() }}
-            </div>
+            </span>
           </div>
 
           <div class="text-center mt-5 flex flex-col line-height">
@@ -62,10 +58,10 @@ onKeyDown('Enter', () => {
           </div>
 
           <div>
-            <span class="text-lg">Correct answer</span>
-            <div class="g-game-answer g-game-answer--filled">
+            <span class="text-xs">Correct answer</span>
+            <span class="g-game-answer g-game-answer--filled">
               {{ formatCompactNumber(game.currentCountry.population).toUpperCase() }}
-            </div>
+            </span>
           </div>
         </div>
         <GButton class="mt-6" @click="game.nextRound">
@@ -74,27 +70,29 @@ onKeyDown('Enter', () => {
       </template>
     </template>
   </GTwoPanes>
-  <div v-if="game.state === 'finished'">
-    Game finished !
-    <br>
-    You scored: {{ game.history.totalScore }}
-  </div>
 </template>
 
 <style scoped lang="scss">
 .g-round-result {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: 42px;
+  gap: 24px;
+
+  @media (min-width: 1024px) {
+    gap: 42px;
+  }
 }
 
 .g-game-answer {
-  font-size: 36px;
-  padding: 12px 40px;
+  display: block;
+  flex-grow: 1;
+  font-size: 24px;
+  padding: 8px 16px;
   color: var(--color-primary);
   border: 2px solid var(--color-primary);
   border-radius: 12px;
-  min-width: 180px;
+  min-width: 6rem;
   font-weight: 900;
   letter-spacing: .05em;
   text-align: center;
@@ -102,6 +100,12 @@ onKeyDown('Enter', () => {
   &--filled {
     background-color: var(--color-primary);
     color: var(--color-text-heading);
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 36px;
+    padding: 12px 40px;
+    min-width: 12rem;
   }
 }
 </style>

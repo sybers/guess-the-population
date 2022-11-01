@@ -21,11 +21,18 @@ const onUpdateModelValue = (event: Event) => {
 
 <style scoped lang="scss">
 .g-smart-number-input {
-  padding: 16px 28px;
-  font-size: 24px;
+  padding: 8px 16px;
+  font-size: 16px;
+  width: 100%;
   border: 2px solid var(--color-primary);
   border-radius: 4px;
   color: var(--color-text-heading);
   background-color: var(--color-bg-muted);
+
+  @media (min-width: 1024px) {
+    padding: 16px 28px;
+    font-size: 24px;
+    max-width: 24rem;
+  }
 }
 </style>
