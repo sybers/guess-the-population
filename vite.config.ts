@@ -1,6 +1,8 @@
 import path from 'path';
 import { defineConfig } from 'vite';
 import Vue from '@vitejs/plugin-vue';
+import Components from 'unplugin-vue-components/vite';
+import AutoImport from 'unplugin-auto-import/vite';
 import generateSitemap from 'vite-ssg-sitemap';
 import VueI18n from '@intlify/vite-plugin-vue-i18n';
 import Inspect from 'vite-plugin-inspect';
@@ -16,6 +18,19 @@ export default defineConfig({
   plugins: [
     Vue({
       include: [/\.vue$/],
+    }),
+
+    AutoImport({
+      imports: ['vue', '@vueuse/core', '@vueuse/head'],
+      dirs: ['src/composables', 'src/stores'],
+      dts: 'src/auto-imports.d.ts',
+      vueTemplate: true,
+    }),
+
+    Components({
+      extensions: ['vue'],
+      include: [/\.vue$/],
+      dts: 'src/components.d.ts',
     }),
 
     // https://github.com/antfu/unocss
