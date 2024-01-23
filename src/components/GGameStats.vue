@@ -11,7 +11,7 @@ const game = useGameStore();
     </div>
 
     <div class="g-game-stats__stat">
-      <span>Total points:</span>&nbsp;<b>{{ game.history.totalScore }}</b>
+      <span>Score:</span>&nbsp;<b>{{ game.history.totalScore }}</b>
     </div>
   </div>
 </template>
