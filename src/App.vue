@@ -7,7 +7,7 @@ import GameFinishedView from './views/GameFinishedView.vue';
 import GGameStats from './components/GGameStats.vue';
 import GFooter from '~/components/GFooter.vue';
 import { isDark, preferredDark } from '~/composables/dark';
-import { GameState, useGameStore } from '~/store/game';
+import { GameState } from '~/stores/game';
 
 const game = useGameStore();
 const gameStateComponent = computed(() => ({

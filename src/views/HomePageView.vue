@@ -1,19 +1,19 @@
 <script setup lang="ts">
-import { ref } from 'vue';
-import { useGameStore } from '~/store/game';
-import GTwoPanes from '~/components/GTwoPanes.vue';
-import GLogo from '~/components/GLogo.vue';
-import GButton from '~/components/GButton.vue';
-import GSettingCard from '~/components/GSettingCard.vue';
+import type { GameSettings } from '~/stores/game';
 
 const game = useGameStore();
 
-const roundsSetting = ref([5, 10, 15]);
-const selectedRound = ref(5);
-const difficultiesSetting = ref(['easy', 'medium', 'hard']);
-const selectedDifficulty = ref('medium');
+const availableSettings = {
+  rounds: [5, 10, 15],
+  difficulty: ['easy', 'normal', 'hard'] as const,
+};
 
-const play = () => game.start(selectedRound.value);
+const settings = reactive<GameSettings>({
+  rounds: 5,
+  difficulty: 'normal',
+});
+
+const play = () => game.start({ settings });
 </script>
 
 <template>
@@ -34,7 +34,7 @@ const play = () => game.start(selectedRound.value);
           Number of countries you have to guess per game.
         </div>
         <div class="mt-4 flex gap-6">
-          <GSettingCard v-for="round in roundsSetting" :key="round" :active="selectedRound === round" @click="selectedRound = round">
+          <GSettingCard v-for="round in availableSettings.rounds" :key="round" :active="settings.rounds === round" @click="settings.rounds = round">
             {{ round }}
           </GSettingCard>
         </div>
@@ -47,7 +47,7 @@ const play = () => game.start(selectedRound.value);
           How close you have to be to the correct answer.
         </div>
         <div class="mt-4 flex gap-6">
-          <GSettingCard v-for="difficulty in difficultiesSetting" :key="difficulty" :active="selectedDifficulty === difficulty" @click="selectedDifficulty = difficulty">
+          <GSettingCard v-for="difficulty in availableSettings.difficulty" :key="difficulty" :active="settings.difficulty === difficulty" @click="settings.difficulty = difficulty">
             {{ difficulty }}
           </GSettingCard>
         </div>

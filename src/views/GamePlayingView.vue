@@ -1,22 +1,13 @@
 <script setup lang="ts">
-import { computed } from 'vue';
-import { onKeyDown } from '@vueuse/core';
-import { GameState, useGameStore } from '~/store/game';
-
 import { formatCompactNumber } from '~/lib/compact-numbers';
-
-import GTwoPanes from '~/components/GTwoPanes.vue';
-import GSmartNumberInput from '~/components/GSmartNumberInput.vue';
-import GButton from '~/components/GButton.vue';
-import GFlag from '~/components/GFlag.vue';
 
 const game = useGameStore();
 const flagURL = computed(() => new URL(`../../export/${game.currentCountry.flag}`, import.meta.url));
 
-onKeyDown('Enter', () => {
+onKeyStroke('Enter', () => {
   if (game.state === GameState.Playing && game.round.isCompleted)
     game.nextRound();
-});
+}, { eventName: 'keydown' });
 </script>
 
 <template>

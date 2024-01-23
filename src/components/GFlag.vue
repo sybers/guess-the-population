@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref, watch } from 'vue';
-import { useEventListener } from '@vueuse/core';
 import * as THREE from 'three';
 
 const props = defineProps({

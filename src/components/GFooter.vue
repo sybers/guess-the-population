@@ -1,9 +1,3 @@
-<script setup lang="ts">
-import GIconExternalLink from './GIconExternalLink.vue';
-
-import GModal from './GModal.vue';
-</script>
-
 <template>
   <nav class="g-footer">
     <GModal>

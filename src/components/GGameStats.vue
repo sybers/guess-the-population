@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { GameState, useGameStore } from '~/store/game';
-
 const game = useGameStore();
 </script>
 

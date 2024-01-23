@@ -17,14 +17,22 @@ export interface Country {
   flag: string
 }
 
+export interface GameSettings {
+  rounds: number
+  difficulty: 'easy' | 'normal' | 'hard'
+}
+
 export const useGameStore = defineStore('game', () => {
   const round = useGameRoundStore();
   const history = useGameHistoryStore();
 
-  const state = ref<GameState>(GameState.NotStarted);
-  const numberofRounds = ref(1);
+  const gameSettings = reactive<GameSettings>({
+    rounds: 5,
+    difficulty: 'normal',
+  });
 
-  // const flagUrlForCountry =(country)
+  const state = ref<GameState>(GameState.NotStarted);
+
   const countries = ref<Country[]>(Object.values(countriesJSON));
   const countriesNotInPreviousRounds = computed(() => {
     return countries.value.filter(country => history.previousRounds.findIndex(round => round.country.code === country.code) === -1);
@@ -40,7 +48,7 @@ export const useGameStore = defineStore('game', () => {
     currentCountryIndex.value = index;
   };
   const nextRound = () => {
-    if (history.previousRounds.length >= numberofRounds.value) {
+    if (history.previousRounds.length >= gameSettings.rounds) {
       state.value = GameState.Finished;
     }
     else {
@@ -57,8 +65,8 @@ export const useGameStore = defineStore('game', () => {
     }
   };
 
-  const start = (numberOfRounds: number) => {
-    numberofRounds.value = numberOfRounds;
+  const start = ({ settings }: { settings: GameSettings }) => {
+    Object.assign(gameSettings, settings);
     state.value = GameState.Playing;
 
     selectRandomCountry();
@@ -67,7 +75,7 @@ export const useGameStore = defineStore('game', () => {
   return {
     state,
     countries,
-    numberofRounds,
+    numberofRounds: toRef(gameSettings.rounds),
     history,
     round,
     roundScore,

@@ -1,15 +1,12 @@
 <script setup lang="ts">
-import { ref } from 'vue';
-
-import { onKeyDown } from '@vueuse/core';
 const visible = ref(false);
 
-onKeyDown('Escape', () => {
+onKeyStroke('Escape', () => {
   if (!visible.value)
     return;
 
   visible.value = false;
-});
+}, { eventName: 'keydown' });
 </script>
 
 <template>
