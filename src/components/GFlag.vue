@@ -10,27 +10,45 @@ const props = defineProps({
   },
 });
 
+const aoMapURL = new URL('../../export/flag_ao.jpg', import.meta.url).toString();
+const normalMapURL = new URL('../../export/flag_normal.png', import.meta.url).toString();
+
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(75, 800 / 500, 0.1, 1000);
+const camera = new THREE.PerspectiveCamera(65, 800 / 500, 0.1, 1000);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-renderer.setPixelRatio(window.devicePixelRatio);
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 3));
 
-camera.position.z = 2.65;
+camera.position.z = 2.9;
 
 const loader = new THREE.TextureLoader();
+const aoMapTexture = loader.load(aoMapURL);
+aoMapTexture.generateMipmaps = false;
+
+const normalMapTexture = loader.load(normalMapURL);
+normalMapTexture.wrapS = THREE.RepeatWrapping;
+normalMapTexture.wrapT = THREE.RepeatWrapping;
 
 function createFlag(loader: THREE.TextureLoader) {
+  const group = new THREE.Group();
+
   const geometry = new THREE.PlaneGeometry(5, 3, 50, 30);
-  const material = new THREE.MeshBasicMaterial({
+  const material = new THREE.MeshStandardMaterial({
     map: loader.load(props.src),
+    aoMap: aoMapTexture,
+    normalMap: normalMapTexture,
+    normalScale: new THREE.Vector2(0.5, 0.5),
   });
 
   const flag = new THREE.Mesh(geometry, material);
-  flag.castShadow = true;
-  flag.receiveShadow = true;
+  group.add(flag);
+
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 3.2, 12, 12, false), new THREE.MeshStandardMaterial({ color: 0x888888 }));
+  pole.position.x = -2.6;
+  pole.rotation.x = -0.1;
+  group.add(pole);
+
+  scene.add(group);
 
   return flag;
 }
@@ -40,12 +58,21 @@ flag.rotation.set(-0.1, 0, 0);
 
 scene.add(flag);
 
+const ambientLight = new THREE.AmbientLight(0xFFFFFF, 0.5);
+scene.add(ambientLight);
+
+const pointLight = new THREE.PointLight(0xFFFFFF, 1);
+pointLight.position.x = -1.5;
+pointLight.position.y = 0.5;
+pointLight.position.z = 4;
+scene.add(pointLight);
+
 const clock = new THREE.Clock();
 
 const animate = () => {
   let cancelHandle: number;
-  const animationFunction = () => {
-    cancelHandle = requestAnimationFrame(animationFunction);
+  const tick = () => {
+    cancelHandle = requestAnimationFrame(tick);
 
     const t = clock.getElapsedTime();
 
@@ -65,11 +92,12 @@ const animate = () => {
       positionAttribute.setZ(vertexIndex, vertex.z);
     }
     positionAttribute.needsUpdate = true;
+    flag.geometry.computeVertexNormals();
 
     renderer.render(scene, camera);
   };
 
-  animationFunction();
+  tick();
 
   return () => cancelAnimationFrame(cancelHandle);
 };
