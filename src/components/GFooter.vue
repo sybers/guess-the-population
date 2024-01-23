@@ -1,16 +1,7 @@
 <script setup lang="ts">
-import { useI18n } from 'vue-i18n';
 import GIconExternalLink from './GIconExternalLink.vue';
 
 import GModal from './GModal.vue';
-
-const { availableLocales, locale } = useI18n();
-
-const toggleLocales = () => {
-  // change to some real logic
-  const locales = availableLocales;
-  locale.value = locales[(locales.indexOf(locale.value) + 1) % locales.length];
-};
 </script>
 
 <template>
@@ -24,14 +15,14 @@ const toggleLocales = () => {
             About
           </h2>
           <p class="mt-4">
-            Hey, I’m <b class="text-white">Stanyslas Bres</b>, a Freelance web and mobile developer based in France. I made this small game on my spare time to learn world countries population! Hope you’ll enjoy it too 😊
+            Hey, I’m <b class="text-white">Stanyslas Bres</b>, a Web and Mobile developer based in France. I made this small game on my spare time to learn world countries population! Hope you’ll enjoy it too 😊
           </p>
           <p class="mt-2">
             If you would like to work with me, check out my website and say hello! I’m always happy to discuss about web, music, video games, etc
           </p>
           <div class="mt-4 text-lg flex justify-end gap-6">
-            <a href="#" class="about-link hover:text-white"><span>github</span><GIconExternalLink /></a>
-            <a href="#" class="about-link hover:text-white"><span>website</span><GIconExternalLink /></a>
+            <a href="https://github.com/sybers" target="_blank" rel="noopener noreferrer nofollow" class="about-link hover:text-white"><span>github</span><GIconExternalLink /></a>
+            <a href="https://stanyslasbres.fr/" target="_blank" rel="noopener noreferrer nofollow" class="about-link hover:text-white"><span>website</span><GIconExternalLink /></a>
           </div>
         </div>
       </template>
