@@ -3,12 +3,7 @@ import { computed, ref } from 'vue';
 
 import { parseCompactNumber } from '~/lib/compact-numbers';
 
-export interface Country {
-  name: string
-  code: string
-  population: number
-  flag: string
-}
+import type { Country } from '~/types';
 
 export interface GameRound {
   country: Country

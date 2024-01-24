@@ -1,1148 +1,2977 @@
 {
-  "af": {
+  "AFG": {
     "name": "Afghanistan",
-    "code": "af",
-    "population": 37172386,
-    "flag": "flags/af.svg"
+    "code": "AFG",
+    "population": 40218234,
+    "flag": {
+      "svg": "flags/AFG.svg",
+      "emoji": "🇦🇫"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/BXBGw7yUUFknCfva9",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/303427"
+    },
+    "coordinates": {
+      "lat": 33,
+      "lon": 65
+    }
   },
-  "al": {
-    "name": "Albania",
-    "code": "al",
-    "population": 2866376,
-    "flag": "flags/al.svg"
-  },
-  "dz": {
-    "name": "Algeria",
-    "code": "dz",
-    "population": 42228429,
-    "flag": "flags/dz.svg"
-  },
-  "ao": {
+  "AGO": {
     "name": "Angola",
-    "code": "ao",
-    "population": 30809762,
-    "flag": "flags/ao.svg"
-  },
-  "ar": {
-    "name": "Argentina",
-    "code": "ar",
-    "population": 44494502,
-    "flag": "flags/ar.svg"
-  },
-  "am": {
-    "name": "Armenia",
-    "code": "am",
-    "population": 2951776,
-    "flag": "flags/am.svg"
-  },
-  "aw": {
-    "name": "Aruba",
-    "code": "aw",
-    "population": 105845,
-    "flag": "flags/aw.svg"
-  },
-  "au": {
-    "name": "Australia",
-    "code": "au",
-    "population": 24982688,
-    "flag": "flags/au.svg"
-  },
-  "at": {
-    "name": "Austria",
-    "code": "at",
-    "population": 8840521,
-    "flag": "flags/at.svg"
-  },
-  "az": {
-    "name": "Azerbaijan",
-    "code": "az",
-    "population": 9939800,
-    "flag": "flags/az.svg"
-  },
-  "bs": {
-    "name": "Bahamas",
-    "code": "bs",
-    "population": 385640,
-    "flag": "flags/bs.svg"
-  },
-  "bh": {
-    "name": "Bahrain",
-    "code": "bh",
-    "population": 1569439,
-    "flag": "flags/bh.svg"
-  },
-  "bd": {
-    "name": "Bangladesh",
-    "code": "bd",
-    "population": 161356039,
-    "flag": "flags/bd.svg"
-  },
-  "bb": {
-    "name": "Barbados",
-    "code": "bb",
-    "population": 286641,
-    "flag": "flags/bb.svg"
-  },
-  "by": {
-    "name": "Belarus",
-    "code": "by",
-    "population": 9483499,
-    "flag": "flags/by.svg"
-  },
-  "be": {
-    "name": "Belgium",
-    "code": "be",
-    "population": 11433256,
-    "flag": "flags/be.svg"
-  },
-  "bz": {
-    "name": "Belize",
-    "code": "bz",
-    "population": 383071,
-    "flag": "flags/bz.svg"
-  },
-  "bj": {
-    "name": "Benin",
-    "code": "bj",
-    "population": 11485048,
-    "flag": "flags/bj.svg"
-  },
-  "bt": {
-    "name": "Bhutan",
-    "code": "bt",
-    "population": 754394,
-    "flag": "flags/bt.svg"
-  },
-  "bo": {
-    "name": "Bolivia",
-    "code": "bo",
-    "population": 11353142,
-    "flag": "flags/bo.svg"
-  },
-  "ba": {
-    "name": "Bosnia and Herzegovina",
-    "code": "ba",
-    "population": 3323929,
-    "flag": "flags/ba.svg"
-  },
-  "bw": {
-    "name": "Botswana",
-    "code": "bw",
-    "population": 2254126,
-    "flag": "flags/bw.svg"
-  },
-  "br": {
-    "name": "Brazil",
-    "code": "br",
-    "population": 209469333,
-    "flag": "flags/br.svg"
-  },
-  "bn": {
-    "name": "Brunei",
-    "code": "bn",
-    "population": 428962,
-    "flag": "flags/bn.svg"
-  },
-  "bg": {
-    "name": "Bulgaria",
-    "code": "bg",
-    "population": 7025037,
-    "flag": "flags/bg.svg"
-  },
-  "bf": {
-    "name": "Burkina Faso",
-    "code": "bf",
-    "population": 19751535,
-    "flag": "flags/bf.svg"
-  },
-  "bi": {
-    "name": "Burundi",
-    "code": "bi",
-    "population": 11175378,
-    "flag": "flags/bi.svg"
-  },
-  "kh": {
-    "name": "Cambodia",
-    "code": "kh",
-    "population": 16249798,
-    "flag": "flags/kh.svg"
-  },
-  "cm": {
-    "name": "Cameroon",
-    "code": "cm",
-    "population": 25216237,
-    "flag": "flags/cm.svg"
-  },
-  "ca": {
-    "name": "Canada",
-    "code": "ca",
-    "population": 37057765,
-    "flag": "flags/ca.svg"
-  },
-  "cv": {
-    "name": "Cape Verde",
-    "code": "cv",
-    "population": 543767,
-    "flag": "flags/cv.svg"
-  },
-  "cf": {
-    "name": "Central African Republic",
-    "code": "cf",
-    "population": 4666377,
-    "flag": "flags/cf.svg"
-  },
-  "td": {
-    "name": "Chad",
-    "code": "td",
-    "population": 15477751,
-    "flag": "flags/td.svg"
-  },
-  "cl": {
-    "name": "Chile",
-    "code": "cl",
-    "population": 18729160,
-    "flag": "flags/cl.svg"
-  },
-  "cn": {
-    "name": "China",
-    "code": "cn",
-    "population": 1392730000,
-    "flag": "flags/cn.svg"
-  },
-  "co": {
-    "name": "Colombia",
-    "code": "co",
-    "population": 49648685,
-    "flag": "flags/co.svg"
-  },
-  "km": {
-    "name": "Comoros",
-    "code": "km",
-    "population": 832322,
-    "flag": "flags/km.svg"
-  },
-  "cg": {
-    "name": "Congo",
-    "code": "cg",
-    "population": 5244363,
-    "flag": "flags/cg.svg"
-  },
-  "cr": {
-    "name": "Costa Rica",
-    "code": "cr",
-    "population": 4999441,
-    "flag": "flags/cr.svg"
-  },
-  "hr": {
-    "name": "Croatia",
-    "code": "hr",
-    "population": 4087843,
-    "flag": "flags/hr.svg"
-  },
-  "cu": {
-    "name": "Cuba",
-    "code": "cu",
-    "population": 11338138,
-    "flag": "flags/cu.svg"
-  },
-  "cy": {
-    "name": "Cyprus",
-    "code": "cy",
-    "population": 1189265,
-    "flag": "flags/cy.svg"
-  },
-  "cz": {
-    "name": "Czech Republic",
-    "code": "cz",
-    "population": 10629928,
-    "flag": "flags/cz.svg"
-  },
-  "dk": {
-    "name": "Denmark",
-    "code": "dk",
-    "population": 5793636,
-    "flag": "flags/dk.svg"
-  },
-  "dj": {
-    "name": "Djibouti",
-    "code": "dj",
-    "population": 958920,
-    "flag": "flags/dj.svg"
-  },
-  "do": {
-    "name": "Dominican Republic",
-    "code": "do",
-    "population": 10627165,
-    "flag": "flags/do.svg"
-  },
-  "tp": {
-    "name": "East Timor",
-    "code": "tp",
-    "population": 1267972,
-    "flag": "flags/tp.svg"
-  },
-  "ec": {
-    "name": "Ecuador",
-    "code": "ec",
-    "population": 17084357,
-    "flag": "flags/ec.svg"
-  },
-  "eg": {
-    "name": "Egypt",
-    "code": "eg",
-    "population": 98423595,
-    "flag": "flags/eg.svg"
-  },
-  "sv": {
-    "name": "El Salvador",
-    "code": "sv",
-    "population": 6420744,
-    "flag": "flags/sv.svg"
-  },
-  "gq": {
-    "name": "Equatorial Guinea",
-    "code": "gq",
-    "population": 1308974,
-    "flag": "flags/gq.svg"
-  },
-  "er": {
-    "name": "Eritrea",
-    "code": "er",
-    "population": 6213972,
-    "flag": "flags/er.svg"
-  },
-  "ee": {
-    "name": "Estonia",
-    "code": "ee",
-    "population": 1321977,
-    "flag": "flags/ee.svg"
-  },
-  "et": {
-    "name": "Ethiopia",
-    "code": "et",
-    "population": 109224559,
-    "flag": "flags/et.svg"
-  },
-  "fj": {
-    "name": "Fiji Islands",
-    "code": "fj",
-    "population": 883483,
-    "flag": "flags/fj.svg"
-  },
-  "fi": {
-    "name": "Finland",
-    "code": "fi",
-    "population": 5515525,
-    "flag": "flags/fi.svg"
-  },
-  "fr": {
-    "name": "France",
-    "code": "fr",
-    "population": 66977107,
-    "flag": "flags/fr.svg"
-  },
-  "gf": {
-    "name": "French Guiana",
-    "code": "gf",
-    "population": 290691,
-    "flag": "flags/gf.svg"
-  },
-  "pf": {
-    "name": "French Polynesia",
-    "code": "pf",
-    "population": 277679,
-    "flag": "flags/pf.svg"
-  },
-  "ga": {
-    "name": "Gabon",
-    "code": "ga",
-    "population": 2119275,
-    "flag": "flags/ga.svg"
-  },
-  "gm": {
-    "name": "Gambia",
-    "code": "gm",
-    "population": 2280102,
-    "flag": "flags/gm.svg"
-  },
-  "ge": {
-    "name": "Georgia",
-    "code": "ge",
-    "population": 3726549,
-    "flag": "flags/ge.svg"
-  },
-  "de": {
-    "name": "Germany",
-    "code": "de",
-    "population": 82905782,
-    "flag": "flags/de.svg"
-  },
-  "gh": {
-    "name": "Ghana",
-    "code": "gh",
-    "population": 29767108,
-    "flag": "flags/gh.svg"
-  },
-  "gr": {
-    "name": "Greece",
-    "code": "gr",
-    "population": 10731726,
-    "flag": "flags/gr.svg"
-  },
-  "gd": {
-    "name": "Grenada",
-    "code": "gd",
-    "population": 111454,
-    "flag": "flags/gd.svg"
-  },
-  "gp": {
-    "name": "Guadeloupe",
-    "code": "gp",
-    "population": 395700,
-    "flag": "flags/gp.svg"
-  },
-  "gu": {
-    "name": "Guam",
-    "code": "gu",
-    "population": 165768,
-    "flag": "flags/gu.svg"
-  },
-  "gt": {
-    "name": "Guatemala",
-    "code": "gt",
-    "population": 17247807,
-    "flag": "flags/gt.svg"
-  },
-  "gn": {
-    "name": "Guinea",
-    "code": "gn",
-    "population": 12414318,
-    "flag": "flags/gn.svg"
-  },
-  "gw": {
-    "name": "Guinea-Bissau",
-    "code": "gw",
-    "population": 1874309,
-    "flag": "flags/gw.svg"
-  },
-  "gy": {
-    "name": "Guyana",
-    "code": "gy",
-    "population": 779004,
-    "flag": "flags/gy.svg"
-  },
-  "ht": {
-    "name": "Haiti",
-    "code": "ht",
-    "population": 11123176,
-    "flag": "flags/ht.svg"
-  },
-  "hn": {
-    "name": "Honduras",
-    "code": "hn",
-    "population": 9587522,
-    "flag": "flags/hn.svg"
-  },
-  "hk": {
-    "name": "Hong Kong",
-    "code": "hk",
-    "population": 7451000,
-    "flag": "flags/hk.svg"
-  },
-  "hu": {
-    "name": "Hungary",
-    "code": "hu",
-    "population": 9775564,
-    "flag": "flags/hu.svg"
-  },
-  "is": {
-    "name": "Iceland",
-    "code": "is",
-    "population": 352721,
-    "flag": "flags/is.svg"
-  },
-  "in": {
-    "name": "India",
-    "code": "in",
-    "population": 1352617328,
-    "flag": "flags/in.svg"
-  },
-  "id": {
-    "name": "Indonesia",
-    "code": "id",
-    "population": 267663435,
-    "flag": "flags/id.svg"
-  },
-  "ir": {
-    "name": "Iran",
-    "code": "ir",
-    "population": 81800269,
-    "flag": "flags/ir.svg"
-  },
-  "iq": {
-    "name": "Iraq",
-    "code": "iq",
-    "population": 38433600,
-    "flag": "flags/iq.svg"
-  },
-  "ie": {
-    "name": "Ireland",
-    "code": "ie",
-    "population": 4867309,
-    "flag": "flags/ie.svg"
-  },
-  "il": {
-    "name": "Israel",
-    "code": "il",
-    "population": 8882800,
-    "flag": "flags/il.svg"
-  },
-  "it": {
-    "name": "Italy",
-    "code": "it",
-    "population": 60421760,
-    "flag": "flags/it.svg"
-  },
-  "ci": {
-    "name": "Ivory Coast",
-    "code": "ci",
-    "population": 25069229,
-    "flag": "flags/ci.svg"
-  },
-  "jm": {
-    "name": "Jamaica",
-    "code": "jm",
-    "population": 2934855,
-    "flag": "flags/jm.svg"
-  },
-  "jp": {
-    "name": "Japan",
-    "code": "jp",
-    "population": 126529100,
-    "flag": "flags/jp.svg"
-  },
-  "jo": {
-    "name": "Jordan",
-    "code": "jo",
-    "population": 9956011,
-    "flag": "flags/jo.svg"
-  },
-  "kz": {
-    "name": "Kazakhstan",
-    "code": "kz",
-    "population": 18272430,
-    "flag": "flags/kz.svg"
-  },
-  "ke": {
-    "name": "Kenya",
-    "code": "ke",
-    "population": 51393010,
-    "flag": "flags/ke.svg"
-  },
-  "ki": {
-    "name": "Kiribati",
-    "code": "ki",
-    "population": 115847,
-    "flag": "flags/ki.svg"
-  },
-  "kw": {
-    "name": "Kuwait",
-    "code": "kw",
-    "population": 4137309,
-    "flag": "flags/kw.svg"
-  },
-  "kg": {
-    "name": "Kyrgyzstan",
-    "code": "kg",
-    "population": 6322800,
-    "flag": "flags/kg.svg"
-  },
-  "la": {
-    "name": "Laos",
-    "code": "la",
-    "population": 7061507,
-    "flag": "flags/la.svg"
-  },
-  "lv": {
-    "name": "Latvia",
-    "code": "lv",
-    "population": 1927174,
-    "flag": "flags/lv.svg"
-  },
-  "lb": {
-    "name": "Lebanon",
-    "code": "lb",
-    "population": 6848925,
-    "flag": "flags/lb.svg"
-  },
-  "ls": {
-    "name": "Lesotho",
-    "code": "ls",
-    "population": 2108132,
-    "flag": "flags/ls.svg"
-  },
-  "lr": {
-    "name": "Liberia",
-    "code": "lr",
-    "population": 4818977,
-    "flag": "flags/lr.svg"
-  },
-  "ly": {
-    "name": "Libyan Arab Jamahiriya",
-    "code": "ly",
-    "population": 6678567,
-    "flag": "flags/ly.svg"
-  },
-  "lt": {
-    "name": "Lithuania",
-    "code": "lt",
-    "population": 2801543,
-    "flag": "flags/lt.svg"
-  },
-  "lu": {
-    "name": "Luxembourg",
-    "code": "lu",
-    "population": 607950,
-    "flag": "flags/lu.svg"
-  },
-  "mk": {
-    "name": "North Macedonia",
-    "code": "mk",
-    "population": 2084367,
-    "flag": "flags/mk.svg"
-  },
-  "mg": {
-    "name": "Madagascar",
-    "code": "mg",
-    "population": 26262368,
-    "flag": "flags/mg.svg"
-  },
-  "mw": {
-    "name": "Malawi",
-    "code": "mw",
-    "population": 18143315,
-    "flag": "flags/mw.svg"
-  },
-  "my": {
-    "name": "Malaysia",
-    "code": "my",
-    "population": 31528585,
-    "flag": "flags/my.svg"
-  },
-  "mv": {
-    "name": "Maldives",
-    "code": "mv",
-    "population": 515696,
-    "flag": "flags/mv.svg"
-  },
-  "ml": {
-    "name": "Mali",
-    "code": "ml",
-    "population": 19077690,
-    "flag": "flags/ml.svg"
-  },
-  "mt": {
-    "name": "Malta",
-    "code": "mt",
-    "population": 484630,
-    "flag": "flags/mt.svg"
-  },
-  "mq": {
-    "name": "Martinique",
-    "code": "mq",
-    "population": 376480,
-    "flag": "flags/mq.svg"
-  },
-  "mr": {
-    "name": "Mauritania",
-    "code": "mr",
-    "population": 4403319,
-    "flag": "flags/mr.svg"
-  },
-  "mu": {
-    "name": "Mauritius",
-    "code": "mu",
-    "population": 1265303,
-    "flag": "flags/mu.svg"
-  },
-  "yt": {
-    "name": "Mayotte",
-    "code": "yt",
-    "population": 270372,
-    "flag": "flags/yt.svg"
-  },
-  "mx": {
-    "name": "Mexico",
-    "code": "mx",
-    "population": 126190788,
-    "flag": "flags/mx.svg"
-  },
-  "md": {
-    "name": "Moldova",
-    "code": "md",
-    "population": 2706049,
-    "flag": "flags/md.svg"
-  },
-  "mn": {
-    "name": "Mongolia",
-    "code": "mn",
-    "population": 3170208,
-    "flag": "flags/mn.svg"
-  },
-  "ma": {
-    "name": "Morocco",
-    "code": "ma",
-    "population": 36029138,
-    "flag": "flags/ma.svg"
-  },
-  "mz": {
-    "name": "Mozambique",
-    "code": "mz",
-    "population": 29495962,
-    "flag": "flags/mz.svg"
-  },
-  "mm": {
-    "name": "Myanmar",
-    "code": "mm",
-    "population": 53708395,
-    "flag": "flags/mm.svg"
-  },
-  "na": {
-    "name": "Namibia",
-    "code": "na",
-    "population": 2448255,
-    "flag": "flags/na.svg"
-  },
-  "np": {
-    "name": "Nepal",
-    "code": "np",
-    "population": 28087871,
-    "flag": "flags/np.svg"
-  },
-  "nl": {
-    "name": "Netherlands",
-    "code": "nl",
-    "population": 17231624,
-    "flag": "flags/nl.svg"
-  },
-  "an": {
-    "name": "Netherlands Antilles",
-    "code": "an",
-    "population": 227049,
-    "flag": "flags/an.svg"
-  },
-  "nc": {
-    "name": "New Caledonia",
-    "code": "nc",
-    "population": 284060,
-    "flag": "flags/nc.svg"
-  },
-  "nz": {
-    "name": "New Zealand",
-    "code": "nz",
-    "population": 4841000,
-    "flag": "flags/nz.svg"
-  },
-  "ni": {
-    "name": "Nicaragua",
-    "code": "ni",
-    "population": 6465513,
-    "flag": "flags/ni.svg"
-  },
-  "ne": {
-    "name": "Niger",
-    "code": "ne",
-    "population": 22442948,
-    "flag": "flags/ne.svg"
-  },
-  "ng": {
-    "name": "Nigeria",
-    "code": "ng",
-    "population": 195874740,
-    "flag": "flags/ng.svg"
-  },
-  "kp": {
-    "name": "North Korea",
-    "code": "kp",
-    "population": 25549819,
-    "flag": "flags/kp.svg"
-  },
-  "no": {
-    "name": "Norway",
-    "code": "no",
-    "population": 5311916,
-    "flag": "flags/no.svg"
-  },
-  "om": {
-    "name": "Oman",
-    "code": "om",
-    "population": 4829483,
-    "flag": "flags/om.svg"
-  },
-  "pk": {
-    "name": "Pakistan",
-    "code": "pk",
-    "population": 212215030,
-    "flag": "flags/pk.svg"
-  },
-  "ps": {
-    "name": "Palestine",
-    "code": "ps",
-    "population": 4569087,
-    "flag": "flags/ps.svg"
-  },
-  "pa": {
-    "name": "Panama",
-    "code": "pa",
-    "population": 4176873,
-    "flag": "flags/pa.svg"
-  },
-  "pg": {
-    "name": "Papua New Guinea",
-    "code": "pg",
-    "population": 8606316,
-    "flag": "flags/pg.svg"
-  },
-  "py": {
-    "name": "Paraguay",
-    "code": "py",
-    "population": 6956071,
-    "flag": "flags/py.svg"
-  },
-  "pe": {
-    "name": "Peru",
-    "code": "pe",
-    "population": 31989256,
-    "flag": "flags/pe.svg"
-  },
-  "ph": {
-    "name": "Philippines",
-    "code": "ph",
-    "population": 106651922,
-    "flag": "flags/ph.svg"
-  },
-  "pl": {
-    "name": "Poland",
-    "code": "pl",
-    "population": 37974750,
-    "flag": "flags/pl.svg"
-  },
-  "pt": {
-    "name": "Portugal",
-    "code": "pt",
-    "population": 10283822,
-    "flag": "flags/pt.svg"
-  },
-  "pr": {
-    "name": "Puerto Rico",
-    "code": "pr",
-    "population": 3195153,
-    "flag": "flags/pr.svg"
-  },
-  "qa": {
-    "name": "Qatar",
-    "code": "qa",
-    "population": 2781677,
-    "flag": "flags/qa.svg"
-  },
-  "re": {
-    "name": "Reunion",
-    "code": "re",
-    "population": 859959,
-    "flag": "flags/re.svg"
-  },
-  "ro": {
-    "name": "Romania",
-    "code": "ro",
-    "population": 19466145,
-    "flag": "flags/ro.svg"
-  },
-  "ru": {
-    "name": "Russian Federation",
-    "code": "ru",
-    "population": 144478050,
-    "flag": "flags/ru.svg"
-  },
-  "rw": {
-    "name": "Rwanda",
-    "code": "rw",
-    "population": 12301939,
-    "flag": "flags/rw.svg"
-  },
-  "lc": {
-    "name": "Saint Lucia",
-    "code": "lc",
-    "population": 181889,
-    "flag": "flags/lc.svg"
-  },
-  "ws": {
-    "name": "Samoa",
-    "code": "ws",
-    "population": 196130,
-    "flag": "flags/ws.svg"
-  },
-  "st": {
-    "name": "Sao Tome and Principe",
-    "code": "st",
-    "population": 211028,
-    "flag": "flags/st.svg"
-  },
-  "sa": {
-    "name": "Saudi Arabia",
-    "code": "sa",
-    "population": 33699947,
-    "flag": "flags/sa.svg"
-  },
-  "sn": {
-    "name": "Senegal",
-    "code": "sn",
-    "population": 15854360,
-    "flag": "flags/sn.svg"
-  },
-  "rs": {
-    "name": "Serbia",
-    "code": "rs",
-    "population": 6963764,
-    "flag": "flags/rs.svg"
-  },
-  "sl": {
-    "name": "Sierra Leone",
-    "code": "sl",
-    "population": 7650154,
-    "flag": "flags/sl.svg"
-  },
-  "sg": {
-    "name": "Singapore",
-    "code": "sg",
-    "population": 5638676,
-    "flag": "flags/sg.svg"
-  },
-  "sk": {
-    "name": "Slovakia",
-    "code": "sk",
-    "population": 5446771,
-    "flag": "flags/sk.svg"
-  },
-  "si": {
-    "name": "Slovenia",
-    "code": "si",
-    "population": 2073894,
-    "flag": "flags/si.svg"
-  },
-  "sb": {
-    "name": "Solomon Islands",
-    "code": "sb",
-    "population": 652858,
-    "flag": "flags/sb.svg"
-  },
-  "so": {
-    "name": "Somalia",
-    "code": "so",
-    "population": 15008154,
-    "flag": "flags/so.svg"
-  },
-  "za": {
-    "name": "South Africa",
-    "code": "za",
-    "population": 57779622,
-    "flag": "flags/za.svg"
-  },
-  "kr": {
-    "name": "South Korea",
-    "code": "kr",
-    "population": 51606633,
-    "flag": "flags/kr.svg"
-  },
-  "es": {
-    "name": "Spain",
-    "code": "es",
-    "population": 46796540,
-    "flag": "flags/es.svg"
-  },
-  "lk": {
-    "name": "Sri Lanka",
-    "code": "lk",
-    "population": 21670000,
-    "flag": "flags/lk.svg"
-  },
-  "sd": {
-    "name": "Sudan",
-    "code": "sd",
-    "population": 41801533,
-    "flag": "flags/sd.svg"
-  },
-  "sr": {
-    "name": "Suriname",
-    "code": "sr",
-    "population": 575991,
-    "flag": "flags/sr.svg"
-  },
-  "sz": {
-    "name": "Swaziland",
-    "code": "sz",
-    "population": 1136191,
-    "flag": "flags/sz.svg"
-  },
-  "se": {
-    "name": "Sweden",
-    "code": "se",
-    "population": 10175214,
-    "flag": "flags/se.svg"
-  },
-  "ch": {
-    "name": "Switzerland",
-    "code": "ch",
-    "population": 8513227,
-    "flag": "flags/ch.svg"
-  },
-  "sy": {
-    "name": "Syria",
-    "code": "sy",
-    "population": 16906283,
-    "flag": "flags/sy.svg"
-  },
-  "tj": {
-    "name": "Tajikistan",
-    "code": "tj",
-    "population": 9100837,
-    "flag": "flags/tj.svg"
-  },
-  "tz": {
-    "name": "Tanzania",
-    "code": "tz",
-    "population": 56318348,
-    "flag": "flags/tz.svg"
-  },
-  "th": {
-    "name": "Thailand",
-    "code": "th",
-    "population": 69428524,
-    "flag": "flags/th.svg"
-  },
-  "cd": {
-    "name": "The Democratic Republic of Congo",
-    "code": "cd",
-    "population": 84068091,
-    "flag": "flags/cd.svg"
-  },
-  "tg": {
-    "name": "Togo",
-    "code": "tg",
-    "population": 7889094,
-    "flag": "flags/tg.svg"
-  },
-  "to": {
-    "name": "Tonga",
-    "code": "to",
-    "population": 103197,
-    "flag": "flags/to.svg"
-  },
-  "tt": {
-    "name": "Trinidad and Tobago",
-    "code": "tt",
-    "population": 1389858,
-    "flag": "flags/tt.svg"
-  },
-  "tn": {
-    "name": "Tunisia",
-    "code": "tn",
-    "population": 11565204,
-    "flag": "flags/tn.svg"
-  },
-  "tr": {
-    "name": "Turkey",
-    "code": "tr",
-    "population": 82319724,
-    "flag": "flags/tr.svg"
-  },
-  "tm": {
-    "name": "Turkmenistan",
-    "code": "tm",
-    "population": 5850908,
-    "flag": "flags/tm.svg"
-  },
-  "ug": {
-    "name": "Uganda",
-    "code": "ug",
-    "population": 42723139,
-    "flag": "flags/ug.svg"
-  },
-  "ua": {
-    "name": "Ukraine",
-    "code": "ua",
-    "population": 44622516,
-    "flag": "flags/ua.svg"
-  },
-  "ae": {
+    "code": "AGO",
+    "population": 32866268,
+    "flag": {
+      "svg": "flags/AGO.svg",
+      "emoji": "🇦🇴"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/q42Qbf1BmQL3fuZg9",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/195267"
+    },
+    "coordinates": {
+      "lat": -12.5,
+      "lon": 18.5
+    }
+  },
+  "ALB": {
+    "name": "Albania",
+    "code": "ALB",
+    "population": 2837743,
+    "flag": {
+      "svg": "flags/ALB.svg",
+      "emoji": "🇦🇱"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/BzN9cTuj68ZA8SyZ8",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/53292"
+    },
+    "coordinates": {
+      "lat": 41,
+      "lon": 20
+    }
+  },
+  "ARE": {
     "name": "United Arab Emirates",
-    "code": "ae",
-    "population": 9630959,
-    "flag": "flags/ae.svg"
+    "code": "ARE",
+    "population": 9890400,
+    "flag": {
+      "svg": "flags/ARE.svg",
+      "emoji": "🇦🇪"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/AZZTDA6GzVAnKMVd8",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/307763"
+    },
+    "coordinates": {
+      "lat": 24,
+      "lon": 54
+    }
   },
-  "uk": {
-    "name": "United Kingdom",
-    "code": "uk",
-    "population": 66460344,
-    "flag": "flags/uk.svg"
+  "ARG": {
+    "name": "Argentina",
+    "code": "ARG",
+    "population": 45376763,
+    "flag": {
+      "svg": "flags/ARG.svg",
+      "emoji": "🇦🇷"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/Z9DXNxhf2o93kvyc6",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/286393"
+    },
+    "coordinates": {
+      "lat": -34,
+      "lon": -64
+    }
   },
-  "us": {
-    "name": "United States",
-    "code": "us",
-    "population": 326687501,
-    "flag": "flags/us.svg"
+  "ARM": {
+    "name": "Armenia",
+    "code": "ARM",
+    "population": 2963234,
+    "flag": {
+      "svg": "flags/ARM.svg",
+      "emoji": "🇦🇲"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/azWUtK9bUQYEyccbA",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/364066"
+    },
+    "coordinates": {
+      "lat": 40,
+      "lon": 45
+    }
   },
-  "uy": {
-    "name": "Uruguay",
-    "code": "uy",
-    "population": 3449299,
-    "flag": "flags/uy.svg"
+  "AUS": {
+    "name": "Australia",
+    "code": "AUS",
+    "population": 25687041,
+    "flag": {
+      "svg": "flags/AUS.svg",
+      "emoji": "🇦🇺"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/DcjaDa7UbhnZTndH6",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/80500"
+    },
+    "coordinates": {
+      "lat": -27,
+      "lon": 133
+    }
   },
-  "uz": {
-    "name": "Uzbekistan",
-    "code": "uz",
-    "population": 32955400,
-    "flag": "flags/uz.svg"
+  "AUT": {
+    "name": "Austria",
+    "code": "AUT",
+    "population": 8917205,
+    "flag": {
+      "svg": "flags/AUT.svg",
+      "emoji": "🇦🇹"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/pCWpWQhznHyRzQcu9",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/16239"
+    },
+    "coordinates": {
+      "lat": 47.33333333,
+      "lon": 13.33333333
+    }
   },
-  "vu": {
-    "name": "Vanuatu",
-    "code": "vu",
-    "population": 292680,
-    "flag": "flags/vu.svg"
+  "AZE": {
+    "name": "Azerbaijan",
+    "code": "AZE",
+    "population": 10110116,
+    "flag": {
+      "svg": "flags/AZE.svg",
+      "emoji": "🇦🇿"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/az3Zz7ar2aoB9AUc6",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/364110"
+    },
+    "coordinates": {
+      "lat": 40.5,
+      "lon": 47.5
+    }
   },
-  "ve": {
-    "name": "Venezuela",
-    "code": "ve",
-    "population": 28870195,
-    "flag": "flags/ve.svg"
+  "BDI": {
+    "name": "Burundi",
+    "code": "BDI",
+    "population": 11890781,
+    "flag": {
+      "svg": "flags/BDI.svg",
+      "emoji": "🇧🇮"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/RXPWoRrB9tfrJpUG7",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/195269"
+    },
+    "coordinates": {
+      "lat": -3.5,
+      "lon": 30
+    }
   },
-  "vn": {
-    "name": "Vietnam",
-    "code": "vn",
-    "population": 95540395,
-    "flag": "flags/vn.svg"
+  "BEL": {
+    "name": "Belgium",
+    "code": "BEL",
+    "population": 11555997,
+    "flag": {
+      "svg": "flags/BEL.svg",
+      "emoji": "🇧🇪"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/UQQzat85TCtPRXAL8",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/52411"
+    },
+    "coordinates": {
+      "lat": 50.83333333,
+      "lon": 4
+    }
   },
-  "eh": {
+  "BEN": {
+    "name": "Benin",
+    "code": "BEN",
+    "population": 12123198,
+    "flag": {
+      "svg": "flags/BEN.svg",
+      "emoji": "🇧🇯"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/uMw1BsHEXQYgVFFu6",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/192784"
+    },
+    "coordinates": {
+      "lat": 9.5,
+      "lon": 2.25
+    }
+  },
+  "BFA": {
+    "name": "Burkina Faso",
+    "code": "BFA",
+    "population": 20903278,
+    "flag": {
+      "svg": "flags/BFA.svg",
+      "emoji": "🇧🇫"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/rKRmpcMbFher2ozb7",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/192783"
+    },
+    "coordinates": {
+      "lat": 13,
+      "lon": -2
+    }
+  },
+  "BGD": {
+    "name": "Bangladesh",
+    "code": "BGD",
+    "population": 164689383,
+    "flag": {
+      "svg": "flags/BGD.svg",
+      "emoji": "🇧🇩"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/op6gmLbHcvv6rLhH6",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/184640"
+    },
+    "coordinates": {
+      "lat": 24,
+      "lon": 90
+    }
+  },
+  "BGR": {
+    "name": "Bulgaria",
+    "code": "BGR",
+    "population": 6927288,
+    "flag": {
+      "svg": "flags/BGR.svg",
+      "emoji": "🇧🇬"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/F5uAhDGWzc3BrHfm9",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/186382"
+    },
+    "coordinates": {
+      "lat": 43,
+      "lon": 25
+    }
+  },
+  "BHR": {
+    "name": "Bahrain",
+    "code": "BHR",
+    "population": 1701583,
+    "flag": {
+      "svg": "flags/BHR.svg",
+      "emoji": "🇧🇭"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/5Zue99Zc6vFBHxzJ7",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/378734"
+    },
+    "coordinates": {
+      "lat": 26,
+      "lon": 50.55
+    }
+  },
+  "BIH": {
+    "name": "Bosnia and Herzegovina",
+    "code": "BIH",
+    "population": 3280815,
+    "flag": {
+      "svg": "flags/BIH.svg",
+      "emoji": "🇧🇦"
+    },
+    "maps": {
+      "googleMaps": "https://www.google.com/maps/place/Bosnia+and+Herzegovina",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/2528142"
+    },
+    "coordinates": {
+      "lat": 44,
+      "lon": 18
+    }
+  },
+  "BLR": {
+    "name": "Belarus",
+    "code": "BLR",
+    "population": 9398861,
+    "flag": {
+      "svg": "flags/BLR.svg",
+      "emoji": "🇧🇾"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/PJUDU3EBPSszCQcu6",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/59065"
+    },
+    "coordinates": {
+      "lat": 53,
+      "lon": 28
+    }
+  },
+  "BOL": {
+    "name": "Bolivia",
+    "code": "BOL",
+    "population": 11673029,
+    "flag": {
+      "svg": "flags/BOL.svg",
+      "emoji": "🇧🇴"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/9DfnyfbxNM2g5U9b9",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/252645"
+    },
+    "coordinates": {
+      "lat": -17,
+      "lon": -65
+    }
+  },
+  "BRA": {
+    "name": "Brazil",
+    "code": "BRA",
+    "population": 212559409,
+    "flag": {
+      "svg": "flags/BRA.svg",
+      "emoji": "🇧🇷"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/waCKk21HeeqFzkNC9",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/59470"
+    },
+    "coordinates": {
+      "lat": -10,
+      "lon": -55
+    }
+  },
+  "BTN": {
+    "name": "Bhutan",
+    "code": "BTN",
+    "population": 771612,
+    "flag": {
+      "svg": "flags/BTN.svg",
+      "emoji": "🇧🇹"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/VEfXXBftTFLUpNgp8",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/184629"
+    },
+    "coordinates": {
+      "lat": 27.5,
+      "lon": 90.5
+    }
+  },
+  "BWA": {
+    "name": "Botswana",
+    "code": "BWA",
+    "population": 2351625,
+    "flag": {
+      "svg": "flags/BWA.svg",
+      "emoji": "🇧🇼"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/E364KeLy6N4JwxwQ8",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/1889339"
+    },
+    "coordinates": {
+      "lat": -22,
+      "lon": 24
+    }
+  },
+  "CAF": {
+    "name": "Central African Republic",
+    "code": "CAF",
+    "population": 4829764,
+    "flag": {
+      "svg": "flags/CAF.svg",
+      "emoji": "🇨🇫"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/51V8dsi2rGYC9n3c9",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/192790"
+    },
+    "coordinates": {
+      "lat": 7,
+      "lon": 21
+    }
+  },
+  "CAN": {
+    "name": "Canada",
+    "code": "CAN",
+    "population": 38005238,
+    "flag": {
+      "svg": "flags/CAN.svg",
+      "emoji": "🇨🇦"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/jmEVLugreeqiZXxbA",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/1428125"
+    },
+    "coordinates": {
+      "lat": 60,
+      "lon": -95
+    }
+  },
+  "CHE": {
+    "name": "Switzerland",
+    "code": "CHE",
+    "population": 8654622,
+    "flag": {
+      "svg": "flags/CHE.svg",
+      "emoji": "🇨🇭"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/uVuZcXaxSx5jLyEC9",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/51701"
+    },
+    "coordinates": {
+      "lat": 47,
+      "lon": 8
+    }
+  },
+  "CHL": {
+    "name": "Chile",
+    "code": "CHL",
+    "population": 19116209,
+    "flag": {
+      "svg": "flags/CHL.svg",
+      "emoji": "🇨🇱"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/XboxyNHh2fAjCPNn9",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/167454"
+    },
+    "coordinates": {
+      "lat": -30,
+      "lon": -71
+    }
+  },
+  "CHN": {
+    "name": "China",
+    "code": "CHN",
+    "population": 1402112000,
+    "flag": {
+      "svg": "flags/CHN.svg",
+      "emoji": "🇨🇳"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/p9qC6vgiFRRXzvGi7",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/270056"
+    },
+    "coordinates": {
+      "lat": 35,
+      "lon": 105
+    }
+  },
+  "CIV": {
+    "name": "Ivory Coast",
+    "code": "CIV",
+    "population": 26378275,
+    "flag": {
+      "svg": "flags/CIV.svg",
+      "emoji": "🇨🇮"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/wKsmN7f5qAeNtGjP6",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/192779"
+    },
+    "coordinates": {
+      "lat": 8,
+      "lon": -5
+    }
+  },
+  "CMR": {
+    "name": "Cameroon",
+    "code": "CMR",
+    "population": 26545864,
+    "flag": {
+      "svg": "flags/CMR.svg",
+      "emoji": "🇨🇲"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/JqiipHgFboG3rBJh9",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/192830"
+    },
+    "coordinates": {
+      "lat": 6,
+      "lon": 12
+    }
+  },
+  "COD": {
+    "name": "DR Congo",
+    "code": "COD",
+    "population": 89561404,
+    "flag": {
+      "svg": "flags/COD.svg",
+      "emoji": "🇨🇩"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/KfhNVn6VqdZXWu8n9",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/192795"
+    },
+    "coordinates": {
+      "lat": 0,
+      "lon": 25
+    }
+  },
+  "COG": {
+    "name": "Republic of the Congo",
+    "code": "COG",
+    "population": 89561404,
+    "flag": {
+      "svg": "flags/COG.svg",
+      "emoji": "🇨🇬"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/Phf5dDDKdfCtuBTb6",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/192794"
+    },
+    "coordinates": {
+      "lat": -1,
+      "lon": 15
+    }
+  },
+  "COL": {
+    "name": "Colombia",
+    "code": "COL",
+    "population": 50882884,
+    "flag": {
+      "svg": "flags/COL.svg",
+      "emoji": "🇨🇴"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/RdwTG8e7gPwS62oR6",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/120027"
+    },
+    "coordinates": {
+      "lat": 4,
+      "lon": -72
+    }
+  },
+  "COM": {
+    "name": "Comoros",
+    "code": "COM",
+    "population": 869595,
+    "flag": {
+      "svg": "flags/COM.svg",
+      "emoji": "🇰🇲"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/eas4GP28C1GyStnu6",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/535790"
+    },
+    "coordinates": {
+      "lat": -12.16666666,
+      "lon": 44.25
+    }
+  },
+  "CPV": {
+    "name": "Cape Verde",
+    "code": "CPV",
+    "population": 555988,
+    "flag": {
+      "svg": "flags/CPV.svg",
+      "emoji": "🇨🇻"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/Kc9vy5ChjuiAgMfXA",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/535774"
+    },
+    "coordinates": {
+      "lat": 16,
+      "lon": -24
+    }
+  },
+  "CRI": {
+    "name": "Costa Rica",
+    "code": "CRI",
+    "population": 5094114,
+    "flag": {
+      "svg": "flags/CRI.svg",
+      "emoji": "🇨🇷"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/RFiwytjvNrpfKN7k6",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/287667"
+    },
+    "coordinates": {
+      "lat": 10,
+      "lon": -84
+    }
+  },
+  "CUB": {
+    "name": "Cuba",
+    "code": "CUB",
+    "population": 11326616,
+    "flag": {
+      "svg": "flags/CUB.svg",
+      "emoji": "🇨🇺"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/1dDw1QfZspfMUTm99",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/307833"
+    },
+    "coordinates": {
+      "lat": 21.5,
+      "lon": -80
+    }
+  },
+  "CYP": {
+    "name": "Cyprus",
+    "code": "CYP",
+    "population": 1207361,
+    "flag": {
+      "svg": "flags/CYP.svg",
+      "emoji": "🇨🇾"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/77hPBRdLid8yD5Bm7",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/307787"
+    },
+    "coordinates": {
+      "lat": 35,
+      "lon": 33
+    }
+  },
+  "CZE": {
+    "name": "Czechia",
+    "code": "CZE",
+    "population": 10698896,
+    "flag": {
+      "svg": "flags/CZE.svg",
+      "emoji": "🇨🇿"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/47dmgeXMZyhDHyQW8",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/51684"
+    },
+    "coordinates": {
+      "lat": 49.75,
+      "lon": 15.5
+    }
+  },
+  "DEU": {
+    "name": "Germany",
+    "code": "DEU",
+    "population": 83240525,
+    "flag": {
+      "svg": "flags/DEU.svg",
+      "emoji": "🇩🇪"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/mD9FBMq1nvXUBrkv6",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/51477"
+    },
+    "coordinates": {
+      "lat": 51,
+      "lon": 9
+    }
+  },
+  "DJI": {
+    "name": "Djibouti",
+    "code": "DJI",
+    "population": 988002,
+    "flag": {
+      "svg": "flags/DJI.svg",
+      "emoji": "🇩🇯"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/V1HWfzN3bS1kwf4C6",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/192801"
+    },
+    "coordinates": {
+      "lat": 11.5,
+      "lon": 43
+    }
+  },
+  "DNK": {
+    "name": "Denmark",
+    "code": "DNK",
+    "population": 5831404,
+    "flag": {
+      "svg": "flags/DNK.svg",
+      "emoji": "🇩🇰"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/UddGPN7hAyrtpFiT6",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/50046"
+    },
+    "coordinates": {
+      "lat": 56,
+      "lon": 10
+    }
+  },
+  "DOM": {
+    "name": "Dominican Republic",
+    "code": "DOM",
+    "population": 10847904,
+    "flag": {
+      "svg": "flags/DOM.svg",
+      "emoji": "🇩🇴"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/soxooTHxEeiAbn3UA",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/307828"
+    },
+    "coordinates": {
+      "lat": 19,
+      "lon": -70.66666666
+    }
+  },
+  "DZA": {
+    "name": "Algeria",
+    "code": "DZA",
+    "population": 44700000,
+    "flag": {
+      "svg": "flags/DZA.svg",
+      "emoji": "🇩🇿"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/RsAyAfyaiNVb8DpW8",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/192756"
+    },
+    "coordinates": {
+      "lat": 28,
+      "lon": 3
+    }
+  },
+  "ECU": {
+    "name": "Ecuador",
+    "code": "ECU",
+    "population": 17643060,
+    "flag": {
+      "svg": "flags/ECU.svg",
+      "emoji": "🇪🇨"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/TbX8hUW4gcbRPZiK7",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/108089"
+    },
+    "coordinates": {
+      "lat": -2,
+      "lon": -77.5
+    }
+  },
+  "EGY": {
+    "name": "Egypt",
+    "code": "EGY",
+    "population": 102334403,
+    "flag": {
+      "svg": "flags/EGY.svg",
+      "emoji": "🇪🇬"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/uoDRhXbsqjG6L7VG7",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/1473947"
+    },
+    "coordinates": {
+      "lat": 27,
+      "lon": 30
+    }
+  },
+  "ERI": {
+    "name": "Eritrea",
+    "code": "ERI",
+    "population": 5352000,
+    "flag": {
+      "svg": "flags/ERI.svg",
+      "emoji": "🇪🇷"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/HRyqUpnPwwG6jY5j6",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/296961"
+    },
+    "coordinates": {
+      "lat": 15,
+      "lon": 39
+    }
+  },
+  "ESH": {
     "name": "Western Sahara",
-    "code": "eh",
-    "population": 652271,
-    "flag": "flags/eh.svg"
+    "code": "ESH",
+    "population": 510713,
+    "flag": {
+      "svg": "flags/ESH.svg",
+      "emoji": "🇪🇭"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/7nU3mB69vP6zQp7A8",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/5441968"
+    },
+    "coordinates": {
+      "lat": 24.5,
+      "lon": -13
+    }
   },
-  "ye": {
+  "ESP": {
+    "name": "Spain",
+    "code": "ESP",
+    "population": 47351567,
+    "flag": {
+      "svg": "flags/ESP.svg",
+      "emoji": "🇪🇸"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/138JaXW8EZzRVitY9",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/1311341"
+    },
+    "coordinates": {
+      "lat": 40,
+      "lon": -4
+    }
+  },
+  "EST": {
+    "name": "Estonia",
+    "code": "EST",
+    "population": 1331057,
+    "flag": {
+      "svg": "flags/EST.svg",
+      "emoji": "🇪🇪"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/6SsynwGUodL1sDvq8",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/79510"
+    },
+    "coordinates": {
+      "lat": 59,
+      "lon": 26
+    }
+  },
+  "ETH": {
+    "name": "Ethiopia",
+    "code": "ETH",
+    "population": 114963583,
+    "flag": {
+      "svg": "flags/ETH.svg",
+      "emoji": "🇪🇹"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/2Q4hQWCbhuZLj3fG6",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/192800"
+    },
+    "coordinates": {
+      "lat": 8,
+      "lon": 38
+    }
+  },
+  "FIN": {
+    "name": "Finland",
+    "code": "FIN",
+    "population": 5530719,
+    "flag": {
+      "svg": "flags/FIN.svg",
+      "emoji": "🇫🇮"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/HjgWDCNKRAYHrkMn8",
+      "openStreetMaps": "openstreetmap.org/relation/54224"
+    },
+    "coordinates": {
+      "lat": 64,
+      "lon": 26
+    }
+  },
+  "FJI": {
+    "name": "Fiji",
+    "code": "FJI",
+    "population": 896444,
+    "flag": {
+      "svg": "flags/FJI.svg",
+      "emoji": "🇫🇯"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/r9fhDqoLZdg1zmE99",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/571747"
+    },
+    "coordinates": {
+      "lat": -18,
+      "lon": 175
+    }
+  },
+  "FRA": {
+    "name": "France",
+    "code": "FRA",
+    "population": 67391582,
+    "flag": {
+      "svg": "flags/FRA.svg",
+      "emoji": "🇫🇷"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/g7QxxSFsWyTPKuzd7",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/1403916"
+    },
+    "coordinates": {
+      "lat": 46,
+      "lon": 2
+    }
+  },
+  "GAB": {
+    "name": "Gabon",
+    "code": "GAB",
+    "population": 2225728,
+    "flag": {
+      "svg": "flags/GAB.svg",
+      "emoji": "🇬🇦"
+    },
+    "maps": {
+      "googleMaps": "https://www.openstreetmap.org/relation/192793",
+      "openStreetMaps": "https://goo.gl/maps/vyRSkqw1H1fnq4ry6"
+    },
+    "coordinates": {
+      "lat": -1,
+      "lon": 11.75
+    }
+  },
+  "GBR": {
+    "name": "United Kingdom",
+    "code": "GBR",
+    "population": 67215293,
+    "flag": {
+      "svg": "flags/GBR.svg",
+      "emoji": "🇬🇧"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/FoDtc3UKMkFsXAjHA",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/62149"
+    },
+    "coordinates": {
+      "lat": 54,
+      "lon": -2
+    }
+  },
+  "GEO": {
+    "name": "Georgia",
+    "code": "GEO",
+    "population": 3714000,
+    "flag": {
+      "svg": "flags/GEO.svg",
+      "emoji": "🇬🇪"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/bvCaGBePR1ZEDK5cA",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/28699"
+    },
+    "coordinates": {
+      "lat": 42,
+      "lon": 43.5
+    }
+  },
+  "GHA": {
+    "name": "Ghana",
+    "code": "GHA",
+    "population": 31072945,
+    "flag": {
+      "svg": "flags/GHA.svg",
+      "emoji": "🇬🇭"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/Avy5RSmdsXFBaiXq8",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/192781"
+    },
+    "coordinates": {
+      "lat": 8,
+      "lon": -2
+    }
+  },
+  "GIN": {
+    "name": "Guinea",
+    "code": "GIN",
+    "population": 13132792,
+    "flag": {
+      "svg": "flags/GIN.svg",
+      "emoji": "🇬🇳"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/8J5oM5sA4Ayr1ZYGA",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/192778"
+    },
+    "coordinates": {
+      "lat": 11,
+      "lon": -10
+    }
+  },
+  "GMB": {
+    "name": "Gambia",
+    "code": "GMB",
+    "population": 2416664,
+    "flag": {
+      "svg": "flags/GMB.svg",
+      "emoji": "🇬🇲"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/bbGBCxxtfD2A9Z4m6",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/192774"
+    },
+    "coordinates": {
+      "lat": 13.46666666,
+      "lon": -16.56666666
+    }
+  },
+  "GNB": {
+    "name": "Guinea-Bissau",
+    "code": "GNB",
+    "population": 1967998,
+    "flag": {
+      "svg": "flags/GNB.svg",
+      "emoji": "🇬🇼"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/5Wyaz17miUc1zLc67",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/192776"
+    },
+    "coordinates": {
+      "lat": 12,
+      "lon": -15
+    }
+  },
+  "GNQ": {
+    "name": "Equatorial Guinea",
+    "code": "GNQ",
+    "population": 1402985,
+    "flag": {
+      "svg": "flags/GNQ.svg",
+      "emoji": "🇬🇶"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/ucWfFd8aW1FbGMva9",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/192791"
+    },
+    "coordinates": {
+      "lat": 2,
+      "lon": 10
+    }
+  },
+  "GRC": {
+    "name": "Greece",
+    "code": "GRC",
+    "population": 10715549,
+    "flag": {
+      "svg": "flags/GRC.svg",
+      "emoji": "🇬🇷"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/LHGcAvuRyD2iKECC6",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/192307"
+    },
+    "coordinates": {
+      "lat": 39,
+      "lon": 22
+    }
+  },
+  "GTM": {
+    "name": "Guatemala",
+    "code": "GTM",
+    "population": 16858333,
+    "flag": {
+      "svg": "flags/GTM.svg",
+      "emoji": "🇬🇹"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/JoRAbem4Hxb9FYbVA",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/1521463"
+    },
+    "coordinates": {
+      "lat": 15.5,
+      "lon": -90.25
+    }
+  },
+  "GUY": {
+    "name": "Guyana",
+    "code": "GUY",
+    "population": 786559,
+    "flag": {
+      "svg": "flags/GUY.svg",
+      "emoji": "🇬🇾"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/DFsme2xEeugUAsCx5",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/287083"
+    },
+    "coordinates": {
+      "lat": 5,
+      "lon": -59
+    }
+  },
+  "HKG": {
+    "name": "Hong Kong",
+    "code": "HKG",
+    "population": 7500700,
+    "flag": {
+      "svg": "flags/HKG.svg",
+      "emoji": "🇭🇰"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/1sEnNmT47ffrC8MU8",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/913110"
+    },
+    "coordinates": {
+      "lat": 22.267,
+      "lon": 114.188
+    }
+  },
+  "HND": {
+    "name": "Honduras",
+    "code": "HND",
+    "population": 9904608,
+    "flag": {
+      "svg": "flags/HND.svg",
+      "emoji": "🇭🇳"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/BbeJK8Sk2VkMHbdF8",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/287670"
+    },
+    "coordinates": {
+      "lat": 15,
+      "lon": -86.5
+    }
+  },
+  "HRV": {
+    "name": "Croatia",
+    "code": "HRV",
+    "population": 4047200,
+    "flag": {
+      "svg": "flags/HRV.svg",
+      "emoji": "🇭🇷"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/qSG6xTKUmrYpwmGQ6",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/214885"
+    },
+    "coordinates": {
+      "lat": 45.16666666,
+      "lon": 15.5
+    }
+  },
+  "HTI": {
+    "name": "Haiti",
+    "code": "HTI",
+    "population": 11402533,
+    "flag": {
+      "svg": "flags/HTI.svg",
+      "emoji": "🇭🇹"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/9o13xtjuUdqFnHbn9",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/307829"
+    },
+    "coordinates": {
+      "lat": 19,
+      "lon": -72.41666666
+    }
+  },
+  "HUN": {
+    "name": "Hungary",
+    "code": "HUN",
+    "population": 9749763,
+    "flag": {
+      "svg": "flags/HUN.svg",
+      "emoji": "🇭🇺"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/9gfPupm5bffixiFJ6",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/21335"
+    },
+    "coordinates": {
+      "lat": 47,
+      "lon": 20
+    }
+  },
+  "IDN": {
+    "name": "Indonesia",
+    "code": "IDN",
+    "population": 273523621,
+    "flag": {
+      "svg": "flags/IDN.svg",
+      "emoji": "🇮🇩"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/9gfPupm5bffixiFJ6",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/21335"
+    },
+    "coordinates": {
+      "lat": -5,
+      "lon": 120
+    }
+  },
+  "IND": {
+    "name": "India",
+    "code": "IND",
+    "population": 1380004385,
+    "flag": {
+      "svg": "flags/IND.svg",
+      "emoji": "🇮🇳"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/WSk3fLwG4vtPQetp7",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/304716"
+    },
+    "coordinates": {
+      "lat": 20,
+      "lon": 77
+    }
+  },
+  "IRL": {
+    "name": "Ireland",
+    "code": "IRL",
+    "population": 4994724,
+    "flag": {
+      "svg": "flags/IRL.svg",
+      "emoji": "🇮🇪"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/hxd1BKxgpchStzQC6",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/62273"
+    },
+    "coordinates": {
+      "lat": 53,
+      "lon": -8
+    }
+  },
+  "IRN": {
+    "name": "Iran",
+    "code": "IRN",
+    "population": 83992953,
+    "flag": {
+      "svg": "flags/IRN.svg",
+      "emoji": "🇮🇷"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/dMgEGuacBPGYQnjY7",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/304938"
+    },
+    "coordinates": {
+      "lat": 32,
+      "lon": 53
+    }
+  },
+  "IRQ": {
+    "name": "Iraq",
+    "code": "IRQ",
+    "population": 40222503,
+    "flag": {
+      "svg": "flags/IRQ.svg",
+      "emoji": "🇮🇶"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/iL8Bmy1sUCW9fUk18",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/304934"
+    },
+    "coordinates": {
+      "lat": 33,
+      "lon": 44
+    }
+  },
+  "ISR": {
+    "name": "Israel",
+    "code": "ISR",
+    "population": 9216900,
+    "flag": {
+      "svg": "flags/ISR.svg",
+      "emoji": "🇮🇱"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/6UY1AH8XeafVwdC97",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/1473946"
+    },
+    "coordinates": {
+      "lat": 31.47,
+      "lon": 35.13
+    }
+  },
+  "ITA": {
+    "name": "Italy",
+    "code": "ITA",
+    "population": 59554023,
+    "flag": {
+      "svg": "flags/ITA.svg",
+      "emoji": "🇮🇹"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/8M1K27TDj7StTRTq8",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/365331"
+    },
+    "coordinates": {
+      "lat": 42.83333333,
+      "lon": 12.83333333
+    }
+  },
+  "JAM": {
+    "name": "Jamaica",
+    "code": "JAM",
+    "population": 2961161,
+    "flag": {
+      "svg": "flags/JAM.svg",
+      "emoji": "🇯🇲"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/Z8mQ6jxnRQKFwJy9A",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/555017"
+    },
+    "coordinates": {
+      "lat": 18.25,
+      "lon": -77.5
+    }
+  },
+  "JOR": {
+    "name": "Jordan",
+    "code": "JOR",
+    "population": 10203140,
+    "flag": {
+      "svg": "flags/JOR.svg",
+      "emoji": "🇯🇴"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/ko1dzSDKg8Gsi9A98",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/184818"
+    },
+    "coordinates": {
+      "lat": 31,
+      "lon": 36
+    }
+  },
+  "JPN": {
+    "name": "Japan",
+    "code": "JPN",
+    "population": 125836021,
+    "flag": {
+      "svg": "flags/JPN.svg",
+      "emoji": "🇯🇵"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/NGTLSCSrA8bMrvnX9",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/382313"
+    },
+    "coordinates": {
+      "lat": 36,
+      "lon": 138
+    }
+  },
+  "KAZ": {
+    "name": "Kazakhstan",
+    "code": "KAZ",
+    "population": 18754440,
+    "flag": {
+      "svg": "flags/KAZ.svg",
+      "emoji": "🇰🇿"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/8VohJGu7ShuzZYyeA",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/214665"
+    },
+    "coordinates": {
+      "lat": 48,
+      "lon": 68
+    }
+  },
+  "KEN": {
+    "name": "Kenya",
+    "code": "KEN",
+    "population": 53771300,
+    "flag": {
+      "svg": "flags/KEN.svg",
+      "emoji": "🇰🇪"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/Ni9M7wcCxf8bJHLX8",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/192798"
+    },
+    "coordinates": {
+      "lat": 1,
+      "lon": 38
+    }
+  },
+  "KGZ": {
+    "name": "Kyrgyzstan",
+    "code": "KGZ",
+    "population": 6591600,
+    "flag": {
+      "svg": "flags/KGZ.svg",
+      "emoji": "🇰🇬"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/SKG8BSMMQVvxkRkB7",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/178009"
+    },
+    "coordinates": {
+      "lat": 41,
+      "lon": 75
+    }
+  },
+  "KHM": {
+    "name": "Cambodia",
+    "code": "KHM",
+    "population": 16718971,
+    "flag": {
+      "svg": "flags/KHM.svg",
+      "emoji": "🇰🇭"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/nztQtFSrUXZymJaW8",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/49898"
+    },
+    "coordinates": {
+      "lat": 13,
+      "lon": 105
+    }
+  },
+  "KOR": {
+    "name": "South Korea",
+    "code": "KOR",
+    "population": 51780579,
+    "flag": {
+      "svg": "flags/KOR.svg",
+      "emoji": "🇰🇷"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/7ecjaJXefjAQhxjGA",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/307756"
+    },
+    "coordinates": {
+      "lat": 37,
+      "lon": 127.5
+    }
+  },
+  "UNK": {
+    "name": "Kosovo",
+    "code": "UNK",
+    "population": 1775378,
+    "flag": {
+      "svg": "flags/UNK.svg",
+      "emoji": "🇽🇰"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/CSC4Yc8SWPgburuD9",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/2088990"
+    },
+    "coordinates": {
+      "lat": 42.666667,
+      "lon": 21.166667
+    }
+  },
+  "KWT": {
+    "name": "Kuwait",
+    "code": "KWT",
+    "population": 4270563,
+    "flag": {
+      "svg": "flags/KWT.svg",
+      "emoji": "🇰🇼"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/aqr3aNQjS1BAvksJ7",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/305099"
+    },
+    "coordinates": {
+      "lat": 29.5,
+      "lon": 45.75
+    }
+  },
+  "LAO": {
+    "name": "Laos",
+    "code": "LAO",
+    "population": 7275556,
+    "flag": {
+      "svg": "flags/LAO.svg",
+      "emoji": "🇱🇦"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/F3asVB7sRKgSnwbE7",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/49903"
+    },
+    "coordinates": {
+      "lat": 18,
+      "lon": 105
+    }
+  },
+  "LBN": {
+    "name": "Lebanon",
+    "code": "LBN",
+    "population": 6825442,
+    "flag": {
+      "svg": "flags/LBN.svg",
+      "emoji": "🇱🇧"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/Sz5VCU8UFBqMyTdc9",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/184843"
+    },
+    "coordinates": {
+      "lat": 33.83333333,
+      "lon": 35.83333333
+    }
+  },
+  "LBR": {
+    "name": "Liberia",
+    "code": "LBR",
+    "population": 5057677,
+    "flag": {
+      "svg": "flags/LBR.svg",
+      "emoji": "🇱🇷"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/4VsHsc2oeGeRL3wg6",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/192780"
+    },
+    "coordinates": {
+      "lat": 6.5,
+      "lon": -9.5
+    }
+  },
+  "LBY": {
+    "name": "Libya",
+    "code": "LBY",
+    "population": 6871287,
+    "flag": {
+      "svg": "flags/LBY.svg",
+      "emoji": "🇱🇾"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/eLgGnaQWcJEdYRMy5",
+      "openStreetMaps": "openstreetmap.org/relation/192758"
+    },
+    "coordinates": {
+      "lat": 25,
+      "lon": 17
+    }
+  },
+  "LKA": {
+    "name": "Sri Lanka",
+    "code": "LKA",
+    "population": 21919000,
+    "flag": {
+      "svg": "flags/LKA.svg",
+      "emoji": "🇱🇰"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/VkPHoeFSfgzRQCDv8",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/536807"
+    },
+    "coordinates": {
+      "lat": 7,
+      "lon": 81
+    }
+  },
+  "LSO": {
+    "name": "Lesotho",
+    "code": "LSO",
+    "population": 2142252,
+    "flag": {
+      "svg": "flags/LSO.svg",
+      "emoji": "🇱🇸"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/H8gJi5mL4Cmd1SF28",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/2093234"
+    },
+    "coordinates": {
+      "lat": -29.5,
+      "lon": 28.5
+    }
+  },
+  "LTU": {
+    "name": "Lithuania",
+    "code": "LTU",
+    "population": 2794700,
+    "flag": {
+      "svg": "flags/LTU.svg",
+      "emoji": "🇱🇹"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/dd1s9rrLjrK2G8yY6",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/72596"
+    },
+    "coordinates": {
+      "lat": 56,
+      "lon": 24
+    }
+  },
+  "LUX": {
+    "name": "Luxembourg",
+    "code": "LUX",
+    "population": 632275,
+    "flag": {
+      "svg": "flags/LUX.svg",
+      "emoji": "🇱🇺"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/L6b2AgndgHprt2Ko9",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/2171347#map=10/49.8167/6.1335"
+    },
+    "coordinates": {
+      "lat": 49.75,
+      "lon": 6.16666666
+    }
+  },
+  "LVA": {
+    "name": "Latvia",
+    "code": "LVA",
+    "population": 1901548,
+    "flag": {
+      "svg": "flags/LVA.svg",
+      "emoji": "🇱🇻"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/iQpUkH7ghq31ZtXe9",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/72594"
+    },
+    "coordinates": {
+      "lat": 57,
+      "lon": 25
+    }
+  },
+  "MAC": {
+    "name": "Macau",
+    "code": "MAC",
+    "population": 649342,
+    "flag": {
+      "svg": "flags/MAC.svg",
+      "emoji": "🇲🇴"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/whymRdk3dZFfAAs4A",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/1867188"
+    },
+    "coordinates": {
+      "lat": 22.16666666,
+      "lon": 113.55
+    }
+  },
+  "MAR": {
+    "name": "Morocco",
+    "code": "MAR",
+    "population": 36910558,
+    "flag": {
+      "svg": "flags/MAR.svg",
+      "emoji": "🇲🇦"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/6oMv3dyBZg3iaXQ5A",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/3630439"
+    },
+    "coordinates": {
+      "lat": 32,
+      "lon": -5
+    }
+  },
+  "MDA": {
+    "name": "Moldova",
+    "code": "MDA",
+    "population": 2617820,
+    "flag": {
+      "svg": "flags/MDA.svg",
+      "emoji": "🇲🇩"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/JjmyUuULujnDeFPf7",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/58974"
+    },
+    "coordinates": {
+      "lat": 47,
+      "lon": 29
+    }
+  },
+  "MDG": {
+    "name": "Madagascar",
+    "code": "MDG",
+    "population": 27691019,
+    "flag": {
+      "svg": "flags/MDG.svg",
+      "emoji": "🇲🇬"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/AHQh2ABBaFW6Ngj26",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/447325"
+    },
+    "coordinates": {
+      "lat": -20,
+      "lon": 47
+    }
+  },
+  "MDV": {
+    "name": "Maldives",
+    "code": "MDV",
+    "population": 540542,
+    "flag": {
+      "svg": "flags/MDV.svg",
+      "emoji": "🇲🇻"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/MNAWGq9vEdbZ9vUV7",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/536773"
+    },
+    "coordinates": {
+      "lat": 3.25,
+      "lon": 73
+    }
+  },
+  "MEX": {
+    "name": "Mexico",
+    "code": "MEX",
+    "population": 128932753,
+    "flag": {
+      "svg": "flags/MEX.svg",
+      "emoji": "🇲🇽"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/s5g7imNPMDEePxzbA",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/114686"
+    },
+    "coordinates": {
+      "lat": 23,
+      "lon": -102
+    }
+  },
+  "MKD": {
+    "name": "North Macedonia",
+    "code": "MKD",
+    "population": 2077132,
+    "flag": {
+      "svg": "flags/MKD.svg",
+      "emoji": "🇲🇰"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/55Q8MEnF6ACdu3q79",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/53293"
+    },
+    "coordinates": {
+      "lat": 41.83333333,
+      "lon": 22
+    }
+  },
+  "MLI": {
+    "name": "Mali",
+    "code": "MLI",
+    "population": 20250834,
+    "flag": {
+      "svg": "flags/MLI.svg",
+      "emoji": "🇲🇱"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/u9mYJkCB19wyuzh27",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/192785"
+    },
+    "coordinates": {
+      "lat": 17,
+      "lon": -4
+    }
+  },
+  "MLT": {
+    "name": "Malta",
+    "code": "MLT",
+    "population": 525285,
+    "flag": {
+      "svg": "flags/MLT.svg",
+      "emoji": "🇲🇹"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/skXCqguxDxxEKVk47",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/365307"
+    },
+    "coordinates": {
+      "lat": 35.83333333,
+      "lon": 14.58333333
+    }
+  },
+  "MMR": {
+    "name": "Myanmar",
+    "code": "MMR",
+    "population": 54409794,
+    "flag": {
+      "svg": "flags/MMR.svg",
+      "emoji": "🇲🇲"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/4jrZyJkDERUfHyp26",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/50371"
+    },
+    "coordinates": {
+      "lat": 22,
+      "lon": 98
+    }
+  },
+  "MNE": {
+    "name": "Montenegro",
+    "code": "MNE",
+    "population": 621718,
+    "flag": {
+      "svg": "flags/MNE.svg",
+      "emoji": "🇲🇪"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/4THX1fM7WqANuPbB8",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/53296"
+    },
+    "coordinates": {
+      "lat": 42.5,
+      "lon": 19.3
+    }
+  },
+  "MNG": {
+    "name": "Mongolia",
+    "code": "MNG",
+    "population": 3278292,
+    "flag": {
+      "svg": "flags/MNG.svg",
+      "emoji": "🇲🇳"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/A1X7bMCKThBDNjzH6",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/161033"
+    },
+    "coordinates": {
+      "lat": 46,
+      "lon": 105
+    }
+  },
+  "MOZ": {
+    "name": "Mozambique",
+    "code": "MOZ",
+    "population": 31255435,
+    "flag": {
+      "svg": "flags/MOZ.svg",
+      "emoji": "🇲🇿"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/xCLcY9fzU6x4Pueu5",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/195273"
+    },
+    "coordinates": {
+      "lat": -18.25,
+      "lon": 35
+    }
+  },
+  "MRT": {
+    "name": "Mauritania",
+    "code": "MRT",
+    "population": 4649660,
+    "flag": {
+      "svg": "flags/MRT.svg",
+      "emoji": "🇲🇷"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/im2MmQ5jFjzxWBks5",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/192763"
+    },
+    "coordinates": {
+      "lat": 20,
+      "lon": -12
+    }
+  },
+  "MUS": {
+    "name": "Mauritius",
+    "code": "MUS",
+    "population": 1265740,
+    "flag": {
+      "svg": "flags/MUS.svg",
+      "emoji": "🇲🇺"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/PpKtZ4W3tir5iGrz7",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/535828"
+    },
+    "coordinates": {
+      "lat": -20.28333333,
+      "lon": 57.55
+    }
+  },
+  "MWI": {
+    "name": "Malawi",
+    "code": "MWI",
+    "population": 19129955,
+    "flag": {
+      "svg": "flags/MWI.svg",
+      "emoji": "🇲🇼"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/mc6z83pW9m98X2Ef6",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/195290"
+    },
+    "coordinates": {
+      "lat": -13.5,
+      "lon": 34
+    }
+  },
+  "MYS": {
+    "name": "Malaysia",
+    "code": "MYS",
+    "population": 32365998,
+    "flag": {
+      "svg": "flags/MYS.svg",
+      "emoji": "🇲🇾"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/qrY1PNeUXGyXDcPy6",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/2108121"
+    },
+    "coordinates": {
+      "lat": 2.5,
+      "lon": 112.5
+    }
+  },
+  "NAM": {
+    "name": "Namibia",
+    "code": "NAM",
+    "population": 2540916,
+    "flag": {
+      "svg": "flags/NAM.svg",
+      "emoji": "🇳🇦"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/oR1i8BFEYX3EY83WA",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/195266"
+    },
+    "coordinates": {
+      "lat": -22,
+      "lon": 17
+    }
+  },
+  "NER": {
+    "name": "Niger",
+    "code": "NER",
+    "population": 24206636,
+    "flag": {
+      "svg": "flags/NER.svg",
+      "emoji": "🇳🇪"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/VKNU2TLsZcgxM49c8",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/192786"
+    },
+    "coordinates": {
+      "lat": 16,
+      "lon": 8
+    }
+  },
+  "NGA": {
+    "name": "Nigeria",
+    "code": "NGA",
+    "population": 206139587,
+    "flag": {
+      "svg": "flags/NGA.svg",
+      "emoji": "🇳🇬"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/LTn417qWwBPFszuV9",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/192787"
+    },
+    "coordinates": {
+      "lat": 10,
+      "lon": 8
+    }
+  },
+  "NIC": {
+    "name": "Nicaragua",
+    "code": "NIC",
+    "population": 6624554,
+    "flag": {
+      "svg": "flags/NIC.svg",
+      "emoji": "🇳🇮"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/P77LaEVkKJKXneRC6",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/287666"
+    },
+    "coordinates": {
+      "lat": 13,
+      "lon": -85
+    }
+  },
+  "NLD": {
+    "name": "Netherlands",
+    "code": "NLD",
+    "population": 16655799,
+    "flag": {
+      "svg": "flags/NLD.svg",
+      "emoji": "🇳🇱"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/Hv6zQswGhFxoVVBm6",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/47796"
+    },
+    "coordinates": {
+      "lat": 52.5,
+      "lon": 5.75
+    }
+  },
+  "NOR": {
+    "name": "Norway",
+    "code": "NOR",
+    "population": 5379475,
+    "flag": {
+      "svg": "flags/NOR.svg",
+      "emoji": "🇳🇴"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/htWRrphA7vNgQNdSA",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/2978650"
+    },
+    "coordinates": {
+      "lat": 62,
+      "lon": 10
+    }
+  },
+  "NPL": {
+    "name": "Nepal",
+    "code": "NPL",
+    "population": 29136808,
+    "flag": {
+      "svg": "flags/NPL.svg",
+      "emoji": "🇳🇵"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/UMj2zpbQp7B5c3yT7",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/184633"
+    },
+    "coordinates": {
+      "lat": 28,
+      "lon": 84
+    }
+  },
+  "NZL": {
+    "name": "New Zealand",
+    "code": "NZL",
+    "population": 5084300,
+    "flag": {
+      "svg": "flags/NZL.svg",
+      "emoji": "🇳🇿"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/xXiDQo65dwdpw9iu8",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/556706#map=5/-46.710/172.046"
+    },
+    "coordinates": {
+      "lat": -41,
+      "lon": 174
+    }
+  },
+  "OMN": {
+    "name": "Oman",
+    "code": "OMN",
+    "population": 5106622,
+    "flag": {
+      "svg": "flags/OMN.svg",
+      "emoji": "🇴🇲"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/L2BoXoAwDDwWecnw5",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/305138"
+    },
+    "coordinates": {
+      "lat": 21,
+      "lon": 57
+    }
+  },
+  "PAK": {
+    "name": "Pakistan",
+    "code": "PAK",
+    "population": 220892331,
+    "flag": {
+      "svg": "flags/PAK.svg",
+      "emoji": "🇵🇰"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/5LYujdfR5yLUXoERA",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/307573"
+    },
+    "coordinates": {
+      "lat": 30,
+      "lon": 70
+    }
+  },
+  "PAN": {
+    "name": "Panama",
+    "code": "PAN",
+    "population": 4314768,
+    "flag": {
+      "svg": "flags/PAN.svg",
+      "emoji": "🇵🇦"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/sEN7sKqeawa5oPNLA",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/287668"
+    },
+    "coordinates": {
+      "lat": 9,
+      "lon": -80
+    }
+  },
+  "PER": {
+    "name": "Peru",
+    "code": "PER",
+    "population": 32971846,
+    "flag": {
+      "svg": "flags/PER.svg",
+      "emoji": "🇵🇪"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/uDWEUaXNcZTng1fP6",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/288247"
+    },
+    "coordinates": {
+      "lat": -10,
+      "lon": -76
+    }
+  },
+  "PHL": {
+    "name": "Philippines",
+    "code": "PHL",
+    "population": 109581085,
+    "flag": {
+      "svg": "flags/PHL.svg",
+      "emoji": "🇵🇭"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/k8T2fb5VMUfsWFX6A",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/443174"
+    },
+    "coordinates": {
+      "lat": 13,
+      "lon": 122
+    }
+  },
+  "PNG": {
+    "name": "Papua New Guinea",
+    "code": "PNG",
+    "population": 8947027,
+    "flag": {
+      "svg": "flags/PNG.svg",
+      "emoji": "🇵🇬"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/ChGmzZBjZ3vnBwR2A",
+      "openStreetMaps": "https://goo.gl/maps/ChGmzZBjZ3vnBwR2A"
+    },
+    "coordinates": {
+      "lat": -6,
+      "lon": 147
+    }
+  },
+  "POL": {
+    "name": "Poland",
+    "code": "POL",
+    "population": 37950802,
+    "flag": {
+      "svg": "flags/POL.svg",
+      "emoji": "🇵🇱"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/gY9Xw4Sf4415P4949",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/49715"
+    },
+    "coordinates": {
+      "lat": 52,
+      "lon": 20
+    }
+  },
+  "PRI": {
+    "name": "Puerto Rico",
+    "code": "PRI",
+    "population": 3194034,
+    "flag": {
+      "svg": "flags/PRI.svg",
+      "emoji": "🇵🇷"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/sygfDbtwn389wu8x5",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/4422604"
+    },
+    "coordinates": {
+      "lat": 18.25,
+      "lon": -66.5
+    }
+  },
+  "PRK": {
+    "name": "North Korea",
+    "code": "PRK",
+    "population": 25778815,
+    "flag": {
+      "svg": "flags/PRK.svg",
+      "emoji": "🇰🇵"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/9q5T2DMeH5JL7Tky6",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/192734"
+    },
+    "coordinates": {
+      "lat": 40,
+      "lon": 127
+    }
+  },
+  "PRT": {
+    "name": "Portugal",
+    "code": "PRT",
+    "population": 10305564,
+    "flag": {
+      "svg": "flags/PRT.svg",
+      "emoji": "🇵🇹"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/BaTBSyc4GWMmbAKB8",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/295480"
+    },
+    "coordinates": {
+      "lat": 39.5,
+      "lon": -8
+    }
+  },
+  "PRY": {
+    "name": "Paraguay",
+    "code": "PRY",
+    "population": 7132530,
+    "flag": {
+      "svg": "flags/PRY.svg",
+      "emoji": "🇵🇾"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/JtnqG73WJn1Gx6mz6",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/287077"
+    },
+    "coordinates": {
+      "lat": -23,
+      "lon": -58
+    }
+  },
+  "PSE": {
+    "name": "Palestine",
+    "code": "PSE",
+    "population": 4803269,
+    "flag": {
+      "svg": "flags/PSE.svg",
+      "emoji": "🇵🇸"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/QvTbkRdmdWEoYAmt5",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/1703814"
+    },
+    "coordinates": {
+      "lat": 31.9,
+      "lon": 35.2
+    }
+  },
+  "QAT": {
+    "name": "Qatar",
+    "code": "QAT",
+    "population": 2881060,
+    "flag": {
+      "svg": "flags/QAT.svg",
+      "emoji": "🇶🇦"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/ZV76Y49z7LLUZ2KQ6",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/305095"
+    },
+    "coordinates": {
+      "lat": 25.5,
+      "lon": 51.25
+    }
+  },
+  "REU": {
+    "name": "Réunion",
+    "code": "REU",
+    "population": 840974,
+    "flag": {
+      "svg": "flags/REU.svg",
+      "emoji": "🇷🇪"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/wWpBrXsp8UHVbah29",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/1785276"
+    },
+    "coordinates": {
+      "lat": -21.15,
+      "lon": 55.5
+    }
+  },
+  "ROU": {
+    "name": "Romania",
+    "code": "ROU",
+    "population": 19286123,
+    "flag": {
+      "svg": "flags/ROU.svg",
+      "emoji": "🇷🇴"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/845hAgCf1mDkN3vr7",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/90689"
+    },
+    "coordinates": {
+      "lat": 46,
+      "lon": 25
+    }
+  },
+  "RUS": {
+    "name": "Russia",
+    "code": "RUS",
+    "population": 144104080,
+    "flag": {
+      "svg": "flags/RUS.svg",
+      "emoji": "🇷🇺"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/4F4PpDhGJgVvLby57",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/60189#map=3/65.15/105.29"
+    },
+    "coordinates": {
+      "lat": 60,
+      "lon": 100
+    }
+  },
+  "RWA": {
+    "name": "Rwanda",
+    "code": "RWA",
+    "population": 12952209,
+    "flag": {
+      "svg": "flags/RWA.svg",
+      "emoji": "🇷🇼"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/j5xb5r7CLqjYbyP86",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/171496"
+    },
+    "coordinates": {
+      "lat": -2,
+      "lon": 30
+    }
+  },
+  "SAU": {
+    "name": "Saudi Arabia",
+    "code": "SAU",
+    "population": 34813867,
+    "flag": {
+      "svg": "flags/SAU.svg",
+      "emoji": "🇸🇦"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/5PSjvdJ1AyaLFRrG9",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/307584"
+    },
+    "coordinates": {
+      "lat": 25,
+      "lon": 45
+    }
+  },
+  "SDN": {
+    "name": "Sudan",
+    "code": "SDN",
+    "population": 43849269,
+    "flag": {
+      "svg": "flags/SDN.svg",
+      "emoji": "🇸🇩"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/bNW7YUJCaqR8zcXn7",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/192789"
+    },
+    "coordinates": {
+      "lat": 15,
+      "lon": 30
+    }
+  },
+  "SEN": {
+    "name": "Senegal",
+    "code": "SEN",
+    "population": 16743930,
+    "flag": {
+      "svg": "flags/SEN.svg",
+      "emoji": "🇸🇳"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/o5f1uD5nyihCL3HCA",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/192775"
+    },
+    "coordinates": {
+      "lat": 14,
+      "lon": -14
+    }
+  },
+  "SGP": {
+    "name": "Singapore",
+    "code": "SGP",
+    "population": 5685807,
+    "flag": {
+      "svg": "flags/SGP.svg",
+      "emoji": "🇸🇬"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/QbQt9Y9b5KFzsahV6",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/536780"
+    },
+    "coordinates": {
+      "lat": 1.36666666,
+      "lon": 103.8
+    }
+  },
+  "SLB": {
+    "name": "Solomon Islands",
+    "code": "SLB",
+    "population": 686878,
+    "flag": {
+      "svg": "flags/SLB.svg",
+      "emoji": "🇸🇧"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/JbPkx86Ywjv8C1n8A",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/1857436"
+    },
+    "coordinates": {
+      "lat": -8,
+      "lon": 159
+    }
+  },
+  "SLE": {
+    "name": "Sierra Leone",
+    "code": "SLE",
+    "population": 7976985,
+    "flag": {
+      "svg": "flags/SLE.svg",
+      "emoji": "🇸🇱"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/jhacar85oq9QaeKB7",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/192777"
+    },
+    "coordinates": {
+      "lat": 8.5,
+      "lon": -11.5
+    }
+  },
+  "SLV": {
+    "name": "El Salvador",
+    "code": "SLV",
+    "population": 6486201,
+    "flag": {
+      "svg": "flags/SLV.svg",
+      "emoji": "🇸🇻"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/cZnCEi5sEMQtKKcB7",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/1520612"
+    },
+    "coordinates": {
+      "lat": 13.83333333,
+      "lon": -88.91666666
+    }
+  },
+  "SOM": {
+    "name": "Somalia",
+    "code": "SOM",
+    "population": 15893219,
+    "flag": {
+      "svg": "flags/SOM.svg",
+      "emoji": "🇸🇴"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/8of8q7D1a8p7R6Fc9",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/192799"
+    },
+    "coordinates": {
+      "lat": 10,
+      "lon": 49
+    }
+  },
+  "SRB": {
+    "name": "Serbia",
+    "code": "SRB",
+    "population": 6908224,
+    "flag": {
+      "svg": "flags/SRB.svg",
+      "emoji": "🇷🇸"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/2Aqof7aV2Naq8YEK8",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/1741311"
+    },
+    "coordinates": {
+      "lat": 44,
+      "lon": 21
+    }
+  },
+  "SSD": {
+    "name": "South Sudan",
+    "code": "SSD",
+    "population": 11193729,
+    "flag": {
+      "svg": "flags/SSD.svg",
+      "emoji": "🇸🇸"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/Zm1AYCXb9HSNF1P27",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/1656678"
+    },
+    "coordinates": {
+      "lat": 7,
+      "lon": 30
+    }
+  },
+  "SUR": {
+    "name": "Suriname",
+    "code": "SUR",
+    "population": 586634,
+    "flag": {
+      "svg": "flags/SUR.svg",
+      "emoji": "🇸🇷"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/iy7TuQLSi4qgoBoG7",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/287082"
+    },
+    "coordinates": {
+      "lat": 4,
+      "lon": -56
+    }
+  },
+  "SVK": {
+    "name": "Slovakia",
+    "code": "SVK",
+    "population": 5458827,
+    "flag": {
+      "svg": "flags/SVK.svg",
+      "emoji": "🇸🇰"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/uNSH2wW4bLoZVYJj7",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/14296"
+    },
+    "coordinates": {
+      "lat": 48.66666666,
+      "lon": 19.5
+    }
+  },
+  "SVN": {
+    "name": "Slovenia",
+    "code": "SVN",
+    "population": 2100126,
+    "flag": {
+      "svg": "flags/SVN.svg",
+      "emoji": "🇸🇮"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/7zgFmswcCJh5L5D49",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/218657"
+    },
+    "coordinates": {
+      "lat": 46.11666666,
+      "lon": 14.81666666
+    }
+  },
+  "SWE": {
+    "name": "Sweden",
+    "code": "SWE",
+    "population": 10353442,
+    "flag": {
+      "svg": "flags/SWE.svg",
+      "emoji": "🇸🇪"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/iqygE491ADVgnBW39",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/52822"
+    },
+    "coordinates": {
+      "lat": 62,
+      "lon": 15
+    }
+  },
+  "SWZ": {
+    "name": "Eswatini",
+    "code": "SWZ",
+    "population": 1160164,
+    "flag": {
+      "svg": "flags/SWZ.svg",
+      "emoji": "🇸🇿"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/cUY79eqQihFSE8hV6",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/88210"
+    },
+    "coordinates": {
+      "lat": -26.5,
+      "lon": 31.5
+    }
+  },
+  "SYR": {
+    "name": "Syria",
+    "code": "SYR",
+    "population": 17500657,
+    "flag": {
+      "svg": "flags/SYR.svg",
+      "emoji": "🇸🇾"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/Xe3VnFbwdb4nv2SM9",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/184840"
+    },
+    "coordinates": {
+      "lat": 35,
+      "lon": 38
+    }
+  },
+  "TCD": {
+    "name": "Chad",
+    "code": "TCD",
+    "population": 16425859,
+    "flag": {
+      "svg": "flags/TCD.svg",
+      "emoji": "🇹🇩"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/ziUdAZ8skuNfx5Hx7",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/2361304"
+    },
+    "coordinates": {
+      "lat": 15,
+      "lon": 19
+    }
+  },
+  "TGO": {
+    "name": "Togo",
+    "code": "TGO",
+    "population": 8278737,
+    "flag": {
+      "svg": "flags/TGO.svg",
+      "emoji": "🇹🇬"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/jzAa9feXuXPrKVb89",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/192782"
+    },
+    "coordinates": {
+      "lat": 8,
+      "lon": 1.16666666
+    }
+  },
+  "THA": {
+    "name": "Thailand",
+    "code": "THA",
+    "population": 69799978,
+    "flag": {
+      "svg": "flags/THA.svg",
+      "emoji": "🇹🇭"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/qeU6uqsfW4nCCwzw9",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/2067731"
+    },
+    "coordinates": {
+      "lat": 15,
+      "lon": 100
+    }
+  },
+  "TJK": {
+    "name": "Tajikistan",
+    "code": "TJK",
+    "population": 9537642,
+    "flag": {
+      "svg": "flags/TJK.svg",
+      "emoji": "🇹🇯"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/8rQgW88jEXijhVb58",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/214626"
+    },
+    "coordinates": {
+      "lat": 39,
+      "lon": 71
+    }
+  },
+  "TKM": {
+    "name": "Turkmenistan",
+    "code": "TKM",
+    "population": 6031187,
+    "flag": {
+      "svg": "flags/TKM.svg",
+      "emoji": "🇹🇲"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/cgfUcaQHSWKuqeKk9",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/223026"
+    },
+    "coordinates": {
+      "lat": 40,
+      "lon": 60
+    }
+  },
+  "TLS": {
+    "name": "Timor-Leste",
+    "code": "TLS",
+    "population": 1318442,
+    "flag": {
+      "svg": "flags/TLS.svg",
+      "emoji": "🇹🇱"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/sFqBC9zjgUXPR1iTA",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/305142"
+    },
+    "coordinates": {
+      "lat": -8.83333333,
+      "lon": 125.91666666
+    }
+  },
+  "TTO": {
+    "name": "Trinidad and Tobago",
+    "code": "TTO",
+    "population": 1399491,
+    "flag": {
+      "svg": "flags/TTO.svg",
+      "emoji": "🇹🇹"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/NrRfDEWoG8FGZqWY7",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/555717"
+    },
+    "coordinates": {
+      "lat": 11,
+      "lon": -61
+    }
+  },
+  "TUN": {
+    "name": "Tunisia",
+    "code": "TUN",
+    "population": 11818618,
+    "flag": {
+      "svg": "flags/TUN.svg",
+      "emoji": "🇹🇳"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/KgUmpZdUuNRaougs8",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/192757"
+    },
+    "coordinates": {
+      "lat": 34,
+      "lon": 9
+    }
+  },
+  "TUR": {
+    "name": "Turkey",
+    "code": "TUR",
+    "population": 84339067,
+    "flag": {
+      "svg": "flags/TUR.svg",
+      "emoji": "🇹🇷"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/dXFFraiUDfcB6Quk6",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/174737"
+    },
+    "coordinates": {
+      "lat": 39,
+      "lon": 35
+    }
+  },
+  "TWN": {
+    "name": "Taiwan",
+    "code": "TWN",
+    "population": 23503349,
+    "flag": {
+      "svg": "flags/TWN.svg",
+      "emoji": "🇹🇼"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/HgMKFQjNadF3Wa6B6",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/449220"
+    },
+    "coordinates": {
+      "lat": 23.5,
+      "lon": 121
+    }
+  },
+  "TZA": {
+    "name": "Tanzania",
+    "code": "TZA",
+    "population": 59734213,
+    "flag": {
+      "svg": "flags/TZA.svg",
+      "emoji": "🇹🇿"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/NWYMqZYXte4zGZ2Q8",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/195270"
+    },
+    "coordinates": {
+      "lat": -6,
+      "lon": 35
+    }
+  },
+  "UGA": {
+    "name": "Uganda",
+    "code": "UGA",
+    "population": 45741000,
+    "flag": {
+      "svg": "flags/UGA.svg",
+      "emoji": "🇺🇬"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/Y7812hFiGa8LD9N68",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/192796"
+    },
+    "coordinates": {
+      "lat": 1,
+      "lon": 32
+    }
+  },
+  "UKR": {
+    "name": "Ukraine",
+    "code": "UKR",
+    "population": 44134693,
+    "flag": {
+      "svg": "flags/UKR.svg",
+      "emoji": "🇺🇦"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/DvgJMiPJ7aozKFZv7",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/60199"
+    },
+    "coordinates": {
+      "lat": 49,
+      "lon": 32
+    }
+  },
+  "URY": {
+    "name": "Uruguay",
+    "code": "URY",
+    "population": 3473727,
+    "flag": {
+      "svg": "flags/URY.svg",
+      "emoji": "🇺🇾"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/tiQ9Baekb1jQtDSD9",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/287072"
+    },
+    "coordinates": {
+      "lat": -33,
+      "lon": -56
+    }
+  },
+  "USA": {
+    "name": "United States",
+    "code": "USA",
+    "population": 329484123,
+    "flag": {
+      "svg": "flags/USA.svg",
+      "emoji": "🇺🇸"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/e8M246zY4BSjkjAv6",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/148838#map=2/20.6/-85.8"
+    },
+    "coordinates": {
+      "lat": 38,
+      "lon": -97
+    }
+  },
+  "UZB": {
+    "name": "Uzbekistan",
+    "code": "UZB",
+    "population": 34232050,
+    "flag": {
+      "svg": "flags/UZB.svg",
+      "emoji": "🇺🇿"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/AJpo6MjMx23qSWCz8",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/196240"
+    },
+    "coordinates": {
+      "lat": 41,
+      "lon": 64
+    }
+  },
+  "VEN": {
+    "name": "Venezuela",
+    "code": "VEN",
+    "population": 28435943,
+    "flag": {
+      "svg": "flags/VEN.svg",
+      "emoji": "🇻🇪"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/KLCwDN8sec7z2kse9",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/272644"
+    },
+    "coordinates": {
+      "lat": 8,
+      "lon": -66
+    }
+  },
+  "VNM": {
+    "name": "Vietnam",
+    "code": "VNM",
+    "population": 97338583,
+    "flag": {
+      "svg": "flags/VNM.svg",
+      "emoji": "🇻🇳"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/PCpVt9WzdJ9A9nEZ9",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/49915"
+    },
+    "coordinates": {
+      "lat": 16.16666666,
+      "lon": 107.83333333
+    }
+  },
+  "YEM": {
     "name": "Yemen",
-    "code": "ye",
-    "population": 28498687,
-    "flag": "flags/ye.svg"
+    "code": "YEM",
+    "population": 29825968,
+    "flag": {
+      "svg": "flags/YEM.svg",
+      "emoji": "🇾🇪"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/WCmE76HKcLideQQw7",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/305092"
+    },
+    "coordinates": {
+      "lat": 15,
+      "lon": 48
+    }
   },
-  "zm": {
+  "ZAF": {
+    "name": "South Africa",
+    "code": "ZAF",
+    "population": 59308690,
+    "flag": {
+      "svg": "flags/ZAF.svg",
+      "emoji": "🇿🇦"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/CLCZ1R8Uz1KpYhRv6",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/87565"
+    },
+    "coordinates": {
+      "lat": -29,
+      "lon": 24
+    }
+  },
+  "ZMB": {
     "name": "Zambia",
-    "code": "zm",
-    "population": 17351822,
-    "flag": "flags/zm.svg"
+    "code": "ZMB",
+    "population": 18383956,
+    "flag": {
+      "svg": "flags/ZMB.svg",
+      "emoji": "🇿🇲"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/mweBcqvW8TppZW6q9",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/195271"
+    },
+    "coordinates": {
+      "lat": -15,
+      "lon": 30
+    }
   },
-  "zw": {
+  "ZWE": {
     "name": "Zimbabwe",
-    "code": "zw",
-    "population": 14439018,
-    "flag": "flags/zw.svg"
+    "code": "ZWE",
+    "population": 14862927,
+    "flag": {
+      "svg": "flags/ZWE.svg",
+      "emoji": "🇿🇼"
+    },
+    "maps": {
+      "googleMaps": "https://goo.gl/maps/M26BqdwQctqxXS65A",
+      "openStreetMaps": "https://www.openstreetmap.org/relation/195272"
+    },
+    "coordinates": {
+      "lat": -20,
+      "lon": 30
+    }
   }
 }

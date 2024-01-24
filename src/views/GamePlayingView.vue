@@ -2,7 +2,7 @@
 import { formatCompactNumber } from '~/lib/compact-numbers';
 
 const game = useGameStore();
-const flagURL = computed(() => new URL(`../../export/${game.currentCountry.flag}`, import.meta.url));
+const flagURL = computed(() => new URL(`../../export/${game.currentCountry.flag.svg}`, import.meta.url));
 
 onKeyStroke('Enter', () => {
   if (game.state === GameState.Playing && game.round.isCompleted)

@@ -1,27 +1,37 @@
 import fs from 'fs/promises';
 import path from 'path';
 import url from 'url';
-import fetch from 'node-fetch';
 
 const __dirname = path.dirname(url.fileURLToPath(import.meta.url));
 
-const COUNTRY_JSON_GIT_BASE_URL
-  = 'https://raw.githubusercontent.com/samayo/country-json/master/src';
-const COUNTRY_BY_ABBREVIATION_FILE_URL = `${COUNTRY_JSON_GIT_BASE_URL}/country-by-abbreviation.json`;
-const COUNTRY_BY_POPULATION_FILE_URL = `${COUNTRY_JSON_GIT_BASE_URL}/country-by-population.json`;
-const COUNTRY_BY_FLAG_FILE_URL = `${COUNTRY_JSON_GIT_BASE_URL}/country-by-flag.json`;
+const EXPORT_BASE_PATH = path.join(__dirname, 'export');
 
-async function base64SVGImageToFile(code, source) {
+const MINIMUM_COUNTRY_POPULATION = 500_000;
+
+async function fileExists(filePath) {
   try {
-    const fileName = path.join(__dirname, 'export', 'flags', `${code}.svg`);
-    const base64Data = source.replace(/^data:([A-Za-z-+\/]+);base64,/, '');
-    const binaryData = Buffer.from(base64Data, 'base64');
-    await fs.writeFile(fileName, binaryData, { flag: 'w', encoding: 'binary' });
-
-    return path.relative(path.join(__dirname, 'export'), fileName);
+    await fs.access(filePath);
+    return true;
   }
   catch (e) {
-    console.error('Unable to write base64 image file to disk', e);
+    return false;
+  }
+}
+
+async function downloadFile(sourceUrl, { to }) {
+  try {
+    if (await fileExists(to)) {
+      console.log(`Skipping file download, file already exists. "${to}"`);
+      return path.relative(EXPORT_BASE_PATH, to);
+    }
+
+    const fileContents = await fetch(sourceUrl).then(res => res.text());
+    await fs.writeFile(to, fileContents, { encoding: 'utf-8' });
+
+    return path.relative(EXPORT_BASE_PATH, to);
+  }
+  catch (e) {
+    console.error(`Unable to download flag "${to}" image file to disk`, e);
 
     return null;
   }
@@ -29,54 +39,36 @@ async function base64SVGImageToFile(code, source) {
 
 async function exportCountriesJSON(countries) {
   await fs.writeFile(
-    path.join(__dirname, 'export', 'countries.json'),
+    path.join(EXPORT_BASE_PATH, 'countries.json'),
     JSON.stringify(countries, null, 2),
-    { flag: 'w' },
   );
 }
 
 async function main() {
-  fs.mkdir(path.join(__dirname, 'export', 'flags'), { recursive: true });
+  fs.mkdir(path.join(EXPORT_BASE_PATH, 'flags'), { recursive: true });
 
-  const countryByAbbreviation = await fetch(
-    COUNTRY_BY_ABBREVIATION_FILE_URL,
-  ).then(response => response.json());
+  const countriesFileContents = await fs.readFile(path.join(__dirname, 'countriesV3.json'));
 
-  const countryByPopulation = await fetch(COUNTRY_BY_POPULATION_FILE_URL).then(
-    response => response.json(),
-  );
-
-  const countryByFlag = await fetch(COUNTRY_BY_FLAG_FILE_URL).then(response =>
-    response.json(),
-  );
+  const rawCountries = JSON.parse(countriesFileContents);
 
   const countries = {};
 
-  for (const entry of countryByAbbreviation) {
-    const abbreviation = entry.abbreviation.toLowerCase();
-    const matchingPopulation = countryByPopulation.find(
-      ({ country }) => entry.country === country,
-    );
-    const matchingFlag = countryByFlag.find(
-      ({ country }) => entry.country === country,
-    );
-    if (!matchingFlag?.flag_base64 || !matchingPopulation)
+  for (const country of rawCountries) {
+    if (country.population <= MINIMUM_COUNTRY_POPULATION)
       continue;
 
-    // filter out countries with small populations
-    if (matchingPopulation.population < 100_000)
-      continue;
+    const [lat, lon] = country.latlng;
 
-    const fileName = await base64SVGImageToFile(
-      abbreviation,
-      matchingFlag.flag_base64,
-    );
-
-    countries[abbreviation] = {
-      name: entry.country,
-      code: abbreviation,
-      population: matchingPopulation.population,
-      flag: fileName,
+    countries[country.cca3] = {
+      name: country.name.common,
+      code: country.cca3,
+      population: country.population,
+      flag: {
+        svg: await downloadFile(country.flags[0], { to: path.join(EXPORT_BASE_PATH, 'flags', `${country.cca3}.svg`) }),
+        emoji: country.flag,
+      },
+      maps: country.maps,
+      coordinates: { lat, lon },
     };
   }
 

@@ -5,16 +5,12 @@ import { useGameRoundStore } from './gameRound';
 import { useGameHistoryStore } from './gameHistory';
 import { calculateScore, percentageToAnswer } from '~/lib/score';
 
+import type { Country } from '~/types';
+
 export enum GameState {
   NotStarted = 1,
   Playing,
   Finished,
-}
-export interface Country {
-  name: string
-  code: string
-  population: number
-  flag: string
 }
 
 export interface GameSettings {
