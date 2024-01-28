@@ -8,13 +8,14 @@ const props = defineProps({
 </script>
 
 <template>
-  <div class="g-setting-card font-900 w-[80px] h-[80px] lg:w-[120px] lg:h-[120px] lg:text-xl" :class="{ 'g-setting-card--active': props.active }">
+  <div class="g-setting-card font-900 h-[80px] lg:h-[120px] lg:text-xl" :class="{ 'g-setting-card--active': props.active }">
     <span><slot /></span>
   </div>
 </template>
 
 <style scoped lang="scss">
 .g-setting-card {
+  flex-grow: 1;
   display: flex;
   justify-content: center;
   align-items: center;

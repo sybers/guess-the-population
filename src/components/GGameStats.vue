@@ -22,10 +22,6 @@ const game = useGameStore();
   border-radius: 12px;
   background-color: #242629;
 
-  @media (min-width: 1024px) {
-    display: inline-flex;
-  }
-
   &__stat {
     padding: 8px 12px;
     border-radius: 6px;

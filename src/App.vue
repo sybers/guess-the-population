@@ -36,12 +36,14 @@ useHead({
 </script>
 
 <template>
-  <main class="h-full relative flex flex-col p-6 lg:p-4 text-gray-700 dark:text-gray-200">
-    <div class="flex grow">
-      <component :is="gameStateComponent" class="w-full" />
+  <main class="h-full relative flex flex-row text-gray-700 dark:text-gray-200">
+    <div class="relative hidden md:block md:w-1/2">
+      <GGlobe class="absolute w-screen h-screen inset-0 translate-x-[-30%] -z-1" />
     </div>
-    <div class="flex justify-center">
-      <GGameStats v-if="game.state === GameState.Playing" />
+
+    <div class="md:w-1/2 flex grow flex-col p-12">
+      <component :is="gameStateComponent" class="w-full grow" />
+      <GGameStats v-if="game.state === GameState.Playing" class="w-full mt-6" />
     </div>
     <GFooter v-if="game.state === GameState.NotStarted" />
   </main>

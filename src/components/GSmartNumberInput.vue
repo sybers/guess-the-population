@@ -30,9 +30,8 @@ const onUpdateModelValue = (event: Event) => {
   background-color: var(--color-bg-muted);
 
   @media (min-width: 1024px) {
-    padding: 16px 28px;
-    font-size: 24px;
-    max-width: 24rem;
+    padding: 12px 24px;
+    font-size: 20px;
   }
 }
 </style>

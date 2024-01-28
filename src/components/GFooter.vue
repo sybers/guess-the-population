@@ -28,15 +28,10 @@
 .g-footer {
   position: fixed;
   bottom: 1rem;
-  right: 2rem;
+  left: 2rem;
 
   font-size: 1.25rem;
   line-height: 1.75rem;
-
-  @media (min-width: 1024px) {
-    right: unset;
-    left: 2rem;
-  }
 }
 
 .about-link {

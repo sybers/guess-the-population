@@ -11,6 +11,7 @@ declare module 'vue' {
     GFlag: typeof import('./components/GFlag.vue')['default']
     GFooter: typeof import('./components/GFooter.vue')['default']
     GGameStats: typeof import('./components/GGameStats.vue')['default']
+    GGlobe: typeof import('./components/GGlobe.vue')['default']
     GIconExternalLink: typeof import('./components/GIconExternalLink.vue')['default']
     GLogo: typeof import('./components/GLogo.vue')['default']
     GModal: typeof import('./components/GModal.vue')['default']
