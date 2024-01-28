@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import anime from 'animejs';
 import { storeToRefs } from 'pinia';
 import * as THREE from 'three';
 import ThreeGlobe from 'three-globe';
@@ -40,11 +41,19 @@ function pointOfView({ latitude, longitude }: { latitude: number; longitude: num
     return;
 
   const { x, y, z } = Globe.getCoords(latitude, longitude, CAMERA_ALTITUDE);
-  camera.position.x = x;
-  camera.position.y = y;
-  camera.position.z = z;
-
-  camera.lookAt(Globe.position);
+  anime({
+    targets: camera.position,
+    x,
+    y,
+    z,
+    update: () => {
+      camera.lookAt(Globe.position);
+    },
+    complete: () => {
+      camera.lookAt(Globe.position);
+    },
+    easing: 'easeInOutQuad',
+  });
 }
 
 useRafFn(() => {
