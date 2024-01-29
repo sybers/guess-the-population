@@ -34,7 +34,7 @@ export const useGameStore = defineStore('game', () => {
     return countries.value.filter(country => history.previousRounds.findIndex(round => round.country.code === country.code) === -1);
   });
 
-  const currentCountryIndex = ref(0);
+  const currentCountryIndex = ref(-1);
   const currentCountry = computed(() => countriesNotInPreviousRounds.value[currentCountryIndex.value]);
 
   const roundScore = computed(() => calculateScore(currentCountry.value.population, round.guessAsNumber));

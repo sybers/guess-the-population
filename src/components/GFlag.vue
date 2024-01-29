@@ -28,8 +28,6 @@ normalMapTexture.wrapS = THREE.RepeatWrapping;
 normalMapTexture.wrapT = THREE.RepeatWrapping;
 
 function createFlag(loader: THREE.TextureLoader) {
-  const group = new THREE.Group();
-
   const geometry = new THREE.PlaneGeometry(5, 3, 50, 30);
   const material = new THREE.MeshStandardMaterial({
     map: loader.load(props.src),
@@ -38,17 +36,7 @@ function createFlag(loader: THREE.TextureLoader) {
     normalScale: new THREE.Vector2(0.5, 0.5),
   });
 
-  const flag = new THREE.Mesh(geometry, material);
-  group.add(flag);
-
-  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 3.2, 12, 12, false), new THREE.MeshStandardMaterial({ color: 0x888888 }));
-  pole.position.x = -2.6;
-  pole.rotation.x = -0.1;
-  group.add(pole);
-
-  scene.add(group);
-
-  return flag;
+  return new THREE.Mesh(geometry, material);
 }
 
 const flag = createFlag(loader);
@@ -80,12 +68,11 @@ const animate = () => {
     for (let vertexIndex = 0; vertexIndex < positionAttribute.count; vertexIndex++) {
       vertex.fromBufferAttribute(positionAttribute, vertexIndex);
 
-      const waveX1 = 0.15 * Math.sin(vertex.x * 2 + t * 3);
-      const waveX2 = 0.1 * Math.sin(vertex.x * 3 + t * 2);
-      const waveY1 = 0.05 * Math.sin(vertex.y * 2 + t * 0.5);
-      const mult = (vertex.x + 2.5) / 5;
+      const waveX1 = 0.05 * Math.sin(vertex.x * 2 + t * 3);
+      const waveX2 = 0.015 * Math.sin(vertex.x * 3 + t * 2);
+      const waveY1 = 0.025 * Math.sin(vertex.y * 2 + t * 0.5);
 
-      vertex.z = (waveX1 + waveX2 + waveY1) * mult;
+      vertex.z = waveX1 + waveX2 + waveY1;
 
       positionAttribute.setZ(vertexIndex, vertex.z);
     }
