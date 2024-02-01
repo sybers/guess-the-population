@@ -18,5 +18,7 @@ declare module 'vue' {
     GSettingCard: typeof import('./components/GSettingCard.vue')['default']
     GSmartNumberInput: typeof import('./components/GSmartNumberInput.vue')['default']
     GTwoPanes: typeof import('./components/GTwoPanes.vue')['default']
+    RouterLink: typeof import('vue-router')['RouterLink']
+    RouterView: typeof import('vue-router')['RouterView']
   }
 }

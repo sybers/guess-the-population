@@ -3,6 +3,7 @@ import anime from 'animejs';
 import { storeToRefs } from 'pinia';
 import * as THREE from 'three';
 import ThreeGlobe from 'three-globe';
+import countriesJSON from '../../export/countries.json';
 
 const gameStore = useGameStore();
 const globeContainer = ref<HTMLDivElement | null>(null);
@@ -32,29 +33,28 @@ scene.add(new THREE.DirectionalLight(0xFFFFFF, 0.6));
 const { currentCountry } = storeToRefs(gameStore);
 
 const Globe = new ThreeGlobe({ animateIn: true })
+  .polygonsData(Object.entries(countriesJSON).map(([code, { geo }]) => ({ ...geo, properties: { code } })))
   .globeImageUrl('//unpkg.com/three-globe/example/img/earth-dark.jpg')
   .polygonCapColor(() => 'rgba(82, 120, 255, 0.2)')
   .polygonSideColor(() => 'rgba(240, 143, 53, 0.3)')
   .polygonStrokeColor(() => '#fff');
 
-function rotateEarth({ latitude, longitude }: any) {
+scene.add(Globe);
+
+rotateEarth({ lat: 46.23, lon: 2.20 });
+
+function rotateEarth({ lat, lon }: { lat: number; lon: number }) {
   anime({
     easing: 'easeInOutQuad',
     targets: Globe.rotation,
-    x: THREE.MathUtils.degToRad(latitude),
-    y: THREE.MathUtils.degToRad(-longitude),
+    x: THREE.MathUtils.degToRad(lat),
+    y: THREE.MathUtils.degToRad(-lon),
     z: 0,
   });
 }
 
 useRafFn(() => {
   renderer.render(scene, camera);
-});
-
-fetch('/countries.geojson').then(res => res.json()).then((countries) => {
-  Globe.polygonsData(countries.features.filter((d: any) => d.properties.ISO_A2 !== 'AQ'));
-
-  scene.add(Globe);
 });
 
 useEventListener(window, 'resize', onResize, { passive: true });
@@ -76,6 +76,7 @@ watch(currentCountry, (newValue, oldValue) => {
     selected: DEFAULT_COUNTRY_COLOR,
     previouslySelected: SELECTED_COUNTRY_COLOR,
   };
+
   anime({
     targets: countriesColor,
     selected: SELECTED_COUNTRY_COLOR,
@@ -84,17 +85,18 @@ watch(currentCountry, (newValue, oldValue) => {
     duration: 1000,
     update: () => {
       Globe.polygonCapColor((feature: any) => {
-        if (feature.properties.ISO_A3 === newValue.code)
+        if (feature.properties.code === newValue.code)
           return countriesColor.selected;
 
-        if (feature.properties.ISO_A3 === oldValue?.code)
+        if (feature.properties.code === oldValue?.code)
           return countriesColor.previouslySelected;
 
         return DEFAULT_COUNTRY_COLOR;
       });
     },
   });
-  rotateEarth({ latitude: newValue.coordinates.lat, longitude: newValue.coordinates.lon });
+
+  rotateEarth({ lat: newValue.coordinates.lat, lon: newValue.coordinates.lon });
 });
 </script>
 

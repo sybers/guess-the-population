@@ -11,11 +11,12 @@
     "test:e2e": "cypress open",
     "test:unit": "vitest",
     "typecheck": "vue-tsc --noEmit",
-    "up": "taze major -I"
+    "postinstall": "node scripts/prepare-countries.js"
   },
   "dependencies": {
     "@vueuse/core": "^9.1.0",
     "@vueuse/head": "^0.7.9",
+    "lodash": "^4.17.21",
     "node-fetch": "^3.2.10",
     "pinia": "^2.0.17",
     "vue": "^3.2.41",
@@ -27,6 +28,7 @@
     "@iconify-json/carbon": "^1.1.7",
     "@intlify/vite-plugin-vue-i18n": "^6.0.0",
     "@types/animejs": "^3.1.12",
+    "@types/lodash": "^4.14.202",
     "@types/three": "^0.144.0",
     "@vitejs/plugin-vue": "^3.0.1",
     "@vue/test-utils": "^2.0.2",

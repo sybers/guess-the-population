@@ -37,20 +37,6 @@ const play = () => game.start({ settings });
         </GSettingCard>
       </div>
     </div>
-
-    <div class="mt-4">
-      <div class="font-bold text-2xl">
-        Difficulty
-      </div>
-      <div class="color-[var(--color-text-body)]">
-        How close you have to be to the correct answer.
-      </div>
-      <div class="mt-4 flex gap-6">
-        <GSettingCard v-for="difficulty in availableSettings.difficulty" :key="difficulty" :active="settings.difficulty === difficulty" @click="settings.difficulty = difficulty">
-          {{ difficulty }}
-        </GSettingCard>
-      </div>
-    </div>
     <GButton class="mt-8 w-full" size="large" @click="play">
       Start game
     </GButton>
