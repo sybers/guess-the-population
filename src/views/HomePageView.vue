@@ -10,7 +10,6 @@ const availableSettings = {
 
 const settings = reactive<GameSettings>({
   rounds: 5,
-  difficulty: 'normal',
 });
 
 const play = () => game.start({ settings });
