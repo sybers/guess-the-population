@@ -2,7 +2,7 @@ export function percentageToAnswer(answer: number, guess: number): number {
   return Math.abs(100 - (guess / answer * 100));
 }
 
-const MAXIMUM_COUNTRY_POPULATION = 1.5 * (10 ** 9);
+const MAXIMUM_COUNTRY_POPULATION = 1_500_000_000;
 
 export function getScore({ population, guess }: { population: number; guess: number }): number {
   const absoluteError = Math.abs(guess - population);
