@@ -20,13 +20,11 @@
     "node-fetch": "^3.2.10",
     "pinia": "^2.0.17",
     "vue": "^3.2.41",
-    "vue-demi": "^0.13.6",
-    "vue-i18n": "^9.2.2"
+    "vue-demi": "^0.13.6"
   },
   "devDependencies": {
     "@antfu/eslint-config": "^0.25.2",
     "@iconify-json/carbon": "^1.1.7",
-    "@intlify/vite-plugin-vue-i18n": "^6.0.0",
     "@types/animejs": "^3.1.12",
     "@types/lodash": "^4.14.202",
     "@types/three": "^0.144.0",
