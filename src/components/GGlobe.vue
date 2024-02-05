@@ -5,6 +5,9 @@ import * as THREE from 'three';
 import ThreeGlobe from 'three-globe';
 import countriesJSON from '../../export/countries.json';
 
+const DEFAULT_COUNTRY_COLOR = 'rgba(82, 120, 255, 0.2)';
+const SELECTED_COUNTRY_COLOR = 'rgba(255, 0, 0, 1)';
+
 const gameStore = useGameStore();
 const globeContainer = ref<HTMLDivElement | null>(null);
 
@@ -30,12 +33,10 @@ const scene = new THREE.Scene();
 scene.add(new THREE.AmbientLight(0xCCCCCC, 1));
 scene.add(new THREE.DirectionalLight(0xFFFFFF, 0.6));
 
-const { currentCountry } = storeToRefs(gameStore);
-
 const Globe = new ThreeGlobe({ animateIn: true })
   .polygonsData(Object.entries(countriesJSON).map(([code, { geo }]) => ({ ...geo, properties: { code } })))
   .globeImageUrl('//unpkg.com/three-globe/example/img/earth-dark.jpg')
-  .polygonCapColor(() => 'rgba(82, 120, 255, 0.2)')
+  .polygonCapColor(() => DEFAULT_COUNTRY_COLOR)
   .polygonSideColor(() => 'rgba(240, 143, 53, 0.3)')
   .polygonStrokeColor(() => '#fff');
 
@@ -68,9 +69,7 @@ onMounted(() => {
   onResize();
 });
 
-const DEFAULT_COUNTRY_COLOR = 'rgba(82, 120, 255, 0.2)';
-const SELECTED_COUNTRY_COLOR = 'rgba(255, 0, 0, 1)';
-
+const { currentCountry } = storeToRefs(gameStore);
 watch(currentCountry, (newValue, oldValue) => {
   const countriesColor = {
     selected: DEFAULT_COUNTRY_COLOR,
