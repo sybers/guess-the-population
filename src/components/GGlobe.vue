@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { ref, watch, onMounted } from 'vue';
+import { useRafFn, useEventListener } from '@vueuse/core';
+import { useGameStore } from '~/stores/game';
 import anime from 'animejs';
 import { storeToRefs } from 'pinia';
 import * as THREE from 'three';

@@ -2,12 +2,15 @@
 import type { Component } from 'vue';
 import { computed } from 'vue';
 import { useHead } from '@vueuse/head';
+import { useGameStore } from "~/stores/game";
 import HomePageView from './views/HomePageView.vue';
 import GamePlayingView from './views/GamePlayingView.vue';
 import GameFinishedView from './views/GameFinishedView.vue';
 import GGameStats from './components/GGameStats.vue';
 import type { GameState } from './stores/game';
+import GGlobe from '~/components/GGlobe.vue';
 import GFooter from '~/components/GFooter.vue';
+
 import { isDark, preferredDark } from '~/composables/dark';
 
 const game = useGameStore();
@@ -43,7 +46,9 @@ useHead({
 <template>
   <main class="h-full relative flex flex-row text-gray-700 dark:text-gray-200">
     <div class="relative hidden md:block md:w-1/2">
-      <GGlobe class="absolute w-screen h-screen inset-0 translate-x-[-30%] -z-1" />
+      <ClientOnly>
+        <GGlobe class="absolute w-screen h-screen inset-0 translate-x-[-30%] -z-1" />
+      </ClientOnly>
     </div>
 
     <div class="md:w-1/2 flex grow flex-col p-12">

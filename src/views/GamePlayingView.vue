@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { ref, computed } from 'vue';
+import { onKeyStroke } from '@vueuse/core';
+import { useGameStore } from '~/stores/game';
 import { formatCompactNumber, parseCompactNumber } from '~/lib/compact-numbers';
 import { getScore } from '~/lib/score';
 
@@ -48,7 +51,9 @@ onKeyStroke('Enter', () => {
         {{ game.currentCountry.name }}
       </p>
     </div>
-    <GFlag class="mx-auto my-4 h-[200px] lg:h-[300px] w-full" :src="flagURL.toString()" />
+    <ClientOnly>
+      <GFlag class="mx-auto my-4 h-[200px] lg:h-[300px] w-full" :src="flagURL.toString()" />
+    </ClientOnly>
 
     <template v-if="!isCompleted">
       <h2 class="text-2xl font-bold">

@@ -1,5 +1,9 @@
 <script setup lang="ts">
-import type { GameSettings } from '~/stores/game';
+import { reactive } from 'vue';
+import { useGameStore, type GameSettings } from '~/stores/game';
+
+import GLogo from '~/components/GLogo.vue';
+import GSettingCard from '~/components/GSettingCard.vue';
 
 const game = useGameStore();
 
