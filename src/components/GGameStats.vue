@@ -3,13 +3,13 @@ const game = useGameStore();
 </script>
 
 <template>
-  <div v-if="game.state === GameState.Playing" class="g-game-stats">
+  <div v-if="game.state === 'playing'" class="g-game-stats">
     <div class="g-game-stats__stat">
-      <span>Round:</span>&nbsp;<b>{{ game.history.previousRounds.length + 1 }}&nbsp;/&nbsp;{{ game.numberofRounds }}</b>
+      <span>Round:</span>&nbsp;<b>{{ game.history.length + 1 }}&nbsp;/&nbsp;{{ game.numberOfRounds }}</b>
     </div>
 
     <div class="g-game-stats__stat">
-      <span>Score:</span>&nbsp;<b>{{ game.history.totalScore }}</b>
+      <span>Score:</span>&nbsp;<b>{{ game.totalScore }}</b>
     </div>
   </div>
 </template>

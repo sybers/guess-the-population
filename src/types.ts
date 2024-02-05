@@ -11,11 +11,13 @@ export interface Country {
     emoji: string
   }
   maps: {
-    googleMaps: string
-    openStreetMaps: string
+    googleMaps?: string
+    openStreetMaps?: string
   }
-  coordinates: {
-    lat: number
-    lon: number
+  coordinates: { lat: number; lon: number }
+  geo: {
+    type: string
+    bbox: number[]
+    geometry: unknown
   }
 }

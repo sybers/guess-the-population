@@ -8,7 +8,7 @@ const reloadPage = () => window.location.reload();
   <div>
     Game finished !
     <br>
-    You scored: {{ game.history.totalScore }}
+    You scored: {{ game.totalScore }}
     <br>
     <GButton @click="reloadPage">
       Start a new game

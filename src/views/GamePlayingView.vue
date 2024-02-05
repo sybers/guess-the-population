@@ -1,12 +1,40 @@
 <script setup lang="ts">
-import { formatCompactNumber } from '~/lib/compact-numbers';
+import { formatCompactNumber, parseCompactNumber } from '~/lib/compact-numbers';
+import { getScore } from '~/lib/score';
 
 const game = useGameStore();
 const flagURL = computed(() => new URL(`../../export/${game.currentCountry.flag.svg}`, import.meta.url));
 
+const guess = ref('');
+const isCompleted = ref(false);
+
+const guessAsNumber = computed(() => parseCompactNumber(guess.value));
+const isGuessValid = computed(() => !isNaN(guessAsNumber.value));
+const roundScore = computed(() => getScore({ guess: guessAsNumber.value, population: game.currentCountry.population }));
+
+const formattedGuess = computed(() => formatCompactNumber(guessAsNumber.value).toUpperCase());
+const formattedCountryPopulation = computed(() => formatCompactNumber(game.currentCountry.population).toUpperCase());
+
+function resetState() {
+  guess.value = '';
+  isCompleted.value = false;
+}
+
+function completeRound() {
+  if (!isGuessValid.value)
+    return;
+
+  isCompleted.value = true;
+}
+
+function nextRound() {
+  game.endRound({ guess: guessAsNumber.value });
+  resetState();
+}
+
 onKeyStroke('Enter', () => {
-  if (game.state === GameState.Playing && game.round.isCompleted)
-    game.nextRound();
+  if (game.state === 'playing' && isCompleted.value)
+    nextRound();
 }, { eventName: 'keydown' });
 </script>
 
@@ -22,13 +50,13 @@ onKeyStroke('Enter', () => {
     </div>
     <GFlag class="mx-auto my-4 h-[200px] lg:h-[300px] w-full" :src="flagURL.toString()" />
 
-    <template v-if="!game.round.isCompleted">
+    <template v-if="!isCompleted">
       <h2 class="text-2xl font-bold">
         Enter your guess
       </h2>
-      <GSmartNumberInput v-model="game.round.guess" autofocus class="mt-2 w-full" placeholder="Type in a number (e.g. 12k, 48M, 1.2B)" @keyup.enter="game.round.complete" />
+      <GSmartNumberInput v-model="guess" autofocus class="mt-2 w-full" placeholder="Type in a number (e.g. 12k, 48M, 1.2B)" @keyup.enter="completeRound" />
       <br>
-      <GButton class="mt-6 w-full" :disabled="!game.round.isGuessValid" @click="game.round.complete">
+      <GButton class="mt-6 w-full" :disabled="!isGuessValid" @click="completeRound">
         Validate answer
       </GButton>
     </template>
@@ -36,24 +64,20 @@ onKeyStroke('Enter', () => {
       <div class="g-round-result">
         <div>
           <span class="text-xs">Your guess</span>
-          <span class="g-game-answer">
-            {{ formatCompactNumber(game.round.guessAsNumber).toUpperCase() }}
-          </span>
+          <span class="g-game-answer">{{ formattedGuess }}</span>
         </div>
 
         <div class="text-center mt-5 flex flex-col line-height">
-          <span class="font-bold text-xl lh-[18px]">{{ game.roundScore }}</span>
+          <span class="font-bold text-xl lh-[18px]">{{ roundScore }}</span>
           <span class="text-[var(--color-text-body)] lh-[18px]">points</span>
         </div>
 
         <div>
           <span class="text-xs">Correct answer</span>
-          <span class="g-game-answer g-game-answer--filled">
-            {{ formatCompactNumber(game.currentCountry.population).toUpperCase() }}
-          </span>
+          <span class="g-game-answer g-game-answer--filled">{{ formattedCountryPopulation }}</span>
         </div>
       </div>
-      <GButton class="mt-6 w-full" @click="game.nextRound">
+      <GButton class="mt-6 w-full" @click="completeRound">
         Next round
       </GButton>
     </template>

@@ -1,83 +1,87 @@
 import { acceptHMRUpdate, defineStore } from 'pinia';
-import { computed, ref } from 'vue';
 import countriesJSON from '../../export/countries.json';
-import { useGameRoundStore } from './gameRound';
-import { useGameHistoryStore } from './gameHistory';
-import { calculateScore, percentageToAnswer } from '~/lib/score';
-
+import { getScore } from '~/lib/score';
 import type { Country } from '~/types';
 
-export enum GameState {
-  NotStarted = 1,
-  Playing,
-  Finished,
-}
+export type GameState = 'not_started' | 'playing' | 'finished';
 
 export interface GameSettings {
   rounds: number
-  difficulty: 'easy' | 'normal' | 'hard'
+}
+
+export interface PreviousRound {
+  countryCode: string
+  guess: number
+}
+
+const DEFAULT_GAME_SETTINGS: GameSettings = {
+  rounds: 5,
+};
+
+function getCountryCodesNeverGuessed({
+  countryCodes,
+  alreadyGuessedCountryCodes,
+}: {
+  countryCodes: string[]
+  alreadyGuessedCountryCodes: string[]
+}): string[] {
+  return countryCodes.filter(code => !alreadyGuessedCountryCodes.includes(code));
 }
 
 export const useGameStore = defineStore('game', () => {
-  const round = useGameRoundStore();
-  const history = useGameHistoryStore();
+  const settings = reactive<GameSettings>(DEFAULT_GAME_SETTINGS);
 
-  const gameSettings = reactive<GameSettings>({
-    rounds: 5,
-    difficulty: 'normal',
-  });
+  const state = ref<GameState>('not_started');
 
-  const state = ref<GameState>(GameState.NotStarted);
+  const countries: Record<string, Country> = countriesJSON;
 
-  const countries = ref<Country[]>(Object.values(countriesJSON));
-  const countriesNotInPreviousRounds = computed(() => {
-    return countries.value.filter(country => history.previousRounds.findIndex(round => round.country.code === country.code) === -1);
-  });
+  const currentCountryCode = ref<string | null>(null);
+  const currentCountry = computed(() => countries[currentCountryCode.value ?? '']);
 
-  const currentCountryIndex = ref(-1);
-  const currentCountry = computed(() => countriesNotInPreviousRounds.value[currentCountryIndex.value]);
+  const history = ref<PreviousRound[]>([]);
+  const totalScore = computed(() => history.value.reduce((total, { countryCode, guess }) => {
+    return total + getScore({ guess, population: countries[countryCode].population });
+  }, 0));
 
-  const roundScore = computed(() => calculateScore(currentCountry.value.population, round.guessAsNumber));
+  function getRandomCountryCodeNeverGuessed() {
+    const alreadyGuessedCountryCodes = history.value.map(round => round.countryCode);
+    const countryCodesNeverGuessed = getCountryCodesNeverGuessed({
+      countryCodes: Object.values(countries).map(({ code }) => code),
+      alreadyGuessedCountryCodes,
+    });
 
-  const selectRandomCountry = () => {
-    const index = Math.floor(Math.random() * countriesNotInPreviousRounds.value.length);
-    currentCountryIndex.value = index;
-  };
-  const nextRound = () => {
-    if (history.previousRounds.length >= gameSettings.rounds) {
-      state.value = GameState.Finished;
+    const randomCountryIndex = Math.floor(Math.random() * countryCodesNeverGuessed.length);
+
+    return countryCodesNeverGuessed[randomCountryIndex];
+  }
+
+  function endRound({ guess }: { guess: number }) {
+    if (history.value.length >= settings.rounds) {
+      state.value = 'finished';
+      return;
     }
-    else {
-      history.add({
-        country: currentCountry.value,
-        guess: round.guessAsNumber,
-        percentageToAnswer: percentageToAnswer(currentCountry.value.population, round.guessAsNumber),
-        points: roundScore.value,
-      });
 
-      round.reset();
+    history.value.push({ guess, countryCode: currentCountry.value.code });
 
-      selectRandomCountry();
-    }
-  };
+    currentCountryCode.value = getRandomCountryCodeNeverGuessed();
+  }
 
-  const start = ({ settings }: { settings: GameSettings }) => {
-    Object.assign(gameSettings, settings);
-    state.value = GameState.Playing;
+  function start(configuration: { settings: GameSettings }) {
+    Object.assign(configuration.settings, settings);
+    state.value = 'playing';
 
-    selectRandomCountry();
-  };
+    currentCountryCode.value = getRandomCountryCodeNeverGuessed();
+  }
 
   return {
     state,
     countries,
-    numberofRounds: toRef(gameSettings.rounds),
+    numberOfRounds: toRef(settings.rounds),
     history,
-    round,
-    roundScore,
+    totalScore,
     currentCountry,
     start,
-    nextRound,
+    endRound,
   };
 });
 

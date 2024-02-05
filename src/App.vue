@@ -1,20 +1,25 @@
 <script setup lang="ts">
+import type { Component } from 'vue';
 import { computed } from 'vue';
 import { useHead } from '@vueuse/head';
 import HomePageView from './views/HomePageView.vue';
 import GamePlayingView from './views/GamePlayingView.vue';
 import GameFinishedView from './views/GameFinishedView.vue';
 import GGameStats from './components/GGameStats.vue';
+import type { GameState } from './stores/game';
 import GFooter from '~/components/GFooter.vue';
 import { isDark, preferredDark } from '~/composables/dark';
-import { GameState } from '~/stores/game';
 
 const game = useGameStore();
-const gameStateComponent = computed(() => ({
-  [GameState.NotStarted]: HomePageView,
-  [GameState.Playing]: GamePlayingView,
-  [GameState.Finished]: GameFinishedView,
-}[game.state]));
+const gameStateComponent = computed(() => {
+  const components: Record<GameState, Component> = {
+    not_started: HomePageView,
+    playing: GamePlayingView,
+    finished: GameFinishedView,
+  };
+
+  return components[game.state];
+});
 
 useHead({
   title: 'Guess the population',
@@ -42,9 +47,9 @@ useHead({
     </div>
 
     <div class="md:w-1/2 flex grow flex-col p-12">
-      <component :is="gameStateComponent" class="w-full grow" />
-      <GGameStats v-if="game.state === GameState.Playing" class="w-full mt-6" />
+      <Component :is="gameStateComponent" class="w-full grow" />
+      <GGameStats v-if="game.state === 'playing'" class="w-full mt-6" />
     </div>
-    <GFooter v-if="game.state === GameState.NotStarted" />
+    <GFooter v-if="game.state === 'not_started'" />
   </main>
 </template>
