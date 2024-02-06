@@ -36,6 +36,7 @@ export default defineConfig({
   ssgOptions: {
     script: 'async',
     formatting: 'minify',
+    mock: true,
     onFinished() { generateSitemap(); },
   },
 });
