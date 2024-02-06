@@ -5,18 +5,18 @@ const factors: Record<string, number> = {
 };
 
 function unitToFactor(unit: string): number {
-  return factors[unit.toLowerCase()] ?? NaN;
+  return factors[unit.toLowerCase()] ?? Number.NaN;
 }
 
 const compactNumberRegex = /^\s*(\d+(?:\.\d+)?)\s*([a-zA-Z]?)\s*$/;
 export function parseCompactNumber(value: string): number {
   const matches = compactNumberRegex.exec(value);
   if (!matches)
-    return NaN;
+    return Number.NaN;
 
   const unit = matches[2] ?? null;
 
-  return parseFloat(matches[1]) * (unit ? unitToFactor(unit) : 1);
+  return Number.parseFloat(matches[1]) * (unit ? unitToFactor(unit) : 1);
 }
 
 const formatter = Intl.NumberFormat('en', { notation: 'compact' });

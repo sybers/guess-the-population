@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { ref, watch, onMounted } from 'vue';
-import { useRafFn, useEventListener } from '@vueuse/core';
-import { useGameStore } from '~/stores/game';
+import { onMounted, ref, watch } from 'vue';
+import { useEventListener, useRafFn } from '@vueuse/core';
 import anime from 'animejs';
 import { storeToRefs } from 'pinia';
 import * as THREE from 'three';
 import ThreeGlobe from 'three-globe';
 import countriesJSON from '../../export/countries.json';
+import { useGameStore } from '~/stores/game';
 
 const DEFAULT_COUNTRY_COLOR = 'rgba(82, 120, 255, 0.2)';
 const SELECTED_COUNTRY_COLOR = 'rgba(255, 0, 0, 1)';
@@ -21,7 +21,7 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio, 3));
 const camera = new THREE.PerspectiveCamera(65, 800 / 500, 0.1, 1000);
 camera.position.z = 200;
 
-const onResize = () => {
+function onResize() {
   if (!globeContainer.value)
     return;
 
@@ -29,7 +29,7 @@ const onResize = () => {
   renderer.setSize(clientWidth, clientHeight);
   camera.aspect = clientWidth / clientHeight;
   camera.updateProjectionMatrix();
-};
+}
 
 // Setup scene
 const scene = new THREE.Scene();

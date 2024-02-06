@@ -8,11 +8,11 @@ const props = defineProps({
 
 const emit = defineEmits(['update:modelValue']);
 
-const onUpdateModelValue = (event: Event) => {
+function onUpdateModelValue(event: Event) {
   const value = (event.target as HTMLInputElement).value;
 
   emit('update:modelValue', value);
-};
+}
 </script>
 
 <template>

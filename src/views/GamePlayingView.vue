@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue';
+import { computed, ref } from 'vue';
 import { onKeyStroke } from '@vueuse/core';
 import { useGameStore } from '~/stores/game';
 import { formatCompactNumber, parseCompactNumber } from '~/lib/compact-numbers';
@@ -12,7 +12,7 @@ const guess = ref('');
 const isCompleted = ref(false);
 
 const guessAsNumber = computed(() => parseCompactNumber(guess.value));
-const isGuessValid = computed(() => !isNaN(guessAsNumber.value));
+const isGuessValid = computed(() => !Number.isNaN(guessAsNumber.value));
 const roundScore = computed(() => getScore({ guess: guessAsNumber.value, population: game.currentCountry.population }));
 
 const formattedGuess = computed(() => formatCompactNumber(guessAsNumber.value).toUpperCase());
@@ -52,7 +52,7 @@ onKeyStroke('Enter', () => {
       </p>
     </div>
     <ClientOnly>
-      <GFlag class="mx-auto my-4 h-[200px] lg:h-[300px] w-full" :src="flagURL.toString()" />
+      <GFlag class="mx-auto my-4 h-[200px] w-full lg:h-[300px]" :src="flagURL.toString()" />
     </ClientOnly>
 
     <template v-if="!isCompleted">
@@ -72,8 +72,8 @@ onKeyStroke('Enter', () => {
           <span class="g-game-answer">{{ formattedGuess }}</span>
         </div>
 
-        <div class="text-center mt-5 flex flex-col line-height">
-          <span class="font-bold text-xl lh-[18px]">{{ roundScore }}</span>
+        <div class="line-height mt-5 flex flex-col text-center">
+          <span class="text-xl font-bold lh-[18px]">{{ roundScore }}</span>
           <span class="text-[var(--color-text-body)] lh-[18px]">points</span>
         </div>
 
@@ -106,7 +106,7 @@ onKeyStroke('Enter', () => {
   border: 2px solid var(--color-primary);
   border-radius: 12px;
   font-weight: 900;
-  letter-spacing: .05em;
+  letter-spacing: 0.05em;
   text-align: center;
 
   &--filled {

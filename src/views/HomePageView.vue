@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { reactive } from 'vue';
-import { useGameStore, type GameSettings } from '~/stores/game';
+import { type GameSettings, useGameStore } from '~/stores/game';
 
 import GLogo from '~/components/GLogo.vue';
 import GSettingCard from '~/components/GSettingCard.vue';
@@ -28,7 +28,7 @@ const play = () => game.start({ settings });
     </p>
 
     <div class="mt-6">
-      <div class="font-bold text-2xl">
+      <div class="text-2xl font-bold">
         Rounds
       </div>
       <div class="color-[var(--color-text-body)]">

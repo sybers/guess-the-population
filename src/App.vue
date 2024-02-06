@@ -2,12 +2,12 @@
 import type { Component } from 'vue';
 import { computed } from 'vue';
 import { useHead } from '@vueuse/head';
-import { useGameStore } from "~/stores/game";
 import HomePageView from './views/HomePageView.vue';
 import GamePlayingView from './views/GamePlayingView.vue';
 import GameFinishedView from './views/GameFinishedView.vue';
 import GGameStats from './components/GGameStats.vue';
 import type { GameState } from './stores/game';
+import { useGameStore } from '~/stores/game';
 import GGlobe from '~/components/GGlobe.vue';
 import GFooter from '~/components/GFooter.vue';
 
@@ -44,16 +44,16 @@ useHead({
 </script>
 
 <template>
-  <main class="h-full relative flex flex-row text-gray-700 dark:text-gray-200">
+  <main class="relative h-full flex flex-row text-gray-700 dark:text-gray-200">
     <div class="relative hidden md:block md:w-1/2">
       <ClientOnly>
-        <GGlobe class="absolute w-screen h-screen inset-0 translate-x-[-30%] -z-1" />
+        <GGlobe class="absolute inset-0 h-screen w-screen translate-x-[-30%] -z-1" />
       </ClientOnly>
     </div>
 
-    <div class="md:w-1/2 flex grow flex-col p-12">
+    <div class="flex grow flex-col p-12 md:w-1/2">
       <Component :is="gameStateComponent" class="w-full grow" />
-      <GGameStats v-if="game.state === 'playing'" class="w-full mt-6" />
+      <GGameStats v-if="game.state === 'playing'" class="mt-6 w-full" />
     </div>
     <GFooter v-if="game.state === 'not_started'" />
   </main>

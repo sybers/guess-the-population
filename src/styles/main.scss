@@ -1,19 +1,19 @@
-@import "./fonts.scss";
+@import './fonts.scss';
 
 :root {
-  --color-primary: #5278FF;
-  --color-primary-darker: #3561FE;
-  --color-secondary: #F08F35;
-  --color-success: #4BDF48;
-  --color-danger: #FF5959;
-  --color-danger-darker: #B91E13;
+  --color-primary: #5278ff;
+  --color-primary-darker: #3561fe;
+  --color-secondary: #f08f35;
+  --color-success: #4bdf48;
+  --color-danger: #ff5959;
+  --color-danger-darker: #b91e13;
 
-  --color-bg: #16161A;
-  --color-bg-muted: #373B40;
+  --color-bg: #16161a;
+  --color-bg-muted: #373b40;
 
-  --color-text-heading: #FFFFFF;
-  --color-text-body: #B1BBC8;
-  --color-text-muted: #A8A8A8;
+  --color-text-heading: #ffffff;
+  --color-text-body: #b1bbc8;
+  --color-text-muted: #a8a8a8;
 }
 
 html,

@@ -5,7 +5,7 @@
 
       <template #modal>
         <div class="max-w-lg text-base text-[var(--color-text-body)]">
-          <h2 class="text-2xl font-bold text-white">
+          <h2 class="text-2xl text-white font-bold">
             About
           </h2>
           <p class="mt-4">
@@ -14,7 +14,7 @@
           <p class="mt-2">
             If you would like to work with me, check out my website and say hello! I’m always happy to discuss about web, music, video games, etc
           </p>
-          <div class="mt-4 text-lg flex justify-end gap-6">
+          <div class="mt-4 flex justify-end gap-6 text-lg">
             <a href="https://github.com/sybers" target="_blank" rel="noopener noreferrer nofollow" class="about-link hover:text-white"><span>github</span><GIconExternalLink /></a>
             <a href="https://stanyslasbres.fr/" target="_blank" rel="noopener noreferrer nofollow" class="about-link hover:text-white"><span>website</span><GIconExternalLink /></a>
           </div>

@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import * as THREE from 'three';
+import { onMounted, onUnmounted, ref, watch } from 'vue';
+import { useEventListener } from '@vueuse/core';
 
 const props = defineProps({
   src: {
@@ -55,7 +57,7 @@ scene.add(pointLight);
 
 const clock = new THREE.Clock();
 
-const animate = () => {
+function animate() {
   let cancelHandle: number;
   const tick = () => {
     cancelHandle = requestAnimationFrame(tick);
@@ -85,7 +87,7 @@ const animate = () => {
   tick();
 
   return () => cancelAnimationFrame(cancelHandle);
-};
+}
 const stopAnimation = animate();
 
 const flagContainer = ref<HTMLDivElement | null>(null);
@@ -94,14 +96,14 @@ watch(() => props.src, () => {
   flag.material.map = loader.load(props.src);
 });
 
-const onResize = () => {
+function onResize() {
   if (!flagContainer.value)
     return;
   const { clientWidth, clientHeight } = flagContainer.value;
   renderer.setSize(clientWidth, clientHeight);
   camera.aspect = clientWidth / clientHeight;
   camera.updateProjectionMatrix();
-};
+}
 useEventListener(window, 'resize', onResize, { passive: true });
 
 onMounted(() => {

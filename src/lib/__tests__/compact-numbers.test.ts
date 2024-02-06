@@ -27,12 +27,12 @@ describe('compact-numbers.ts', () => {
     });
 
     it('should return "NaN" when the unit is unknown', () => {
-      expect(parseCompactNumber('2.3F')).toBe(NaN);
+      expect(parseCompactNumber('2.3F')).toBe(Number.NaN);
     });
 
     it('should return "NaN" when the value could not be parsed', () => {
-      expect(parseCompactNumber('blop')).toBe(NaN);
-      expect(parseCompactNumber('-1M')).toBe(NaN);
+      expect(parseCompactNumber('blop')).toBe(Number.NaN);
+      expect(parseCompactNumber('-1M')).toBe(Number.NaN);
     });
   });
 

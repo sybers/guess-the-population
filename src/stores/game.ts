@@ -1,4 +1,4 @@
-import { ref, reactive, computed, toRef } from 'vue';
+import { computed, reactive, ref, toRef } from 'vue';
 import { acceptHMRUpdate, defineStore } from 'pinia';
 import countriesJSON from '../../export/countries.json';
 import { getScore } from '~/lib/score';
@@ -7,12 +7,12 @@ import type { Country } from '~/types';
 export type GameState = 'not_started' | 'playing' | 'finished';
 
 export interface GameSettings {
-  rounds: number
+  rounds: number;
 }
 
 export interface PreviousRound {
-  countryCode: string
-  guess: number
+  countryCode: string;
+  guess: number;
 }
 
 const DEFAULT_GAME_SETTINGS: GameSettings = {
@@ -23,8 +23,8 @@ function getCountryCodesNeverGuessed({
   countryCodes,
   alreadyGuessedCountryCodes,
 }: {
-  countryCodes: string[]
-  alreadyGuessedCountryCodes: string[]
+  countryCodes: string[];
+  alreadyGuessedCountryCodes: string[];
 }): string[] {
   return countryCodes.filter(code => !alreadyGuessedCountryCodes.includes(code));
 }
