@@ -32,7 +32,7 @@ const props = defineProps({
   }
 
   &--primary {
-    color: var(--color-heading);
+    color: var(--color-text-heading);
     background-color: var(--color-primary);
 
     &:hover {
