@@ -4,6 +4,7 @@ import { type GameSettings, useGameStore } from '~/stores/game';
 
 import GLogo from '~/components/GLogo.vue';
 import GSettingCard from '~/components/GSettingCard.vue';
+import GButton from '~/components/GButton.vue';
 
 const game = useGameStore();
 

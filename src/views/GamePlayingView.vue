@@ -5,6 +5,10 @@ import { useGameStore } from '~/stores/game';
 import { formatCompactNumber, parseCompactNumber } from '~/lib/compact-numbers';
 import { getScore } from '~/lib/score';
 
+import GFlag from '~/components/GFlag.vue';
+import GButton from '~/components/GButton.vue';
+import GSmartNumberInput from '~/components/GSmartNumberInput.vue';
+
 const game = useGameStore();
 const flagURL = computed(() => new URL(`../../export/${game.currentCountry.flag.svg}`, import.meta.url));
 
@@ -51,9 +55,8 @@ onKeyStroke('Enter', () => {
         {{ game.currentCountry.name }}
       </p>
     </div>
-    <ClientOnly>
-      <GFlag class="mx-auto my-4 h-[200px] w-full lg:h-[300px]" :src="flagURL.toString()" />
-    </ClientOnly>
+
+    <GFlag class="mx-auto my-4 h-[200px] w-full lg:h-[300px]" :src="flagURL.toString()" />
 
     <template v-if="!isCompleted">
       <h2 class="text-2xl font-bold">
@@ -82,7 +85,7 @@ onKeyStroke('Enter', () => {
           <span class="g-game-answer g-game-answer--filled">{{ formattedCountryPopulation }}</span>
         </div>
       </div>
-      <GButton class="mt-6 w-full" @click="completeRound">
+      <GButton class="mt-6 w-full" @click="nextRound">
         Next round
       </GButton>
     </template>

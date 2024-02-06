@@ -1,21 +1,23 @@
 <script setup lang="ts">
-const visible = ref(false);
+import { onKeyStroke, useToggle } from '@vueuse/core';
+
+const [isVisible, toggleVisible] = useToggle(false);
 
 onKeyStroke('Escape', () => {
-  if (!visible.value)
+  if (!isVisible.value)
     return;
 
-  visible.value = false;
+    isVisible.value = false;
 }, { eventName: 'keydown' });
 </script>
 
 <template>
-  <div class="g-modal" :class="{ 'g-modal--visible': visible }">
-    <span class="g-modal__trigger" @click="visible = !visible">
+  <div class="g-modal" :class="{ 'g-modal--visible': isVisible }">
+    <span class="g-modal__trigger" @click="() => toggleVisible()">
       <slot />
     </span>
 
-    <div class="g-modal__backdrop" @click="visible = false">
+    <div class="g-modal__backdrop" @click="toggleVisible(false)">
       <div class="g-modal__content" @click.stop>
         <slot name="modal" />
       </div>

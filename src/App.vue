@@ -51,10 +51,13 @@ useHead({
       </ClientOnly>
     </div>
 
-    <div class="flex grow flex-col p-12 md:w-1/2">
-      <Component :is="gameStateComponent" class="w-full grow" />
-      <GGameStats v-if="game.state === 'playing'" class="mt-6 w-full" />
-    </div>
+    <ClientOnly>
+      <div class="flex grow flex-col p-12 md:w-1/2">
+        <Component :is="gameStateComponent" class="w-full grow" />
+        <GGameStats v-if="game.state === 'playing'" class="mt-6 w-full" />
+      </div>
+    </ClientOnly>
+
     <GFooter v-if="game.state === 'not_started'" />
   </main>
 </template>
