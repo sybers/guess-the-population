@@ -1,13 +1,13 @@
 import * as THREE from 'three';
+import { textureLoader } from './loader';
 
 const aoMapURL = new URL('../../export/flag_ao.jpg', import.meta.url).toString();
 const normalMapURL = new URL('../../export/flag_normal.png', import.meta.url).toString();
 
-const loader = new THREE.TextureLoader();
-const aoMapTexture = loader.load(aoMapURL);
+const aoMapTexture = textureLoader.load(aoMapURL);
 aoMapTexture.generateMipmaps = false;
 
-const normalMapTexture = loader.load(normalMapURL);
+const normalMapTexture = textureLoader.load(normalMapURL);
 normalMapTexture.wrapS = THREE.RepeatWrapping;
 normalMapTexture.wrapT = THREE.RepeatWrapping;
 
@@ -104,7 +104,7 @@ export function createFlag() {
   }
 
   function setFlagUrl(src: string) {
-    flag.material.map = loader.load(src);
+    flag.material.map = textureLoader.load(src);
   }
 
   return {
