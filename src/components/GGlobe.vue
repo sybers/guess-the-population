@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref, watch } from 'vue';
 import { storeToRefs } from 'pinia';
+import { isDark } from '~/composables/dark';
 import { useGameStore } from '~/stores/game';
 
 import { createGlobe } from '~/models/globe'
@@ -14,6 +15,9 @@ onUnmounted(() => globe.unmount());
 
 const { currentCountry } = storeToRefs(gameStore);
 watch(currentCountry, () => globe.selectCountryCode(currentCountry.value.code));
+
+
+watch(isDark, () => globe.setDarkMode(isDark.value), { immediate: true })
 </script>
 
 <template>

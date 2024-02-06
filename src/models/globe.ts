@@ -4,8 +4,8 @@ import ThreeGlobe from 'three-globe';
 import countriesJSON from '../../export/countries.json';
 import { Country } from '~/types';
 
-const DEFAULT_COUNTRY_COLOR = 'rgba(82, 120, 255, 0.2)';
-const SELECTED_COUNTRY_COLOR = 'rgba(255, 0, 0, 1)';
+const DEFAULT_COUNTRY_COLOR = '#2c3556';
+const SELECTED_COUNTRY_COLOR = '#3561fe';
 
 export function createGlobe() {
   let rootElement: HTMLElement | null = null;
@@ -25,12 +25,14 @@ export function createGlobe() {
 
   const countriesData = Object.entries(countriesJSON).map(([code, { geo }]) => ({ ...geo, properties: { code } }));
 
+  const globeMaterial = new THREE.MeshStandardMaterial({ color: '#a8a8a8'});
   const Globe = new ThreeGlobe({ animateIn: true })
     .polygonsData(countriesData)
-    .globeImageUrl('//unpkg.com/three-globe/example/img/earth-dark.jpg')
+    .globeMaterial(globeMaterial)
+    .atmosphereColor('#e8e8e8')
     .polygonCapColor(() => DEFAULT_COUNTRY_COLOR)
-    .polygonSideColor(() => 'rgba(240, 143, 53, 0.3)')
-    .polygonStrokeColor(() => '#fff');
+    .polygonSideColor(() => 'rgba(86, 86, 86, 1)')
+    .polygonStrokeColor(() => '#ffffff');
 
   scene.add(Globe);
 
@@ -104,9 +106,12 @@ export function createGlobe() {
         return;
       }
 
-
       rotateEarth({ lat: selectedCountry.coordinates.lat, lon: selectedCountry.coordinates.lon });
     }
+  }
+
+  function setDarkMode(isDarkMode: boolean) {
+    globeMaterial.color = new THREE.Color(isDarkMode ? '#313131' : '#a8a8a8')
   }
 
   function mount(element: HTMLElement) {
@@ -129,6 +134,7 @@ export function createGlobe() {
   return {
     mount,
     unmount,
-    selectCountryCode
+    selectCountryCode,
+    setDarkMode
   }
 }
