@@ -1,0 +1,115 @@
+import * as THREE from 'three';
+
+const aoMapURL = new URL('../../export/flag_ao.jpg', import.meta.url).toString();
+const normalMapURL = new URL('../../export/flag_normal.png', import.meta.url).toString();
+
+const loader = new THREE.TextureLoader();
+const aoMapTexture = loader.load(aoMapURL);
+aoMapTexture.generateMipmaps = false;
+
+const normalMapTexture = loader.load(normalMapURL);
+normalMapTexture.wrapS = THREE.RepeatWrapping;
+normalMapTexture.wrapT = THREE.RepeatWrapping;
+
+export function createFlag() {
+  let rootElement: HTMLElement | null = null;
+
+  const clock = new THREE.Clock();
+
+  // Setup renderer
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 3));
+
+  // Setup camera
+  const camera = new THREE.PerspectiveCamera(65, 800 / 500, 0.1, 1000);
+  camera.position.z = 2.9;
+
+  // Setup scene
+  const scene = new THREE.Scene();
+  const ambientLight = new THREE.AmbientLight(0xFFFFFF, 0.5);
+  scene.add(ambientLight);
+
+  const pointLight = new THREE.PointLight(0xFFFFFF, 1);
+  pointLight.position.x = -1.5;
+  pointLight.position.y = 0.5;
+  pointLight.position.z = 4;
+  scene.add(pointLight);
+
+  const geometry = new THREE.PlaneGeometry(5, 3, 50, 30);
+  const material = new THREE.MeshStandardMaterial({
+    map: new THREE.Texture(),
+    aoMap: aoMapTexture,
+    normalMap: normalMapTexture,
+    normalScale: new THREE.Vector2(0.5, 0.5),
+  });
+
+  const flag = new THREE.Mesh(geometry, material);
+  flag.rotation.set(-0.1, 0, 0);
+
+  scene.add(flag);
+
+  let rafHandle: number | null = null;
+  function tick() {
+    rafHandle = requestAnimationFrame(tick);
+
+    const t = clock.getElapsedTime();
+
+    const positionAttribute = flag.geometry.getAttribute('position');
+    const vertex = new THREE.Vector3();
+
+    for (let vertexIndex = 0; vertexIndex < positionAttribute.count; vertexIndex++) {
+      vertex.fromBufferAttribute(positionAttribute, vertexIndex);
+
+      const waveX1 = 0.05 * Math.sin(vertex.x * 2 + t * 3);
+      const waveX2 = 0.015 * Math.sin(vertex.x * 3 + t * 2);
+      const waveY1 = 0.025 * Math.sin(vertex.y * 2 + t * 0.5);
+
+      vertex.z = waveX1 + waveX2 + waveY1;
+
+      positionAttribute.setZ(vertexIndex, vertex.z);
+    }
+    positionAttribute.needsUpdate = true;
+    flag.geometry.computeVertexNormals();
+
+    renderer.render(scene, camera);
+  }
+  tick();
+
+  function onResize() {
+    if (rootElement === null) {
+      return;
+    }
+
+    const { clientWidth, clientHeight } = rootElement;
+    renderer.setSize(clientWidth, clientHeight);
+    camera.aspect = clientWidth / clientHeight;
+    camera.updateProjectionMatrix();
+  }
+
+  function mount(element: HTMLElement) {
+    rootElement = element;
+    rootElement.appendChild(renderer.domElement);
+
+    window.addEventListener('resize', onResize, { passive: true });
+
+    onResize();
+  }
+
+  function unmount() {
+    if (rafHandle !== null) {
+      cancelAnimationFrame(rafHandle);
+    }
+
+    window.removeEventListener('resize', onResize);
+  }
+
+  function setFlagUrl(src: string) {
+    flag.material.map = loader.load(src);
+  }
+
+  return {
+    mount,
+    unmount,
+    setFlagUrl
+  }
+}
