@@ -1,7 +1,12 @@
+<script setup lang="ts">
+import GModal from './GModal.vue';
+import GIconExternalLink from './GIconExternalLink.vue';
+</script>
+
 <template>
   <nav class="g-footer">
     <GModal>
-      About
+      About me
 
       <template #modal>
         <div class="max-w-lg text-base text-[var(--color-text-body)]">
