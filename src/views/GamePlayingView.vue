@@ -10,7 +10,7 @@ import GButton from '~/components/GButton.vue';
 import GSmartNumberInput from '~/components/GSmartNumberInput.vue';
 
 const game = useGameStore();
-const flagURL = computed(() => new URL(`../../export/${game.currentCountry.flag.svg}`, import.meta.url));
+const flagURL = computed(() => new URL(`../assets/${game.currentCountry.flag.svg}`, import.meta.url));
 
 const guess = ref('');
 const isCompleted = ref(false);

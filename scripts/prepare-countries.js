@@ -6,7 +6,7 @@ import _ from 'lodash/fp.js';
 
 const __dirname = path.dirname(url.fileURLToPath(import.meta.url));
 
-const EXPORT_BASE_PATH = path.join(__dirname, '..', 'export');
+const ASSETS_BASE_PATH = path.join(__dirname, '..', 'src', 'assets',);
 
 async function fileExists(filePath) {
   try {
@@ -22,13 +22,13 @@ async function downloadFile(sourceUrl, { to }) {
   try {
     if (await fileExists(to)) {
       console.log(`Skipping file download, file already exists. "${to}"`);
-      return path.relative(EXPORT_BASE_PATH, to);
+      return path.relative(ASSETS_BASE_PATH, to);
     }
 
     const fileContents = await fetch(sourceUrl).then(res => res.text());
     await fs.writeFile(to, fileContents, { encoding: 'utf-8' });
 
-    return path.relative(EXPORT_BASE_PATH, to);
+    return path.relative(ASSETS_BASE_PATH, to);
   }
   catch (e) {
     console.error(`Unable to download flag "${to}" image file to disk`, e);
@@ -38,7 +38,7 @@ async function downloadFile(sourceUrl, { to }) {
 }
 
 async function main() {
-  fs.mkdir(path.join(EXPORT_BASE_PATH, 'flags'), { recursive: true });
+  fs.mkdir(path.join(ASSETS_BASE_PATH, 'flags'), { recursive: true });
 
   const countriesData = await fs.readFile(path.join(__dirname, '..', 'data', 'countriesV3.json')).then(JSON.parse);
   const countriesGeoData = await fs.readFile(path.join(__dirname, '..', 'data', 'countries.geojson')).then(JSON.parse);
@@ -70,7 +70,7 @@ async function main() {
         code: country.cca3,
         population: country.population,
         flag: {
-          svg: await downloadFile(country.flags[0], { to: path.join(EXPORT_BASE_PATH, 'flags', `${country.cca3}.svg`) }),
+          svg: await downloadFile(country.flags[0], { to: path.join(ASSETS_BASE_PATH, 'flags', `${country.cca3}.svg`) }),
           emoji: country.flag,
         },
         maps: country.maps,
@@ -85,8 +85,8 @@ async function main() {
   }, Promise.resolve({}));
 
   await fs.writeFile(
-    path.join(EXPORT_BASE_PATH, 'countries.json'),
-    JSON.stringify(countries, null, 2),
+    path.join(ASSETS_BASE_PATH, 'countries.json'),
+    JSON.stringify(countries, null, 2) + '\n',
   );
 }
 main();

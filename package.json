@@ -11,7 +11,7 @@
     "test:e2e": "cypress open",
     "test:unit": "vitest",
     "typecheck": "vue-tsc --noEmit",
-    "postinstall": "node scripts/prepare-countries.js"
+    "prepare:countries": "node scripts/prepare-countries.js"
   },
   "dependencies": {
     "@vueuse/core": "^10.7.2",

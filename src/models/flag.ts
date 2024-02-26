@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { textureLoader } from './loader';
 
-const aoMapURL = new URL('../../export/flag_ao.jpg', import.meta.url).toString();
-const normalMapURL = new URL('../../export/flag_normal.png', import.meta.url).toString();
+const aoMapURL = new URL('../assets/flag_ao.jpg', import.meta.url).toString();
+const normalMapURL = new URL('../assets/flag_normal.png', import.meta.url).toString();
 
 const aoMapTexture = textureLoader.load(aoMapURL);
 aoMapTexture.generateMipmaps = false;

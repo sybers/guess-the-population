@@ -1,7 +1,7 @@
 import anime from 'animejs';
 import * as THREE from 'three';
 import ThreeGlobe from 'three-globe';
-import countriesJSON from '../../export/countries.json';
+import countriesJSON from '~/assets/countries.json';
 import { Country } from '~/types';
 
 const DEFAULT_COUNTRY_COLOR = '#2c3556';

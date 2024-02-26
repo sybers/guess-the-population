@@ -1,6 +1,6 @@
 import { computed, reactive, ref, toRef } from 'vue';
 import { acceptHMRUpdate, defineStore } from 'pinia';
-import countriesJSON from '../../export/countries.json';
+import countriesJSON from '~/assets/countries.json';
 import { getScore } from '~/lib/score';
 import type { Country } from '~/types';
 
