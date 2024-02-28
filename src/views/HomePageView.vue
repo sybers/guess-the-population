@@ -17,7 +17,7 @@ const settings = reactive<GameSettings>({
   rounds: 5,
 });
 
-const play = () => game.start({ settings });
+const startGame = () => game.start({ settings });
 </script>
 
 <template>
@@ -36,13 +36,16 @@ const play = () => game.start({ settings });
         Number of countries you have to guess per game.
       </div>
       <div class="mt-4 flex gap-6">
-        <GSettingCard v-for="round in availableSettings.rounds" :key="round" :active="settings.rounds === round" @click="settings.rounds = round">
+        <GSettingCard
+          v-for="round in availableSettings.rounds" :key="round" :active="settings.rounds === round"
+          @click="settings.rounds = round"
+        >
           {{ round }}
         </GSettingCard>
       </div>
     </div>
-    <GButton class="mt-8 w-full" size="large" @click="play">
-      Start game
+    <GButton class="mt-8 w-full" size="large" @click="startGame">
+      Let's play!
     </GButton>
   </div>
 </template>
