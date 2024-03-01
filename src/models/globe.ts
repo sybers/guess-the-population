@@ -2,7 +2,7 @@ import anime from 'animejs';
 import * as THREE from 'three';
 import ThreeGlobe from 'three-globe';
 import countriesJSON from '~/assets/countries.json';
-import { Country } from '~/types';
+import type { Country } from '~/types';
 
 const DEFAULT_COUNTRY_COLOR = '#2c3556';
 const SELECTED_COUNTRY_COLOR = '#3561fe';
@@ -25,7 +25,7 @@ export function createGlobe() {
 
   const countriesData = Object.entries(countriesJSON).map(([code, { geo }]) => ({ ...geo, properties: { code } }));
 
-  const globeMaterial = new THREE.MeshStandardMaterial({ color: '#a8a8a8'});
+  const globeMaterial = new THREE.MeshStandardMaterial({ color: '#a8a8a8' });
   const Globe = new ThreeGlobe({ animateIn: true })
     .polygonsData(countriesData)
     .globeMaterial(globeMaterial)
@@ -57,9 +57,8 @@ export function createGlobe() {
   tick();
 
   function onResize() {
-    if (rootElement === null) {
+    if (rootElement === null)
       return;
-    }
 
     const { clientWidth, clientHeight } = rootElement;
     renderer.setSize(clientWidth, clientHeight);
@@ -69,8 +68,8 @@ export function createGlobe() {
 
   const countryCodes: { selected: string | null; previouslySelected: string | null } = {
     selected: null,
-    previouslySelected: null
-  }
+    previouslySelected: null,
+  };
 
   function selectCountryCode(code: string | null) {
     countryCodes.previouslySelected = countryCodes.selected;
@@ -102,16 +101,15 @@ export function createGlobe() {
 
     if (countryCodes.selected) {
       const selectedCountry: Country | null = countriesJSON[countryCodes.selected as keyof typeof countriesJSON];
-      if (!selectedCountry) {
+      if (!selectedCountry)
         return;
-      }
 
       rotateEarth({ lat: selectedCountry.coordinates.lat, lon: selectedCountry.coordinates.lon });
     }
   }
 
   function setDarkMode(isDarkMode: boolean) {
-    globeMaterial.color = new THREE.Color(isDarkMode ? '#313131' : '#a8a8a8')
+    globeMaterial.color = new THREE.Color(isDarkMode ? '#313131' : '#a8a8a8');
   }
 
   function mount(element: HTMLElement) {
@@ -124,9 +122,8 @@ export function createGlobe() {
   }
 
   function unmount() {
-    if (rafHandle !== null){
+    if (rafHandle !== null)
       cancelAnimationFrame(rafHandle);
-    }
 
     window.removeEventListener('resize', onResize);
   }
@@ -135,6 +132,6 @@ export function createGlobe() {
     mount,
     unmount,
     selectCountryCode,
-    setDarkMode
-  }
+    setDarkMode,
+  };
 }

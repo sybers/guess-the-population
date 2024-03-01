@@ -76,9 +76,8 @@ export function createFlag() {
   tick();
 
   function onResize() {
-    if (rootElement === null) {
+    if (rootElement === null)
       return;
-    }
 
     const { clientWidth, clientHeight } = rootElement;
     renderer.setSize(clientWidth, clientHeight);
@@ -96,9 +95,8 @@ export function createFlag() {
   }
 
   function unmount() {
-    if (rafHandle !== null) {
+    if (rafHandle !== null)
       cancelAnimationFrame(rafHandle);
-    }
 
     window.removeEventListener('resize', onResize);
   }
@@ -110,6 +108,6 @@ export function createFlag() {
   return {
     mount,
     unmount,
-    setFlagUrl
-  }
+    setFlagUrl,
+  };
 }

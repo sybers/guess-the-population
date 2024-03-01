@@ -6,7 +6,7 @@ import _ from 'lodash/fp.js';
 
 const __dirname = path.dirname(url.fileURLToPath(import.meta.url));
 
-const ASSETS_BASE_PATH = path.join(__dirname, '..', 'src', 'assets',);
+const ASSETS_BASE_PATH = path.join(__dirname, '..', 'src', 'assets');
 
 async function fileExists(filePath) {
   try {
@@ -86,7 +86,7 @@ async function main() {
 
   await fs.writeFile(
     path.join(ASSETS_BASE_PATH, 'countries.json'),
-    JSON.stringify(countries, null, 2) + '\n',
+    `${JSON.stringify(countries, null, 2)}\n`,
   );
 }
 main();

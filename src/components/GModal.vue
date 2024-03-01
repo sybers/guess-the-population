@@ -7,7 +7,7 @@ onKeyStroke('Escape', () => {
   if (!isVisible.value)
     return;
 
-    isVisible.value = false;
+  isVisible.value = false;
 }, { eventName: 'keydown' });
 </script>
 
