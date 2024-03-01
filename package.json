@@ -26,6 +26,7 @@
     "@types/animejs": "^3.1.12",
     "@types/lodash": "^4.14.202",
     "@types/three": "^0.144.0",
+    "@unocss/eslint-plugin": "^0.58.5",
     "@vitejs/plugin-vue": "^5.0.3",
     "@vue/test-utils": "^2.4.4",
     "animejs": "^3.2.2",
