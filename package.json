@@ -8,7 +8,6 @@
     "preview": "vite preview",
     "preview-https": "serve dist",
     "test": "vitest",
-    "test:e2e": "cypress open",
     "test:unit": "vitest",
     "typecheck": "vue-tsc --noEmit",
     "prepare:countries": "node scripts/prepare-countries.js"
@@ -32,9 +31,7 @@
     "animejs": "^3.2.2",
     "critters": "^0.0.20",
     "cross-env": "^7.0.3",
-    "cypress": "^13.6.4",
     "eslint": "^8.56.0",
-    "eslint-plugin-cypress": "^2.15.1",
     "eslint-plugin-format": "^0.1.0",
     "sass": "^1.70.0",
     "three": "^0.145.0",
