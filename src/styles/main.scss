@@ -2,7 +2,7 @@
   --color-primary: #fffc4e;
   --color-success: #4bdf48;
   --color-danger: #ff5959;
-  --color-danger-darker: #b91e13;
+  --color-danger-dark: #b91e13;
 
   --color-bg: #f7f2ff;
   --color-bg-muted: #ffffff;
@@ -15,7 +15,7 @@ html.dark {
   --color-primary: #fffc4e;
   --color-success: #4bdf48;
   --color-danger: #ff5959;
-  --color-danger-darker: #b91e13;
+  --color-danger-dark: #b91e13;
 
   --color-bg: #220d47;
   --color-bg-muted: #48228f;
@@ -33,5 +33,6 @@ body,
 }
 
 html {
-  background-color: var(--color-bg);
+  background-color: var(--color-bg-muted);
+  color: var(--color-text-body);
 }

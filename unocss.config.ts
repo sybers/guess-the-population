@@ -33,14 +33,14 @@ export default defineConfig({
   safelist: 'prose prose-sm m-auto text-left'.split(' '),
   theme: {
     colors: {
-      primary: 'var(--color-primary)',
-      success: 'var(--color-success)',
-      danger: 'var(--color-danger)',
-      dangerDarker: 'var(--color-danger-darker)',
-      bg: 'var(--color-bg)',
-      bgMuted: 'var(--color-bg-muted)',
-      textHeading: 'var(--color-text-heading)',
-      textBody: 'var(--color-text-body)',
+      'primary': 'var(--color-primary)',
+      'success': 'var(--color-success)',
+      'danger': 'var(--color-danger)',
+      'danger-dark': 'var(--color-danger-dark)',
+      'bg': 'var(--color-bg)',
+      'bg-muted': 'var(--color-bg-muted)',
+      'text-heading': 'var(--color-text-heading)',
+      'text-body': 'var(--color-text-body)',
     },
   },
 });
