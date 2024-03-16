@@ -11,7 +11,7 @@ import { useGameStore } from '~/stores/game';
 import GGlobe from '~/components/GGlobe.vue';
 import GFooter from '~/components/GFooter.vue';
 
-import { isDark, preferredDark } from '~/composables/dark';
+import { isDark } from '~/composables/dark';
 
 const game = useGameStore();
 const gameStateComponent = computed(() => {
@@ -31,13 +31,6 @@ useHead({
     {
       name: 'theme-color',
       content: computed(() => isDark.value ? '#5278FF' : '#5278FF'),
-    },
-  ],
-  link: [
-    {
-      rel: 'icon',
-      type: 'image/svg+xml',
-      href: computed(() => preferredDark.value ? '/favicon-dark.svg' : '/favicon.svg'),
     },
   ],
 });
