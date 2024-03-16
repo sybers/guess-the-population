@@ -37,16 +37,18 @@ useHead({
 </script>
 
 <template>
-  <main class="relative h-full flex flex-row text-gray-700 dark:text-gray-200">
-    <div class="relative hidden md:block md:w-1/2">
+  <main class="relative h-full flex flex-row font-(500 sans)">
+    <div class="relative hidden overflow-hidden md:block md:w-1/2">
       <ClientOnly>
-        <GGlobe class="absolute inset-0 h-screen w-screen translate-x-[-30%] -z-1" />
+        <GGlobe class="absolute inset-0 h-full w-full bg-bg" />
       </ClientOnly>
     </div>
 
     <ClientOnly>
-      <div class="flex grow flex-col p-12 md:w-1/2">
-        <Component :is="gameStateComponent" class="w-full grow" />
+      <div class="relative flex grow flex-col md:w-1/2">
+        <div class="g-app-clip-border absolute h-full w-[40px] bg-bg-muted -left-[38px]" />
+
+        <Component :is="gameStateComponent" class="w-full grow p-12 xl:p-24" />
         <GGameStats v-if="game.state === 'playing'" class="mt-6 w-full" />
       </div>
     </ClientOnly>
@@ -54,3 +56,9 @@ useHead({
     <GFooter v-if="game.state === 'not_started'" />
   </main>
 </template>
+
+<style lang="scss" scoped>
+.g-app-clip-border {
+  clip-path: polygon(100% 0, 100% 100%, 0% 100%);
+}
+</style>

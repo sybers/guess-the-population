@@ -8,28 +8,10 @@ const props = defineProps({
 </script>
 
 <template>
-  <div class="g-setting-card h-[80px] font-900 lg:h-[120px] lg:text-xl" :class="{ 'g-setting-card--active': props.active }">
+  <div
+    class="h-[80px] flex grow cursor-pointer items-center justify-center border-2 rounded-3 font-900 transition-opacity duration-300 lg:(h-[120px] lg:text-xl)"
+    :class="[props.active ? 'text-bg bg-primary border-transparent' : 'border-color-primary']"
+  >
     <span><slot /></span>
   </div>
 </template>
-
-<style scoped lang="scss">
-.g-setting-card {
-  flex-grow: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: var(--color-primary);
-  border-radius: 12px;
-  border: 4px solid transparent;
-  opacity: 0.7;
-  cursor: pointer;
-  -webkit-user-select: none;
-
-  &--active {
-    opacity: 1;
-    color: var(--color-secondary);
-    border-color: var(--color-secondary);
-  }
-}
-</style>

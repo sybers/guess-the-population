@@ -10,7 +10,6 @@ const game = useGameStore();
 
 const availableSettings = {
   rounds: [5, 10, 15],
-  difficulty: ['easy', 'normal', 'hard'] as const,
 };
 
 const settings = reactive<GameSettings>({
@@ -21,26 +20,25 @@ const startGame = () => game.start({ settings });
 </script>
 
 <template>
-  <div>
-    <GLogo class="mb-4 max-w-sm lg:max-w-lg" />
-    <p class="mt-2 text-[var(--color-text-body)]">
-      Can you guess the population of
-      all the countries in the world? 😏
-    </p>
+  <div class="relative flex flex-col justify-center">
+    <GLogo class="mb-4 max-w-lg lg:max-w-xl" />
+    <h1 class="mt-2 text-4xl font-600">
+      How many world countries can you guess the population of? 😏
+    </h1>
 
-    <div class="mt-6">
+    <div class="mt-8">
       <div class="text-2xl font-bold">
-        Rounds
+        Choose number of rounds
       </div>
-      <div class="color-[var(--color-text-body)]">
-        Number of countries you have to guess per game.
+      <div class="color-primary font-300 font-mono">
+        (Number of countries you have to guess per game)
       </div>
       <div class="mt-4 flex gap-6">
         <GSettingCard
-          v-for="round in availableSettings.rounds" :key="round" :active="settings.rounds === round"
-          @click="settings.rounds = round"
+          v-for="rounds in availableSettings.rounds" :key="rounds" :active="settings.rounds === rounds"
+          @click="settings.rounds = rounds"
         >
-          {{ round }}
+          {{ rounds }}
         </GSettingCard>
       </div>
     </div>
