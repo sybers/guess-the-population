@@ -4,8 +4,14 @@ import ThreeGlobe from 'three-globe';
 import countriesJSON from '~/assets/countries.json';
 import type { Country } from '~/types';
 
-const DEFAULT_COUNTRY_COLOR = '#2c3556';
-const SELECTED_COUNTRY_COLOR = '#3561fe';
+const colors = {
+  globe: '#48228f',
+  atmosphere: '#bca5e6',
+  country: '#220d47',
+  countrySelected: '#fffc4e',
+  countryStroke: '#7251af',
+  countrySide: '#220d47',
+};
 
 export function createGlobe() {
   let rootElement: HTMLElement | null = null;
@@ -17,22 +23,32 @@ export function createGlobe() {
   // Setup camera
   const camera = new THREE.PerspectiveCamera(65, 800 / 500, 0.1, 1000);
   camera.position.z = 200;
+  camera.position.x = 30;
 
   // Setup scene
   const scene = new THREE.Scene();
-  scene.add(new THREE.AmbientLight(0xCCCCCC, 1));
-  scene.add(new THREE.DirectionalLight(0xFFFFFF, 0.6));
+
+  const ambientLight = new THREE.AmbientLight(0xCCCCCC, 1);
+  scene.add(ambientLight);
+
+  const directionalLight = new THREE.DirectionalLight(0xFFFFFF, 1.2);
+  directionalLight.position.set(0, 0, 100);
+  directionalLight.lookAt(0, 0, 0);
+  scene.add(directionalLight);
 
   const countriesData = Object.entries(countriesJSON).map(([code, { geo }]) => ({ ...geo, properties: { code } }));
 
-  const globeMaterial = new THREE.MeshStandardMaterial({ color: '#a8a8a8' });
-  const Globe = new ThreeGlobe({ animateIn: true })
+  const globeMaterial = new THREE.MeshStandardMaterial({ color: colors.globe });
+  const Globe = new ThreeGlobe({ animateIn: false })
+    .polygonsTransitionDuration(0)
     .polygonsData(countriesData)
     .globeMaterial(globeMaterial)
-    .atmosphereColor('#e8e8e8')
-    .polygonCapColor(() => DEFAULT_COUNTRY_COLOR)
-    .polygonSideColor(() => 'rgba(86, 86, 86, 1)')
-    .polygonStrokeColor(() => '#ffffff');
+    .atmosphereAltitude(0.3);
+
+  Globe.atmosphereColor(colors.atmosphere)
+    .polygonCapColor(() => colors.country)
+    .polygonSideColor(() => colors.countrySide)
+    .polygonStrokeColor(() => colors.countryStroke);
 
   scene.add(Globe);
 
@@ -46,7 +62,30 @@ export function createGlobe() {
     });
   }
 
-  rotateEarth({ lat: 46.23, lon: 2.20 });
+  function animateIn() {
+    // set scene scale to 0 initially
+    scene.scale.x = 0;
+    scene.scale.y = 0;
+    scene.scale.z = 0;
+
+    // set initial globe position
+    Globe.rotation.x = THREE.MathUtils.degToRad(46.23);
+    Globe.rotation.y = THREE.MathUtils.degToRad(-360); // <-- this isn't the initial position, but it's the position we are animating from
+
+    anime({
+      targets: scene.scale,
+      x: 1,
+      y: 1,
+      z: 1,
+      easing: 'easeInOutQuad',
+    });
+
+    anime({
+      targets: Globe.rotation,
+      y: THREE.MathUtils.degToRad(-2.20), // <-- this is the final position
+      easing: 'easeInOutQuad',
+    });
+  }
 
   let rafHandle: number | null = null;
   function tick() {
@@ -76,14 +115,14 @@ export function createGlobe() {
     countryCodes.selected = code;
 
     const animatedObject = {
-      selected: DEFAULT_COUNTRY_COLOR,
-      previouslySelected: SELECTED_COUNTRY_COLOR,
+      selected: colors.country,
+      previouslySelected: colors.countrySelected,
     };
 
     anime({
       targets: animatedObject,
-      selected: SELECTED_COUNTRY_COLOR,
-      previouslySelected: DEFAULT_COUNTRY_COLOR,
+      selected: colors.countrySelected,
+      previouslySelected: colors.country,
       easing: 'easeInOutQuad',
       duration: 1000,
       update: () => {
@@ -94,7 +133,7 @@ export function createGlobe() {
           if (feature.properties.code === countryCodes.previouslySelected)
             return animatedObject.previouslySelected;
 
-          return DEFAULT_COUNTRY_COLOR;
+          return colors.country;
         });
       },
     });
@@ -108,17 +147,16 @@ export function createGlobe() {
     }
   }
 
-  function setDarkMode(isDarkMode: boolean) {
-    globeMaterial.color = new THREE.Color(isDarkMode ? '#313131' : '#a8a8a8');
-  }
-
-  function mount(element: HTMLElement) {
+  function mount({ element, animateIn: shouldAnimateIn = true }: { element: HTMLElement; animateIn?: boolean }) {
     rootElement = element;
     rootElement.appendChild(renderer.domElement);
 
     window.addEventListener('resize', onResize, { passive: true });
 
     onResize();
+
+    if (shouldAnimateIn)
+      animateIn();
   }
 
   function unmount() {
@@ -132,6 +170,5 @@ export function createGlobe() {
     mount,
     unmount,
     selectCountryCode,
-    setDarkMode,
   };
 }

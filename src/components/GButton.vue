@@ -2,8 +2,8 @@
 import { computed } from 'vue';
 
 const props = withDefaults(defineProps<{
-  type: 'primary' | 'secondary' | 'danger';
-  size: 'small' | 'medium' | 'large';
+  type?: 'primary' | 'secondary' | 'danger';
+  size?: 'small' | 'medium' | 'large';
 
 }>(), {
   type: 'primary',
@@ -12,7 +12,7 @@ const props = withDefaults(defineProps<{
 
 const typeClasses = computed(() => {
   return {
-    'color-text-heading bg-primary disabled:(bg-gray text-light)': props.type === 'primary',
+    'color-bg bg-primary disabled:(bg-gray text-light)': props.type === 'primary',
     'text-primary bg-bg border-primary border-2 disabled:(border-gray text-gray)': props.type === 'secondary',
     'bg-danger disabled:(bg-gray text-light)': props.type === 'danger',
   };

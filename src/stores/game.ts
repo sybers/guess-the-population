@@ -47,7 +47,7 @@ export const useGameStore = defineStore('game', () => {
   function getRandomCountryCodeNeverGuessed() {
     const alreadyGuessedCountryCodes = history.value.map(round => round.countryCode);
     const countryCodesNeverGuessed = getCountryCodesNeverGuessed({
-      countryCodes: Object.values(countries).map(({ code }) => code),
+      countryCodes: Object.keys(countries),
       alreadyGuessedCountryCodes,
     });
 
@@ -67,8 +67,8 @@ export const useGameStore = defineStore('game', () => {
     currentCountryCode.value = getRandomCountryCodeNeverGuessed();
   }
 
-  function start(configuration: { settings: GameSettings }) {
-    Object.assign(configuration.settings, settings);
+  function start({ settings: configSettings }: { settings: GameSettings }) {
+    settings.rounds = configSettings.rounds;
     state.value = 'playing';
 
     currentCountryCode.value = getRandomCountryCodeNeverGuessed();
@@ -77,7 +77,7 @@ export const useGameStore = defineStore('game', () => {
   return {
     state,
     countries,
-    numberOfRounds: toRef(settings.rounds),
+    numberOfRounds: computed(() => settings.rounds),
     history,
     totalScore,
     currentCountry,

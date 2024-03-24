@@ -8,6 +8,7 @@ import { getScore } from '~/lib/score';
 import GFlag from '~/components/GFlag.vue';
 import GButton from '~/components/GButton.vue';
 import GSmartNumberInput from '~/components/GSmartNumberInput.vue';
+import GGameAnswer from '~/components/GGameAnswer.vue';
 
 const game = useGameStore();
 const flagURL = computed(() => new URL(`../assets/${game.currentCountry.flag.svg}`, import.meta.url));
@@ -48,10 +49,10 @@ onKeyStroke('Enter', () => {
 <template>
   <div>
     <div>
-      <p class="text-[var(--color-text-body)]">
+      <p class="text-text-body">
         What's the population of...
       </p>
-      <p class="text-6xl font-900">
+      <p class="text-6xl text-text-heading font-900">
         {{ game.currentCountry.name }}
       </p>
     </div>
@@ -59,33 +60,35 @@ onKeyStroke('Enter', () => {
     <GFlag class="mx-auto my-4 h-[200px] w-full lg:h-[300px]" :src="flagURL.toString()" />
 
     <template v-if="!isCompleted">
-      <h2 class="text-2xl font-bold">
+      <h2 class="text-2xl text-text-heading font-bold">
         Enter your guess
       </h2>
       <GSmartNumberInput v-model="guess" autofocus class="mt-2 w-full" placeholder="Type in a number (e.g. 12k, 48M, 1.2B)" @keyup.enter="completeRound" />
       <br>
-      <GButton class="mt-6 w-full" :disabled="!isGuessValid" @click="completeRound">
+      <GButton class="mt-6 w-full" size="large" :disabled="!isGuessValid" @click="completeRound">
         Validate answer
       </GButton>
     </template>
     <template v-else>
-      <div class="g-round-result">
+      <div class="flex items-center justify-center gap-4xl">
         <div>
-          <span class="text-xs">Your guess</span>
-          <span class="g-game-answer">{{ formattedGuess }}</span>
+          <span class="text-sm">Your guess</span>
+          <GGameAnswer>{{ formattedGuess }}</GGameAnswer>
         </div>
 
         <div class="line-height mt-5 flex flex-col text-center">
-          <span class="text-xl font-bold lh-[18px]">{{ roundScore }}</span>
-          <span class="text-[var(--color-text-body)] lh-[18px]">points</span>
+          <span class="text-xl color-text-heading font-bold">{{ roundScore }}</span>
+          <span class="">points</span>
         </div>
 
         <div>
-          <span class="text-xs">Correct answer</span>
-          <span class="g-game-answer g-game-answer--filled">{{ formattedCountryPopulation }}</span>
+          <span class="text-sm">Correct answer</span>
+          <GGameAnswer filled>
+            {{ formattedCountryPopulation }}
+          </GGameAnswer>
         </div>
       </div>
-      <GButton class="mt-6 w-full" @click="nextRound">
+      <GButton class="mt-6 w-full" size="large" @click="nextRound">
         Next round
       </GButton>
     </template>
@@ -93,13 +96,6 @@ onKeyStroke('Enter', () => {
 </template>
 
 <style scoped lang="scss">
-.g-round-result {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 36px;
-}
-
 .g-game-answer {
   display: block;
   flex-grow: 1;

@@ -11,8 +11,6 @@ import { useGameStore } from '~/stores/game';
 import GGlobe from '~/components/GGlobe.vue';
 import GFooter from '~/components/GFooter.vue';
 
-import { isDark } from '~/composables/dark';
-
 const game = useGameStore();
 const gameStateComponent = computed(() => {
   const components: Record<GameState, Component> = {
@@ -30,7 +28,7 @@ useHead({
     { name: 'description', content: 'Can you guess the population of all the countries in the world? 😏' },
     {
       name: 'theme-color',
-      content: computed(() => isDark.value ? '#5278FF' : '#5278FF'),
+      content: '#5278FF',
     },
   ],
 });

@@ -26,10 +26,10 @@ export function createFlag() {
 
   // Setup scene
   const scene = new THREE.Scene();
-  const ambientLight = new THREE.AmbientLight(0xFFFFFF, 0.5);
+  const ambientLight = new THREE.AmbientLight(0xFFFFFF, 3);
   scene.add(ambientLight);
 
-  const pointLight = new THREE.PointLight(0xFFFFFF, 1);
+  const pointLight = new THREE.PointLight(0xFFFFFF, 4);
   pointLight.position.x = -1.5;
   pointLight.position.y = 0.5;
   pointLight.position.z = 4;

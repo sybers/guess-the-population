@@ -20,10 +20,10 @@ const startGame = () => game.start({ settings });
 </script>
 
 <template>
-  <div class="relative flex flex-col justify-center">
+  <div class="relative flex flex-col justify-center text-text-heading">
     <GLogo class="mb-4 max-w-lg lg:max-w-xl" />
     <h1 class="mt-2 text-4xl font-600">
-      How many world countries can you guess the population of? 😏
+      Explore the World by Estimating Country Populations 🌍
     </h1>
 
     <div class="mt-8">
