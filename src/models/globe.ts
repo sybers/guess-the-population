@@ -31,7 +31,7 @@ export function createGlobe() {
   const ambientLight = new THREE.AmbientLight(0xCCCCCC, 1);
   scene.add(ambientLight);
 
-  const directionalLight = new THREE.DirectionalLight(0xFFFFFF, 1.2);
+  const directionalLight = new THREE.DirectionalLight(0xFFFFFF, 2);
   directionalLight.position.set(0, 0, 100);
   directionalLight.lookAt(0, 0, 0);
   scene.add(directionalLight);
