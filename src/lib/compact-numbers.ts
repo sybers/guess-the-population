@@ -1,7 +1,7 @@
 const factors: Record<string, number> = {
-  k: 1_000,
-  m: 1_000_000,
-  b: 1_000_000_000,
+  k: 1e3,
+  m: 1e6,
+  b: 1e9,
 };
 
 function unitToFactor(unit: string): number {

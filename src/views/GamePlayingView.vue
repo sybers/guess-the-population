@@ -47,32 +47,30 @@ onKeyStroke('Enter', () => {
 </script>
 
 <template>
-  <div>
-    <div>
-      <p class="text-text-body">
-        What's the population of...
-      </p>
-      <p class="text-6xl text-text-heading font-900">
-        {{ game.currentCountry.name }}
-      </p>
-    </div>
+  <div class="flex flex-1 flex-col">
+    <p class="text-text-body">
+      What's the population of…
+    </p>
 
-    <GFlag class="mx-auto my-4 h-[200px] w-full lg:h-[300px]" :src="flagURL.toString()" />
+    <GFlag class="mx-auto mt-4 h-[160px] w-full lg:h-[300px]" :src="flagURL.toString()" />
+
+    <p class="truncate text-3xl text-text-heading font-900" :title="game.currentCountry.name">
+      {{ game.currentCountry.name }}
+    </p>
 
     <template v-if="!isCompleted">
-      <h2 class="text-2xl text-text-heading font-bold">
+      <h2 class="mt-4 text-2xl text-text-heading font-bold">
         Enter your guess
       </h2>
       <GSmartNumberInput v-model="guess" autofocus class="mt-2 w-full" placeholder="Type in a number (e.g. 12k, 48M, 1.2B)" @keyup.enter="completeRound" />
-      <br>
       <GButton class="mt-6 w-full" size="large" :disabled="!isGuessValid" @click="completeRound">
         Validate answer
       </GButton>
     </template>
     <template v-else>
-      <div class="flex items-center justify-center gap-4xl">
+      <div class="flex items-center justify-center gap-xl lg:gap-4xl">
         <div>
-          <span class="text-sm">Your guess</span>
+          <span class="text-xs">Your guess</span>
           <GGameAnswer>{{ formattedGuess }}</GGameAnswer>
         </div>
 
@@ -82,7 +80,7 @@ onKeyStroke('Enter', () => {
         </div>
 
         <div>
-          <span class="text-sm">Correct answer</span>
+          <span class="text-xs">Correct answer</span>
           <GGameAnswer filled>
             {{ formattedCountryPopulation }}
           </GGameAnswer>
@@ -94,28 +92,3 @@ onKeyStroke('Enter', () => {
     </template>
   </div>
 </template>
-
-<style scoped lang="scss">
-.g-game-answer {
-  display: block;
-  flex-grow: 1;
-  font-size: 24px;
-  padding: 8px 16px;
-  color: var(--color-primary);
-  border: 2px solid var(--color-primary);
-  border-radius: 12px;
-  font-weight: 900;
-  letter-spacing: 0.05em;
-  text-align: center;
-
-  &--filled {
-    background-color: var(--color-primary);
-    color: var(--color-text-heading);
-  }
-
-  @media (min-width: 1024px) {
-    font-size: 36px;
-    padding: 12px 40px;
-  }
-}
-</style>

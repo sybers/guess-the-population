@@ -35,19 +35,19 @@ useHead({
 </script>
 
 <template>
-  <main class="relative h-full flex flex-row font-(500 sans)">
-    <div class="relative hidden overflow-hidden md:block md:w-1/2">
+  <main class="relative h-full w-full flex flex-row font-(500 sans)">
+    <div class="relative hidden overflow-hidden lg:block lg:w-1/2">
       <ClientOnly>
         <GGlobe class="absolute inset-0 h-full w-full bg-bg" />
       </ClientOnly>
     </div>
 
     <ClientOnly>
-      <div class="relative flex grow flex-col md:w-1/2">
-        <div class="g-app-clip-border absolute h-full w-[40px] bg-bg-muted -left-[38px]" />
+      <div class="relative max-w-full flex flex-1 grow flex-col md:w-1/2">
+        <div class="g-app-clip-border absolute hidden h-full w-[40px] bg-bg-muted -left-[38px] lg:block" />
 
-        <Component :is="gameStateComponent" class="w-full grow p-12 xl:p-24" />
-        <GGameStats v-if="game.state === 'playing'" class="mt-6 w-full" />
+        <GGameStats v-if="game.state === 'playing'" class="w-full" />
+        <Component :is="gameStateComponent" class="w-full grow overflow-auto p-8 md:p-12" />
       </div>
     </ClientOnly>
 

@@ -21,5 +21,5 @@ onUnmounted(() => flag.unmount());
 </script>
 
 <template>
-  <div ref="flagContainer" class="g-flag" />
+  <div ref="flagContainer" />
 </template>

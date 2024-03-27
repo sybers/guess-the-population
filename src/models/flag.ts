@@ -19,6 +19,8 @@ export function createFlag() {
   // Setup renderer
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 3));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   // Setup camera
   const camera = new THREE.PerspectiveCamera(65, 800 / 500, 0.1, 1000);
@@ -26,14 +28,18 @@ export function createFlag() {
 
   // Setup scene
   const scene = new THREE.Scene();
-  const ambientLight = new THREE.AmbientLight(0xFFFFFF, 3);
+  const ambientLight = new THREE.AmbientLight(0xFFFFFF, 0.5);
   scene.add(ambientLight);
 
-  const pointLight = new THREE.PointLight(0xFFFFFF, 4);
-  pointLight.position.x = -1.5;
-  pointLight.position.y = 0.5;
-  pointLight.position.z = 4;
+  const pointLight = new THREE.PointLight(0xFFFFFF, 12);
+  pointLight.castShadow = true;
+  pointLight.position.set(-1, 1, 2);
   scene.add(pointLight);
+
+  const pointLight2 = new THREE.PointLight(0xFFFFFF, 4);
+  pointLight2.castShadow = true;
+  pointLight2.position.set(2, -1, 1.5);
+  scene.add(pointLight2);
 
   const geometry = new THREE.PlaneGeometry(5, 3, 50, 30);
   const material = new THREE.MeshStandardMaterial({
@@ -44,6 +50,8 @@ export function createFlag() {
   });
 
   const flag = new THREE.Mesh(geometry, material);
+  flag.castShadow = true;
+  flag.receiveShadow = true;
   flag.rotation.set(-0.1, 0, 0);
 
   scene.add(flag);
@@ -87,11 +95,11 @@ export function createFlag() {
 
   function mount(element: HTMLElement) {
     rootElement = element;
-    rootElement.appendChild(renderer.domElement);
-
-    window.addEventListener('resize', onResize, { passive: true });
 
     onResize();
+    window.addEventListener('resize', onResize, { passive: true });
+
+    rootElement.appendChild(renderer.domElement);
   }
 
   function unmount() {

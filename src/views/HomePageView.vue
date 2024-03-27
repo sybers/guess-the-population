@@ -13,7 +13,7 @@ const availableSettings = {
 };
 
 const settings = reactive<GameSettings>({
-  rounds: 5,
+  rounds: 10,
 });
 
 const startGame = () => game.start({ settings });
@@ -22,15 +22,15 @@ const startGame = () => game.start({ settings });
 <template>
   <div class="relative flex flex-col justify-center text-text-heading">
     <GLogo class="mb-4 max-w-lg lg:max-w-xl" />
-    <h1 class="mt-2 text-4xl font-600">
+    <h1 class="mt-2 text-2xl font-600 lg:text-4xl">
       Explore the World by Estimating Country Populations 🌍
     </h1>
 
     <div class="mt-8">
-      <div class="text-2xl font-bold">
+      <div class="text-xl font-bold lg:text-2xl">
         Choose number of rounds
       </div>
-      <div class="color-primary font-300 font-mono">
+      <div class="text-sm color-primary font-300 font-mono">
         (Number of countries you have to guess per game)
       </div>
       <div class="mt-4 flex gap-6">
