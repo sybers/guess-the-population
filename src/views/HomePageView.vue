@@ -31,7 +31,7 @@ const startGame = () => game.start({ settings });
         Choose number of rounds
       </div>
       <div class="text-sm color-primary font-300 font-mono">
-        (Number of countries you have to guess per game)
+        Number of questions per game
       </div>
       <div class="mt-4 flex gap-6">
         <GSettingCard
