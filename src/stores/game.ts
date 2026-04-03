@@ -1,8 +1,8 @@
-import { computed, reactive, ref } from 'vue';
+import type { Country } from '~/types';
 import { acceptHMRUpdate, defineStore } from 'pinia';
+import { computed, reactive, ref } from 'vue';
 import countriesJSON from '~/assets/countries.json';
 import { getScore } from '~/lib/score';
-import type { Country } from '~/types';
 
 export type GameState = 'not_started' | 'playing' | 'finished';
 
@@ -57,21 +57,34 @@ export const useGameStore = defineStore('game', () => {
   }
 
   function endRound({ guess }: { guess: number }) {
+    history.value.push({ guess, countryCode: currentCountry.value.code });
+
     if (history.value.length >= settings.rounds) {
       state.value = 'finished';
       return;
     }
 
-    history.value.push({ guess, countryCode: currentCountry.value.code });
-
     currentCountryCode.value = getRandomCountryCodeNeverGuessed();
   }
 
   function start({ settings: configSettings }: { settings: GameSettings }) {
+    history.value = [];
+    currentCountryCode.value = null;
+
     settings.rounds = configSettings.rounds;
     state.value = 'playing';
 
     currentCountryCode.value = getRandomCountryCodeNeverGuessed();
+  }
+
+  function playAgain() {
+    start({ settings: { rounds: settings.rounds } });
+  }
+
+  function backToHome() {
+    state.value = 'not_started';
+    history.value = [];
+    currentCountryCode.value = null;
   }
 
   return {
@@ -83,6 +96,8 @@ export const useGameStore = defineStore('game', () => {
     currentCountry,
     start,
     endRound,
+    playAgain,
+    backToHome,
   };
 });
 

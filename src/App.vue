@@ -55,7 +55,7 @@ useHead({
   </main>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .g-app-clip-border {
   clip-path: polygon(100% 0, 100% 100%, 0% 100%);
 }

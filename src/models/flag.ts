@@ -14,7 +14,7 @@ normalMapTexture.wrapT = THREE.RepeatWrapping;
 export function createFlag() {
   let rootElement: HTMLElement | null = null;
 
-  const clock = new THREE.Clock();
+  const timer = new THREE.Timer();
 
   // Setup renderer
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -57,10 +57,11 @@ export function createFlag() {
   scene.add(flag);
 
   let rafHandle: number | null = null;
-  function tick() {
+  function tick(timestamp?: number) {
     rafHandle = requestAnimationFrame(tick);
 
-    const t = clock.getElapsedTime();
+    timer.update(timestamp);
+    const t = timer.getElapsed();
 
     const positionAttribute = flag.geometry.getAttribute('position');
     const vertex = new THREE.Vector3();
@@ -99,12 +100,16 @@ export function createFlag() {
     onResize();
     window.addEventListener('resize', onResize, { passive: true });
 
+    timer.connect(document);
+
     rootElement.appendChild(renderer.domElement);
   }
 
   function unmount() {
     if (rafHandle !== null)
       cancelAnimationFrame(rafHandle);
+
+    timer.dispose();
 
     window.removeEventListener('resize', onResize);
   }

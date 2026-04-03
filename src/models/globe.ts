@@ -1,4 +1,4 @@
-import anime from 'animejs';
+import { animate } from 'animejs';
 import * as THREE from 'three';
 import ThreeGlobe from 'three-globe';
 import countriesJSON from '~/assets/countries.json';
@@ -6,7 +6,7 @@ import type { Country } from '~/types';
 
 const colors = {
   globe: '#48228f',
-  atmosphere: '#bca5e6',
+  atmosphere: '#fffc4e',
   country: '#220d47',
   countrySelected: '#fffc4e',
   countryStroke: '#7251af',
@@ -43,7 +43,7 @@ export function createGlobe() {
     .polygonsTransitionDuration(0)
     .polygonsData(countriesData)
     .globeMaterial(globeMaterial)
-    .atmosphereAltitude(0.3);
+    .atmosphereAltitude(0.2);
 
   Globe.atmosphereColor(colors.atmosphere)
     .polygonCapColor(() => colors.country)
@@ -53,9 +53,8 @@ export function createGlobe() {
   scene.add(Globe);
 
   function rotateEarth({ lat, lon }: { lat: number; lon: number }) {
-    anime({
+    animate(Globe.rotation,{
       easing: 'easeInOutQuad',
-      targets: Globe.rotation,
       x: THREE.MathUtils.degToRad(lat),
       y: THREE.MathUtils.degToRad(-lon),
       z: 0,
@@ -72,16 +71,14 @@ export function createGlobe() {
     Globe.rotation.x = THREE.MathUtils.degToRad(46.23);
     Globe.rotation.y = THREE.MathUtils.degToRad(-360); // <-- this isn't the initial position, but it's the position we are animating from
 
-    anime({
-      targets: scene.scale,
+    animate(scene.scale, {
       x: 1,
       y: 1,
       z: 1,
       easing: 'easeInOutQuad',
     });
 
-    anime({
-      targets: Globe.rotation,
+    animate(Globe.rotation,{
       y: THREE.MathUtils.degToRad(-2.20), // <-- this is the final position
       easing: 'easeInOutQuad',
     });
@@ -105,41 +102,20 @@ export function createGlobe() {
     camera.updateProjectionMatrix();
   }
 
-  const countryCodes: { selected: string | null; previouslySelected: string | null } = {
-    selected: null,
-    previouslySelected: null,
-  };
+  let selectedCountryCode: string | null = null;
 
   function selectCountryCode(code: string | null) {
-    countryCodes.previouslySelected = countryCodes.selected;
-    countryCodes.selected = code;
+    selectedCountryCode = code;
 
-    const animatedObject = {
-      selected: colors.country,
-      previouslySelected: colors.countrySelected,
-    };
+    Globe.polygonCapColor((feature: any) => {
+      if (feature.properties.code === selectedCountryCode)
+        return colors.countrySelected;
 
-    anime({
-      targets: animatedObject,
-      selected: colors.countrySelected,
-      previouslySelected: colors.country,
-      easing: 'easeInOutQuad',
-      duration: 1000,
-      update: () => {
-        Globe.polygonCapColor((feature: any) => {
-          if (feature.properties.code === countryCodes.selected)
-            return animatedObject.selected;
-
-          if (feature.properties.code === countryCodes.previouslySelected)
-            return animatedObject.previouslySelected;
-
-          return colors.country;
-        });
-      },
+      return colors.country;
     });
 
-    if (countryCodes.selected) {
-      const selectedCountry: Country | null = countriesJSON[countryCodes.selected as keyof typeof countriesJSON];
+    if (selectedCountryCode) {
+      const selectedCountry: Country | null = countriesJSON[selectedCountryCode as keyof typeof countriesJSON];
       if (!selectedCountry)
         return;
 

@@ -11,7 +11,6 @@ import GSmartNumberInput from '~/components/GSmartNumberInput.vue';
 import GGameAnswer from '~/components/GGameAnswer.vue';
 
 const game = useGameStore();
-const flagURL = computed(() => new URL(`../assets/${game.currentCountry.flag.svg}`, import.meta.url));
 
 const guess = ref('');
 const isCompleted = ref(false);
@@ -52,7 +51,7 @@ onKeyStroke('Enter', () => {
       What's the population of…
     </p>
 
-    <GFlag class="mx-auto mt-4 h-[160px] w-full lg:h-[300px]" :src="flagURL.toString()" />
+    <GFlag class="mx-auto mt-4 h-[160px] w-full lg:h-[300px]" :src="'/' + game.currentCountry.flag.svg" />
 
     <p class="truncate text-3xl text-text-heading font-900" :title="game.currentCountry.name">
       {{ game.currentCountry.name }}

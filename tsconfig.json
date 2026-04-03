@@ -4,25 +4,28 @@
     "jsx": "preserve",
     "lib": ["DOM", "ESNext"],
     "baseUrl": ".",
-    "module": "ESNext",
-    "moduleResolution": "node",
     "paths": {
       "~/*": ["src/*"]
     },
+    "module": "es2022",
+    "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "types": [
       "node",
       "vitest",
       "vite/client"
     ],
-    "allowJs": true,
+    "allowJs": false,
     "strict": true,
     "strictNullChecks": true,
     "noUnusedLocals": true,
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "isolatedModules": true,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "noEmit": true,
+    "ignoreDeprecations": ""
   },
+  "include": ["src/**/*", "vite.config.ts", "unocss.config.ts"],
   "exclude": ["dist", "node_modules"]
 }

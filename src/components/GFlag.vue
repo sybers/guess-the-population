@@ -2,18 +2,19 @@
 import { onMounted, onUnmounted, ref, watch } from 'vue';
 import { createFlag } from '~/models/flag';
 
-const props = defineProps({
-  src: {
-    type: String,
-    required: true,
-  },
-});
+const props = defineProps<{
+  src: string;
+}>();
 
 const flagContainer = ref<HTMLDivElement | null>(null);
 
 const flag = createFlag();
 
-watch(() => props.src, () => flag.setFlagUrl(props.src), { immediate: true });
+watch(
+  () => props.src,
+  () => flag.setFlagUrl(props.src),
+  { immediate: true },
+);
 
 onMounted(() => flag.mount(flagContainer.value!));
 
