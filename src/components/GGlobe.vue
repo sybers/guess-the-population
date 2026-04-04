@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref, watch } from 'vue';
 import { storeToRefs } from 'pinia';
-import { useGameStore } from '~/stores/game';
-
+import { onMounted, onUnmounted, ref, watch } from 'vue';
 import { createGlobe } from '~/models/globe';
+
+import { useGameStore } from '~/stores/game';
 
 const gameStore = useGameStore();
 const globeContainer = ref<HTMLDivElement | null>(null);

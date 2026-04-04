@@ -1,9 +1,9 @@
-import { URL, fileURLToPath } from 'node:url';
-import { defineConfig } from 'vite';
+import { fileURLToPath, URL } from 'node:url';
 import Vue from '@vitejs/plugin-vue';
-import generateSitemap from 'vite-ssg-sitemap';
-import Inspect from 'vite-plugin-inspect';
 import Unocss from 'unocss/vite';
+import { defineConfig } from 'vite';
+import Inspect from 'vite-plugin-inspect';
+import generateSitemap from 'vite-ssg-sitemap';
 
 export default defineConfig({
   resolve: {

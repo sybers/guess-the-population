@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import type { Component } from 'vue';
-import { computed } from 'vue';
-import { useHead } from '@vueuse/head';
-import HomePageView from './views/HomePageView.vue';
-import GamePlayingView from './views/GamePlayingView.vue';
-import GameFinishedView from './views/GameFinishedView.vue';
-import GGameStats from './components/GGameStats.vue';
 import type { GameState } from './stores/game';
-import { useGameStore } from '~/stores/game';
-import GGlobe from '~/components/GGlobe.vue';
+import { useHead } from '@vueuse/head';
+import { computed } from 'vue';
 import GFooter from '~/components/GFooter.vue';
+import GGlobe from '~/components/GGlobe.vue';
+import { useGameStore } from '~/stores/game';
+import GGameStats from './components/GGameStats.vue';
+import GameFinishedView from './views/GameFinishedView.vue';
+import GamePlayingView from './views/GamePlayingView.vue';
+import HomePageView from './views/HomePageView.vue';
 
 const game = useGameStore();
 const gameStateComponent = computed(() => {

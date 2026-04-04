@@ -13,7 +13,7 @@ async function fileExists(filePath) {
     await fs.access(filePath);
     return true;
   }
-  catch (e) {
+  catch {
     return false;
   }
 }

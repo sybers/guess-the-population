@@ -8,7 +8,7 @@ function unitToFactor(unit: string): number {
   return factors[unit.toLowerCase()] ?? Number.NaN;
 }
 
-const compactNumberRegex = /^\s*(\d+(?:\.\d+)?)\s*([a-zA-Z]?)\s*$/;
+const compactNumberRegex = /^\s*(\d+(?:\.\d+)?)\s*([a-z]?)\s*$/i;
 export function parseCompactNumber(value: string): number {
   const matches = compactNumberRegex.exec(value);
   if (!matches)

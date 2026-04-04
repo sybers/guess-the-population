@@ -1,6 +1,6 @@
+import type { UserModule } from './types';
 import { ViteSSG } from 'vite-ssg/single-page';
 import App from './App.vue';
-import type { UserModule } from './types';
 
 import '@unocss/reset/tailwind.css';
 import './styles/main.css';

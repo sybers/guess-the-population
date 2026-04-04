@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import GModal from './GModal.vue';
 import GIconExternalLink from './GIconExternalLink.vue';
+import GModal from './GModal.vue';
 
 const footerLinks = [
   {

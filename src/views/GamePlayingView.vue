@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
 import { onKeyStroke } from '@vueuse/core';
-import { useGameStore } from '~/stores/game';
+import { computed, ref } from 'vue';
+import GButton from '~/components/GButton.vue';
+import GFlag from '~/components/GFlag.vue';
+import GGameAnswer from '~/components/GGameAnswer.vue';
+
+import GSmartNumberInput from '~/components/GSmartNumberInput.vue';
 import { formatCompactNumber, parseCompactNumber } from '~/lib/compact-numbers';
 import { getScore } from '~/lib/score';
-
-import GFlag from '~/components/GFlag.vue';
-import GButton from '~/components/GButton.vue';
-import GSmartNumberInput from '~/components/GSmartNumberInput.vue';
-import GGameAnswer from '~/components/GGameAnswer.vue';
+import { useGameStore } from '~/stores/game';
 
 const game = useGameStore();
 
@@ -51,7 +51,7 @@ onKeyStroke('Enter', () => {
       What's the population of…
     </p>
 
-    <GFlag class="mx-auto mt-4 h-[160px] w-full lg:h-[300px]" :src="'/' + game.currentCountry.flag.svg" />
+    <GFlag class="mx-auto mt-4 h-[160px] w-full lg:h-[300px]" :src="`/${game.currentCountry.flag.svg}`" />
 
     <p class="truncate text-3xl text-text-heading font-900" :title="game.currentCountry.name">
       {{ game.currentCountry.name }}

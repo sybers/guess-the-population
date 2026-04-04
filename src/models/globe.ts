@@ -1,8 +1,8 @@
+import type { Country } from '~/types';
 import { animate } from 'animejs';
 import * as THREE from 'three';
 import ThreeGlobe from 'three-globe';
 import countriesJSON from '~/assets/countries.json';
-import type { Country } from '~/types';
 
 const colors = {
   globe: '#48228f',
@@ -53,7 +53,7 @@ export function createGlobe() {
   scene.add(Globe);
 
   function rotateEarth({ lat, lon }: { lat: number; lon: number }) {
-    animate(Globe.rotation,{
+    animate(Globe.rotation, {
       easing: 'easeInOutQuad',
       x: THREE.MathUtils.degToRad(lat),
       y: THREE.MathUtils.degToRad(-lon),
@@ -78,7 +78,7 @@ export function createGlobe() {
       easing: 'easeInOutQuad',
     });
 
-    animate(Globe.rotation,{
+    animate(Globe.rotation, {
       y: THREE.MathUtils.degToRad(-2.20), // <-- this is the final position
       easing: 'easeInOutQuad',
     });
