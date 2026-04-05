@@ -1,8 +1,19 @@
 <script setup lang="ts">
+import type { Component } from 'vue';
 import GIconExternalLink from './GIconExternalLink.vue';
+import GIconKoFi from './GIconKoFi.vue';
 import GModal from './GModal.vue';
 
-const footerLinks = [
+const kofiUrl = 'https://ko-fi.com/sybers';
+
+type FooterLink = { href: string; text: string; icon?: Component };
+
+const footerLinks: FooterLink[] = [
+  {
+    href: kofiUrl,
+    text: 'ko-fi',
+    icon: GIconKoFi,
+  },
   {
     href: 'https://github.com/sybers',
     text: 'github',
@@ -15,6 +26,16 @@ const footerLinks = [
 </script>
 
 <template>
+  <a
+    :href="kofiUrl"
+    target="_blank"
+    rel="noopener noreferrer nofollow"
+    class="fixed bottom-4 right-8 flex items-center gap-2 text-xl text-text-body hover:text-text-heading"
+    style="font-variant: small-caps"
+  >
+    <GIconKoFi class="shrink-0" />
+    <span>Ko-fi</span>
+  </a>
   <nav class="fixed bottom-4 left-8 text-xl">
     <GModal>
       About me
@@ -40,6 +61,7 @@ const footerLinks = [
               class="about-link flex items-center gap-2 hover:text-text-heading"
               style="font-variant: small-caps"
             >
+              <component :is="footerLink.icon" v-if="footerLink.icon" class="shrink-0" />
               <span>{{ footerLink.text }}</span><GIconExternalLink />
             </a>
           </div>

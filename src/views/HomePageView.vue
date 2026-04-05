@@ -9,9 +9,11 @@ import { useGameStore } from '~/stores/game';
 
 const game = useGameStore();
 
-const availableSettings = {
-  rounds: [5, 10, 15],
-};
+const lengthOptions = [
+  { label: 'Short', rounds: 5 },
+  { label: 'Regular', rounds: 10 },
+  { label: 'Long', rounds: 15 },
+] as const;
 
 const settings = reactive<GameSettings>({
   rounds: 10,
@@ -29,17 +31,25 @@ const startGame = () => game.start({ settings });
 
     <div class="mt-8">
       <div class="text-xl font-bold lg:text-2xl">
-        Choose number of rounds
+        Choose game length
       </div>
       <div class="text-sm color-primary font-300 font-mono">
-        Number of questions per game
+        One round, one country — pick how long you want to play
       </div>
       <div class="mt-4 flex gap-6">
         <GSettingCard
-          v-for="rounds in availableSettings.rounds" :key="rounds" :active="settings.rounds === rounds"
-          @click="settings.rounds = rounds"
+          v-for="opt in lengthOptions"
+          :key="opt.rounds"
+          :active="settings.rounds === opt.rounds"
+          @click="settings.rounds = opt.rounds"
         >
-          {{ rounds }}
+          <span>{{ opt.label }}</span>
+          <span
+            class="text-xs font-normal opacity-85 lg:text-sm"
+            :class="settings.rounds === opt.rounds ? 'text-bg/90' : 'color-primary font-300'"
+          >
+            {{ opt.rounds }} rounds
+          </span>
         </GSettingCard>
       </div>
     </div>

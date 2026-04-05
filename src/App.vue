@@ -47,11 +47,19 @@ useHead({
         <div class="g-app-clip-border absolute hidden h-full w-[40px] bg-bg-muted -left-[38px] lg:block" />
 
         <GGameStats v-if="game.state === 'playing'" class="w-full" />
-        <Component :is="gameStateComponent" class="w-full grow overflow-auto p-8 md:p-12" />
+        <Component
+          :is="gameStateComponent"
+          :class="[
+            'w-full grow p-8 md:p-12',
+            game.state === 'finished'
+              ? 'flex min-h-0 flex-1 flex-col overflow-hidden'
+              : 'overflow-auto',
+          ]"
+        />
       </div>
     </ClientOnly>
 
-    <GFooter v-if="game.state === 'not_started'" />
+    <GFooter />
   </main>
 </template>
 

@@ -17,10 +17,10 @@ const flagSrc = computed(() => `/${props.country.flag.svg}`);
 
 <template>
   <article
-    class="flex flex-col gap-4 border-2 border-primary/30 rounded-xl bg-bg-muted/50 p-4 sm:flex-row sm:items-center sm:gap-6"
+    class="grid grid-cols-1 gap-4 border-2 border-primary/30 rounded-xl bg-bg-muted/50 p-4 sm:grid-cols-[auto_auto_minmax(0,1fr)_minmax(12rem,auto)_4.5rem] sm:items-center sm:gap-x-4 sm:gap-y-0"
   >
-    <div class="flex items-center gap-3 sm:min-w-[140px]">
-      <span class="text-sm text-text-body font-mono tabular-nums">
+    <div class="flex min-w-0 items-center gap-3 sm:contents">
+      <span class="shrink-0 text-sm text-text-body font-mono tabular-nums">
         #{{ roundIndex }}
       </span>
       <img
@@ -29,13 +29,13 @@ const flagSrc = computed(() => `/${props.country.flag.svg}`);
         class="h-10 w-14 shrink-0 rounded object-cover shadow-md"
         loading="lazy"
       >
-      <p class="min-w-0 truncate text-text-heading font-600" :title="country.name">
+      <p class="min-w-0 flex-1 truncate text-text-heading font-600 sm:min-w-0" :title="country.name">
         {{ country.name }}
       </p>
     </div>
 
-    <div class="flex flex-1 flex-wrap items-center justify-between gap-4 sm:justify-end">
-      <div class="flex flex-wrap items-baseline gap-2 text-sm">
+    <div class="min-w-0 overflow-x-auto sm:min-w-0 sm:justify-self-end">
+      <div class="inline-flex flex-nowrap items-baseline gap-2 text-sm whitespace-nowrap">
         <span class="text-text-body">Your guess</span>
         <span class="rounded-lg bg-bg px-2 py-1 text-base text-primary font-bold font-mono tabular-nums">
           {{ formattedGuess }}
@@ -46,14 +46,15 @@ const flagSrc = computed(() => `/${props.country.flag.svg}`);
           {{ formattedPopulation }}
         </span>
       </div>
-      <div class="text-right">
-        <p class="text-xs text-text-body">
-          Points
-        </p>
-        <p class="text-xl text-primary font-bold tabular-nums">
-          {{ roundScore }}
-        </p>
-      </div>
+    </div>
+
+    <div class="text-right sm:min-w-[4.5rem]">
+      <p class="text-xs text-text-body">
+        Points
+      </p>
+      <p class="text-xl text-primary font-bold tabular-nums">
+        {{ roundScore }}
+      </p>
     </div>
   </article>
 </template>
