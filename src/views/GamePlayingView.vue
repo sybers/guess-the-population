@@ -2,14 +2,15 @@
 import { onKeyStroke } from '@vueuse/core';
 import { computed, ref } from 'vue';
 import GButton from '~/components/GButton.vue';
-import GFlag from '~/components/GFlag.vue';
 import GGameAnswer from '~/components/GGameAnswer.vue';
 import GPopulationRuler from '~/components/GPopulationRuler.vue';
 import { formatCompactNumber } from '~/lib/compact-numbers';
 import { getScore } from '~/lib/score';
+import { isWebGLSupported } from '~/lib/webgl-support';
 import { useGameStore } from '~/stores/game';
 
 const game = useGameStore();
+const hasSceneFlag = isWebGLSupported();
 
 const guess = ref<number | null>(null);
 const isCompleted = ref(false);
@@ -55,13 +56,17 @@ onKeyStroke('Enter', (event) => {
 
 <template>
   <div class="flex flex-1 flex-col">
-    <p class="text-text-body">
+    <img
+      v-if="!hasSceneFlag"
+      :src="`/${game.currentCountry.flag.svg}`"
+      alt=""
+      class="mb-4 h-16 w-auto self-start shadow-[4px_4px_0_var(--color-shadow)]"
+    >
+    <p class="text-caption text-text-body">
       What's the population of…
     </p>
 
-    <GFlag class="mx-auto mt-4 h-[160px] w-full lg:h-[300px]" :src="`/${game.currentCountry.flag.svg}`" />
-
-    <p class="truncate text-3xl text-text-heading font-900" :title="game.currentCountry.name">
+    <p class="truncate text-display-l text-text-heading g-display" :title="game.currentCountry.name">
       {{ game.currentCountry.name }}
     </p>
 

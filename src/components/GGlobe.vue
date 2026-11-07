@@ -2,11 +2,13 @@
 import { useResizeObserver } from '@vueuse/core';
 import { storeToRefs } from 'pinia';
 import { onMounted, onUnmounted, ref, watch } from 'vue';
+import { isWebGLSupported } from '~/lib/webgl-support';
 import { createGlobe, WebGLUnavailableError } from '~/models/globe';
 import { useGameStore } from '~/stores/game';
 
 const props = defineProps<{
   focus: HTMLElement | null;
+  flagAnchor: HTMLElement | null;
 }>();
 
 const game = useGameStore();
@@ -15,6 +17,8 @@ const { currentCountry, state } = storeToRefs(game);
 const container = ref<HTMLDivElement | null>(null);
 
 function tryCreateGlobe() {
+  if (!isWebGLSupported())
+    return null;
   try {
     return createGlobe();
   }
@@ -53,6 +57,12 @@ onUnmounted(() => globe?.unmount());
 
 watch(state, () => globe?.setIdleRotation(state.value !== 'playing'), { immediate: true });
 watch(currentCountry, () => globe?.selectCountryCode(currentCountry.value?.code ?? null));
+
+watch([currentCountry, () => props.flagAnchor], () => {
+  const anchor = props.flagAnchor;
+  const country = currentCountry.value;
+  globe?.setFlag(anchor && country ? { src: `/${country.flag.svg}`, anchor } : null);
+}, { immediate: true });
 </script>
 
 <template>

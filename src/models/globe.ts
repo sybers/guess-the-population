@@ -1,10 +1,14 @@
-import type { Rect } from '~/lib/globe-framing';
+import type { Framing, Rect } from '~/lib/globe-framing';
 import type { Country } from '~/types';
 import * as THREE from 'three';
 import ThreeGlobe from 'three-globe';
 import countriesJSON from '~/assets/countries.json';
+import { computeFlagPlacement } from '~/lib/flag-placement';
 import { computeFraming, shortestAngle } from '~/lib/globe-framing';
 import { createQualityGovernor, initialPixelRatio } from '~/lib/quality-governor';
+import { createAtmosphere } from './atmosphere';
+import { createFlagRig } from './flag';
+import { createPostProcessing } from './post-processing';
 
 const colors = {
   globe: '#48228f',
@@ -23,6 +27,13 @@ const IDLE_SPEED = (Math.PI * 2) / 150;
 const MAX_TILT = THREE.MathUtils.degToRad(70);
 const INERTIA_DECAY = 0.9;
 const TARGET_TIME_CONSTANT = 0.35;
+const FRAMING_TIME_CONSTANT = 0.3;
+const COUNTRY_ALTITUDE = 0.01;
+// Neighbouring borders overlap slightly in the simplified GeoJSON; at equal altitude the
+// overlap z-fights, so the selected country sits a notch above the others.
+const SELECTED_COUNTRY_ALTITUDE = 0.018;
+/** Camera-space depth of the flag: in front of the globe and its atmosphere at every framing. */
+const FLAG_DEPTH = 120;
 // Aiming a little off the country reads as a framed shot rather than a crosshair.
 const AIM_OFFSET = { lat: 6, lon: 8 };
 const RESTING_ORIENTATION = { x: THREE.MathUtils.degToRad(20), y: THREE.MathUtils.degToRad(-10) };
@@ -51,11 +62,9 @@ export function createGlobe() {
   }
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
   const quality = createQualityGovernor({
-    initial: initialPixelRatio({
-      devicePixelRatio: window.devicePixelRatio,
-      isCoarsePointer: window.matchMedia('(pointer: coarse)').matches,
-    }),
+    initial: initialPixelRatio({ devicePixelRatio: window.devicePixelRatio, isCoarsePointer }),
   });
   renderer.setPixelRatio(quality.pixelRatio);
 
@@ -66,12 +75,25 @@ export function createGlobe() {
 
   const camera = new THREE.PerspectiveCamera(FOV, 1, 1, 5000);
   const scene = new THREE.Scene();
+  scene.background = new THREE.Color(colors.country);
 
   scene.add(new THREE.AmbientLight(0xCCCCCC, 1));
-  const directionalLight = new THREE.DirectionalLight(0xFFFFFF, 3);
-  directionalLight.position.set(0, 0, 1);
-  camera.add(directionalLight);
+  const keyLight = new THREE.DirectionalLight(0xFFFFFF, 3);
+  keyLight.position.set(0, 0, 1);
+  camera.add(keyLight);
+
+  // Lights hang off the camera so they follow it; the rim light needs its target there too,
+  // otherwise it aims at the world origin and lights the scene from the front.
+  const rimLight = new THREE.DirectionalLight(colors.atmosphere, 1.5);
+  rimLight.position.set(-1, 1.2, -1.5);
+  rimLight.target.position.set(0, 0, 0);
+  camera.add(rimLight, rimLight.target);
   scene.add(camera);
+
+  const flag = createFlagRig();
+  camera.add(flag.object);
+
+  const post = createPostProcessing({ renderer, scene, camera, bloom: !isCoarsePointer });
 
   const countriesData = Object.entries(countriesJSON).map(([code, { geo }]) => ({ ...geo, properties: { code } }));
 
@@ -79,12 +101,15 @@ export function createGlobe() {
     .polygonsTransitionDuration(0)
     .polygonsData(countriesData)
     .globeMaterial(new THREE.MeshStandardMaterial({ color: colors.globe }))
-    .atmosphereAltitude(0.2)
-    .atmosphereColor(colors.atmosphere)
+    .showAtmosphere(false)
+    .polygonAltitude(COUNTRY_ALTITUDE)
     .polygonCapColor(() => colors.country)
     .polygonSideColor(() => colors.countrySide)
     .polygonStrokeColor(() => colors.countryStroke);
   scene.add(globe);
+
+  const atmosphere = createAtmosphere({ radius: GLOBE_RADIUS, altitude: 0.2, color: colors.atmosphere });
+  scene.add(atmosphere.object);
 
   const orientation = { ...RESTING_ORIENTATION };
   const velocity = { x: 0, y: 0 };
@@ -94,30 +119,83 @@ export function createGlobe() {
   let radiusPx = 1;
 
   let rootElement: HTMLElement | null = null;
+  let viewport = { width: 0, height: 0 };
   let focusRect: Rect | null = null;
+  let flagAnchor: HTMLElement | null = null;
+  let flagOverhang = 0;
+  let framingTarget: Framing | null = null;
+  let framing: Framing | null = null;
   let introStartedAt: number | null = null;
 
-  function applyFraming() {
-    if (!rootElement)
-      return;
-    const viewport = { width: rootElement.clientWidth, height: rootElement.clientHeight };
+  function updateFramingTarget({ snap }: { snap: boolean }) {
     if (viewport.width === 0 || viewport.height === 0)
       return;
-
-    renderer.setSize(viewport.width, viewport.height, false);
-    camera.aspect = viewport.width / viewport.height;
-
-    const framing = computeFraming({
+    framingTarget = computeFraming({
       viewport,
       focus: focusRect ?? { x: 0, y: 0, ...viewport },
       fovDeg: FOV,
       radius: GLOBE_RADIUS,
+      flagOverhang,
     });
-    radiusPx = framing.radiusPx;
+    radiusPx = framingTarget.radiusPx;
+    if (snap || !framing || prefersReducedMotion)
+      framing = { ...framingTarget };
+  }
+
+  function resize() {
+    if (!rootElement)
+      return;
+    viewport = { width: rootElement.clientWidth, height: rootElement.clientHeight };
+    if (viewport.width === 0 || viewport.height === 0)
+      return;
+
+    renderer.setSize(viewport.width, viewport.height, false);
+    post.setSize(viewport.width, viewport.height, renderer.getPixelRatio());
+    camera.aspect = viewport.width / viewport.height;
+    updateFramingTarget({ snap: true });
+  }
+
+  function updateCamera(dt: number) {
+    if (!framing || !framingTarget)
+      return;
+    const blend = 1 - Math.exp(-dt / FRAMING_TIME_CONSTANT);
+    for (const key of ['distance', 'viewOffsetX', 'viewOffsetY'] as const)
+      framing[key] += (framingTarget[key] - framing[key]) * blend;
+
     camera.position.set(0, 0, framing.distance);
     camera.lookAt(0, 0, 0);
     camera.setViewOffset(viewport.width, viewport.height, framing.viewOffsetX, framing.viewOffsetY, viewport.width, viewport.height);
     camera.updateProjectionMatrix();
+    camera.updateMatrixWorld();
+  }
+
+  const flagFoot = new THREE.Vector3();
+
+  function updateFlag(elapsedSeconds: number) {
+    if (!flag.object.visible || !flagAnchor || !rootElement) {
+      if (flagOverhang !== 0) {
+        flagOverhang = 0;
+        updateFramingTarget({ snap: false });
+      }
+      return;
+    }
+
+    const root = rootElement.getBoundingClientRect();
+    const anchor = flagAnchor.getBoundingClientRect();
+    const placement = computeFlagPlacement({ x: anchor.left - root.left, y: anchor.top - root.top, width: anchor.width, height: anchor.height });
+
+    if (Math.abs(placement.overhangPx - flagOverhang) > 1) {
+      flagOverhang = placement.overhangPx;
+      updateFramingTarget({ snap: false });
+    }
+
+    flagFoot.set((placement.footX / viewport.width) * 2 - 1, -(placement.footY / viewport.height) * 2 + 1, 0.5).unproject(camera);
+    camera.worldToLocal(flagFoot);
+    flagFoot.multiplyScalar(-FLAG_DEPTH / flagFoot.z);
+
+    const pixelSize = (2 * FLAG_DEPTH * Math.tan(THREE.MathUtils.degToRad(FOV / 2))) / viewport.height;
+    flag.place({ foot: flagFoot, pixelSize, clothHeightPx: placement.clothHeightPx });
+    flag.update(prefersReducedMotion ? 0 : elapsedSeconds);
   }
 
   function updateOrientation(dt: number) {
@@ -152,6 +230,7 @@ export function createGlobe() {
     const t = Math.min(1, (now - introStartedAt) / INTRO_DURATION);
     const scale = INTRO_FROM_SCALE + (1 - INTRO_FROM_SCALE) * easeOutCubic(t);
     globe.scale.setScalar(scale);
+    atmosphere.object.scale.setScalar(scale);
     if (t >= 1)
       introStartedAt = null;
   }
@@ -167,15 +246,20 @@ export function createGlobe() {
 
     const lowered = quality.recordFrame(frameMs);
     if (lowered !== null) {
+      post.disableBloom();
       renderer.setPixelRatio(lowered);
-      applyFraming();
+      resize();
     }
 
+    const dt = Math.min(frameMs, 100) / 1000;
+    const elapsedSeconds = now / 1000;
     updateIntro(now);
-    updateOrientation(Math.min(frameMs, 100) / 1000);
+    updateOrientation(dt);
     globe.rotation.set(orientation.x, orientation.y, 0);
+    updateCamera(dt);
+    updateFlag(elapsedSeconds);
 
-    renderer.render(scene, camera);
+    post.render(elapsedSeconds);
   }
 
   function onPointerDown(event: PointerEvent) {
@@ -222,7 +306,7 @@ export function createGlobe() {
   canvas.addEventListener('pointerup', onPointerUp);
   canvas.addEventListener('pointercancel', onPointerUp);
 
-  const resizeObserver = new ResizeObserver(applyFraming);
+  const resizeObserver = new ResizeObserver(resize);
 
   function mount(element: HTMLElement) {
     rootElement = element;
@@ -231,7 +315,7 @@ export function createGlobe() {
     canvas.style.height = '100%';
     rootElement.appendChild(canvas);
     resizeObserver.observe(rootElement);
-    applyFraming();
+    resize();
 
     rafHandle = requestAnimationFrame(tick);
 
@@ -251,16 +335,28 @@ export function createGlobe() {
     canvas.removeEventListener('pointerup', onPointerUp);
     canvas.removeEventListener('pointercancel', onPointerUp);
     canvas.remove();
+    flag.dispose();
+    atmosphere.dispose();
+    post.dispose();
     renderer.dispose();
   }
 
   function setFocus(rect: Rect | null) {
     focusRect = rect;
-    applyFraming();
+    updateFramingTarget({ snap: true });
+  }
+
+  function setFlag(value: { src: string; anchor: HTMLElement } | null) {
+    flag.setFlagUrl(value?.src ?? null);
+    flagAnchor = value?.anchor ?? null;
   }
 
   function selectCountryCode(code: string | null) {
-    globe.polygonCapColor((feature: any) => feature.properties.code === code ? colors.countrySelected : colors.country);
+    globe
+      .polygonCapColor((feature: any) => feature.properties.code === code ? colors.countrySelected : colors.country)
+      // The simplified borders carry a few spikes; a stroke matching the cap hides them.
+      .polygonStrokeColor((feature: any) => feature.properties.code === code ? colors.countrySelected : colors.countryStroke)
+      .polygonAltitude((feature: any) => feature.properties.code === code ? SELECTED_COUNTRY_ALTITUDE : COUNTRY_ALTITUDE);
 
     const country: Country | undefined = code ? countriesJSON[code as keyof typeof countriesJSON] : undefined;
     targetCoordinates = country?.coordinates ?? null;
@@ -276,5 +372,6 @@ export function createGlobe() {
     setFocus,
     selectCountryCode,
     setIdleRotation,
+    setFlag,
   };
 }

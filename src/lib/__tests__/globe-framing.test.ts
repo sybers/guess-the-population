@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { computeFraming, FLAG_OVERHANG, shortestAngle } from '../globe-framing';
+import { computeFraming, shortestAngle } from '../globe-framing';
+
+const FLAG_OVERHANG = 106;
 
 const FOV = 35;
 const RADIUS = 100;
@@ -32,7 +34,7 @@ describe('computeFraming', () => {
   describe('stacked layout (mobile, panel below)', () => {
     const viewport = { width: 390, height: 844 };
     const focus = { x: 0, y: 0, width: 390, height: 320 };
-    const framing = computeFraming({ viewport, focus, fovDeg: FOV, radius: RADIUS });
+    const framing = computeFraming({ viewport, focus, fovDeg: FOV, radius: RADIUS, flagOverhang: FLAG_OVERHANG });
 
     it('spans nearly the full screen width', () => {
       expect(framing.radiusPx * 2).toBeGreaterThan(viewport.width * 0.9);
@@ -49,7 +51,7 @@ describe('computeFraming', () => {
     });
 
     it('keeps the globe center above the flag on short screens too', () => {
-      const short = computeFraming({ viewport: { width: 390, height: 600 }, focus: { x: 0, y: 0, width: 390, height: 216 }, fovDeg: FOV, radius: RADIUS });
+      const short = computeFraming({ viewport: { width: 390, height: 600 }, focus: { x: 0, y: 0, width: 390, height: 216 }, fovDeg: FOV, radius: RADIUS, flagOverhang: FLAG_OVERHANG });
       expect(600 / 2 - short.viewOffsetY).toBeLessThan(216 - FLAG_OVERHANG);
     });
 

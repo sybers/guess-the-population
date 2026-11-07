@@ -1,126 +1,145 @@
 import * as THREE from 'three';
+import { FLAG_ASPECT, FLAG_TILT_DEG, MAST_RATIO } from '~/lib/flag-placement';
 import { textureLoader } from './loader';
 
 const aoMapURL = new URL('../assets/flag_ao.jpg', import.meta.url).toString();
 const normalMapURL = new URL('../assets/flag_normal.png', import.meta.url).toString();
 
-const aoMapTexture = textureLoader.load(aoMapURL);
-aoMapTexture.generateMipmaps = false;
+const CLOTH_HEIGHT = 1;
+const CLOTH_WIDTH = CLOTH_HEIGHT * FLAG_ASPECT;
+const MAST_LENGTH = CLOTH_HEIGHT * MAST_RATIO;
+const MAST_RADIUS = 0.028;
+const FINIAL_RADIUS = 0.055;
+const CLOTH_TOP_INSET = 0.06;
 
-const normalMapTexture = textureLoader.load(normalMapURL);
-normalMapTexture.wrapS = THREE.RepeatWrapping;
-normalMapTexture.wrapT = THREE.RepeatWrapping;
+const WAVE_VERTEX_HEADER = /* glsl */ `
+uniform float uTime;
 
-export function createFlag() {
-  let rootElement: HTMLElement | null = null;
+// Displacement grows from zero at the hoist, so the cloth stays attached to the mast.
+float flagWave(vec2 p, float hoistDistance) {
+  float slack = hoistDistance;
+  return slack * (
+    0.16 * sin(p.x * 3.2 - uTime * 4.0)
+    + 0.05 * sin(p.x * 6.3 + p.y * 2.1 - uTime * 2.7)
+    + 0.03 * sin(p.y * 3.0 + uTime * 0.6)
+  );
+}
+`;
 
-  const timer = new THREE.Timer();
+const WAVE_NORMAL = /* glsl */ `
+float hoist = uv.x;
+float eps = 0.01;
+float dzdx = (flagWave(position.xy + vec2(eps, 0.0), hoist + eps / ${CLOTH_WIDTH.toFixed(4)}) - flagWave(position.xy - vec2(eps, 0.0), hoist - eps / ${CLOTH_WIDTH.toFixed(4)})) / (2.0 * eps);
+float dzdy = (flagWave(position.xy + vec2(0.0, eps), hoist) - flagWave(position.xy - vec2(0.0, eps), hoist)) / (2.0 * eps);
+vec3 objectNormal = normalize(vec3(-dzdx, -dzdy, 1.0));
+#ifdef USE_TANGENT
+  vec3 objectTangent = vec3(tangent.xyz);
+#endif
+`;
 
-  // Setup renderer
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 3));
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const WAVE_POSITION = /* glsl */ `
+vec3 transformed = vec3(position);
+transformed.z += flagWave(position.xy, uv.x);
+#ifdef USE_ALPHAHASH
+  vPosition = vec3(position);
+#endif
+`;
 
-  // Setup camera
-  const camera = new THREE.PerspectiveCamera(65, 800 / 500, 0.1, 1000);
-  camera.position.z = 2.9;
+function createClothMaterial() {
+  const aoMap = textureLoader.load(aoMapURL);
+  aoMap.generateMipmaps = false;
 
-  // Setup scene
-  const scene = new THREE.Scene();
-  const ambientLight = new THREE.AmbientLight(0xFFFFFF, 0.5);
-  scene.add(ambientLight);
+  const normalMap = textureLoader.load(normalMapURL);
+  normalMap.wrapS = THREE.RepeatWrapping;
+  normalMap.wrapT = THREE.RepeatWrapping;
 
-  const pointLight = new THREE.PointLight(0xFFFFFF, 12);
-  pointLight.castShadow = true;
-  pointLight.position.set(-1, 1, 2);
-  scene.add(pointLight);
+  const uniforms = { uTime: { value: 0 } };
 
-  const pointLight2 = new THREE.PointLight(0xFFFFFF, 4);
-  pointLight2.castShadow = true;
-  pointLight2.position.set(2, -1, 1.5);
-  scene.add(pointLight2);
-
-  const geometry = new THREE.PlaneGeometry(5, 3, 50, 30);
+  // The scene lights are tuned for the dark globe; at full albedo a white flag lands far
+  // above 1.0 and bloom haloes it. This keeps the brightest cloth just under the bloom threshold.
   const material = new THREE.MeshStandardMaterial({
-    map: new THREE.Texture(),
-    aoMap: aoMapTexture,
-    normalMap: normalMapTexture,
+    color: new THREE.Color(0.62, 0.62, 0.62),
+    aoMap,
+    normalMap,
     normalScale: new THREE.Vector2(0.5, 0.5),
+    roughness: 0.75,
+    side: THREE.DoubleSide,
   });
 
-  const flag = new THREE.Mesh(geometry, material);
-  flag.castShadow = true;
-  flag.receiveShadow = true;
-  flag.rotation.set(-0.1, 0, 0);
-
-  scene.add(flag);
-
-  let rafHandle: number | null = null;
-  function tick(timestamp?: number) {
-    rafHandle = requestAnimationFrame(tick);
-
-    timer.update(timestamp);
-    const t = timer.getElapsed();
-
-    const positionAttribute = flag.geometry.getAttribute('position');
-    const vertex = new THREE.Vector3();
-
-    for (let vertexIndex = 0; vertexIndex < positionAttribute.count; vertexIndex++) {
-      vertex.fromBufferAttribute(positionAttribute, vertexIndex);
-
-      const waveX1 = 0.05 * Math.sin(vertex.x * 2 + t * 3);
-      const waveX2 = 0.015 * Math.sin(vertex.x * 3 + t * 2);
-      const waveY1 = 0.025 * Math.sin(vertex.y * 2 + t * 0.5);
-
-      vertex.z = waveX1 + waveX2 + waveY1;
-
-      positionAttribute.setZ(vertexIndex, vertex.z);
-    }
-    positionAttribute.needsUpdate = true;
-    flag.geometry.computeVertexNormals();
-
-    renderer.render(scene, camera);
-  }
-  tick();
-
-  function onResize() {
-    if (rootElement === null)
-      return;
-
-    const { clientWidth, clientHeight } = rootElement;
-    renderer.setSize(clientWidth, clientHeight);
-    camera.aspect = clientWidth / clientHeight;
-    camera.updateProjectionMatrix();
-  }
-
-  function mount(element: HTMLElement) {
-    rootElement = element;
-
-    onResize();
-    window.addEventListener('resize', onResize, { passive: true });
-
-    timer.connect(document);
-
-    rootElement.appendChild(renderer.domElement);
-  }
-
-  function unmount() {
-    if (rafHandle !== null)
-      cancelAnimationFrame(rafHandle);
-
-    timer.dispose();
-
-    window.removeEventListener('resize', onResize);
-  }
-
-  function setFlagUrl(src: string) {
-    flag.material.map = textureLoader.load(src);
-  }
-
-  return {
-    mount,
-    unmount,
-    setFlagUrl,
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.uTime = uniforms.uTime;
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', `#include <common>\n${WAVE_VERTEX_HEADER}`)
+      .replace('#include <beginnormal_vertex>', WAVE_NORMAL)
+      .replace('#include <begin_vertex>', WAVE_POSITION);
   };
+
+  return { material, uniforms };
+}
+
+export function createFlagRig() {
+  const rig = new THREE.Group();
+  rig.visible = false;
+
+  const tilt = new THREE.Group();
+  tilt.rotation.set(0, -0.32, THREE.MathUtils.degToRad(-FLAG_TILT_DEG));
+  rig.add(tilt);
+
+  const mastMaterial = new THREE.MeshStandardMaterial({ color: '#efeaf8', metalness: 0.55, roughness: 0.3 });
+  const mast = new THREE.Mesh(new THREE.CylinderGeometry(MAST_RADIUS, MAST_RADIUS * 1.15, MAST_LENGTH, 16), mastMaterial);
+  mast.position.y = MAST_LENGTH / 2;
+  tilt.add(mast);
+
+  const finialMaterial = new THREE.MeshStandardMaterial({ color: '#fffc4e', metalness: 0.7, roughness: 0.25 });
+  const finial = new THREE.Mesh(new THREE.SphereGeometry(FINIAL_RADIUS, 20, 12), finialMaterial);
+  finial.position.y = MAST_LENGTH + FINIAL_RADIUS * 0.6;
+  tilt.add(finial);
+
+  const clothGeometry = new THREE.PlaneGeometry(CLOTH_WIDTH, CLOTH_HEIGHT, 60, 36);
+  clothGeometry.translate(CLOTH_WIDTH / 2, -CLOTH_HEIGHT / 2, 0);
+  const { material: clothMaterial, uniforms } = createClothMaterial();
+  const cloth = new THREE.Mesh(clothGeometry, clothMaterial);
+  cloth.position.set(MAST_RADIUS, MAST_LENGTH - CLOTH_TOP_INSET, 0);
+  tilt.add(cloth);
+
+  let currentSrc: string | null = null;
+
+  function setFlagUrl(src: string | null) {
+    rig.visible = src !== null;
+    if (src === null || src === currentSrc)
+      return;
+    currentSrc = src;
+
+    const texture = textureLoader.load(src);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.anisotropy = 4;
+    clothMaterial.map?.dispose();
+    clothMaterial.map = texture;
+    clothMaterial.needsUpdate = true;
+  }
+
+  /**
+   * Places the rig so that its mast foot lands on a screen point, at a size where the cloth
+   * spans `clothHeightPx` CSS pixels. Coordinates are in the camera's local space.
+   */
+  function place({ foot, pixelSize, clothHeightPx }: { foot: THREE.Vector3; pixelSize: number; clothHeightPx: number }) {
+    rig.position.copy(foot);
+    rig.scale.setScalar(clothHeightPx * pixelSize / CLOTH_HEIGHT);
+  }
+
+  function update(elapsedSeconds: number) {
+    uniforms.uTime.value = elapsedSeconds;
+  }
+
+  function dispose() {
+    clothGeometry.dispose();
+    clothMaterial.map?.dispose();
+    clothMaterial.dispose();
+    mast.geometry.dispose();
+    mastMaterial.dispose();
+    finial.geometry.dispose();
+    finialMaterial.dispose();
+  }
+
+  return { object: rig, setFlagUrl, place, update, dispose };
 }

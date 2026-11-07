@@ -6,6 +6,7 @@ import { computed, ref } from 'vue';
 import GFooter from '~/components/GFooter.vue';
 import GGlobe from '~/components/GGlobe.vue';
 import GPanel from '~/components/GPanel.vue';
+import { MAX_FLAG_OVERHANG } from '~/lib/flag-placement';
 import { useGameStore } from '~/stores/game';
 import GGameStats from './components/GGameStats.vue';
 import GameFinishedView from './views/GameFinishedView.vue';
@@ -24,6 +25,8 @@ const gameStateComponent = computed(() => {
 });
 
 const stage = ref<HTMLElement | null>(null);
+const panel = ref<InstanceType<typeof GPanel> | null>(null);
+const flagAnchor = computed(() => game.state === 'playing' ? (panel.value?.$el as HTMLElement | undefined) ?? null : null);
 
 useHead({
   title: 'Guess the population',
@@ -38,18 +41,18 @@ useHead({
 </script>
 
 <template>
-  <main class="app relative h-full w-full overflow-hidden bg-bg font-sans">
+  <main class="app relative h-full w-full overflow-hidden bg-bg font-sans" :style="{ '--flag-overhang': `${MAX_FLAG_OVERHANG}px` }">
     <ClientOnly>
-      <GGlobe class="absolute inset-0" :focus="stage" />
+      <GGlobe class="absolute inset-0" :focus="stage" :flag-anchor="flagAnchor" />
     </ClientOnly>
 
     <div class="shell">
       <div ref="stage" class="stage" />
 
       <ClientOnly>
-        <div class="panel-column">
-          <GGameStats v-if="game.state === 'playing'" class="w-full" />
-          <GPanel class="panel">
+        <GGameStats v-if="game.state === 'playing'" class="hud" />
+        <div class="panel-column" :class="{ 'has-flag': game.state === 'playing' }">
+          <GPanel ref="panel" class="panel">
             <Component :is="gameStateComponent" />
           </GPanel>
         </div>
@@ -67,6 +70,11 @@ useHead({
   flex-direction: column;
   height: 100%;
   pointer-events: none;
+}
+
+.hud {
+  position: absolute;
+  inset: 0 0 auto;
 }
 
 .stage {
@@ -109,6 +117,10 @@ useHead({
     justify-content: center;
     width: calc(440px + 48px);
     padding: 48px 48px 48px 0;
+  }
+
+  .panel-column.has-flag {
+    padding-top: calc(var(--flag-overhang) + 24px);
   }
 }
 </style>

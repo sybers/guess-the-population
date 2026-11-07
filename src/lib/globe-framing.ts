@@ -19,8 +19,6 @@ const SIDE_FILL = 0.78;
 const STACKED_WIDTH_FILL = 0.95;
 const STACKED_TOP_GAP = 16;
 const FLAG_CLEARANCE = 8;
-/** Height of the flag sticking out above the panel, which also hides the globe. */
-export const FLAG_OVERHANG = 96;
 
 /**
  * The globe sits in the free area left by the panel. Its center is where the focused country
@@ -28,11 +26,13 @@ export const FLAG_OVERHANG = 96;
  * spans the full viewport width (stacked layout), the globe hangs from the top of the screen
  * and the panel crops its lower half like a horizon; otherwise it is centered and fully visible.
  */
-export function computeFraming({ viewport, focus, fovDeg, radius }: {
+export function computeFraming({ viewport, focus, fovDeg, radius, flagOverhang = 0 }: {
   viewport: { width: number; height: number };
   focus: Rect;
   fovDeg: number;
   radius: number;
+  /** Height of the flag rising above the panel, which hides the bottom of the free area. */
+  flagOverhang?: number;
 }): Framing {
   const isStacked = focus.width >= viewport.width * 0.95;
 
@@ -42,7 +42,7 @@ export function computeFraming({ viewport, focus, fovDeg, radius }: {
 
   const centerX = focus.x + focus.width / 2;
   const centerY = isStacked
-    ? focus.y + Math.min(STACKED_TOP_GAP + radiusPx, focus.height - FLAG_OVERHANG - FLAG_CLEARANCE)
+    ? focus.y + Math.min(STACKED_TOP_GAP + radiusPx, focus.height - flagOverhang - FLAG_CLEARANCE)
     : focus.y + focus.height / 2;
 
   const tanHalfFov = Math.tan((fovDeg * Math.PI) / 360);
