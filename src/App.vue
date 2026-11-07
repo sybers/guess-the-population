@@ -35,7 +35,7 @@ useHead({
 </script>
 
 <template>
-  <main class="relative h-full w-full flex flex-row font-(500 sans)">
+  <main class="relative h-full w-full flex flex-row font-sans">
     <div class="relative hidden overflow-hidden lg:block lg:w-1/2">
       <ClientOnly>
         <GGlobe class="absolute inset-0 h-full w-full bg-bg" />
@@ -49,8 +49,7 @@ useHead({
         <GGameStats v-if="game.state === 'playing'" class="w-full" />
         <Component
           :is="gameStateComponent"
-          :class="[
-            'w-full grow p-8 md:p-12',
+          class="w-full grow p-8 md:p-12" :class="[
             game.state === 'finished'
               ? 'flex min-h-0 flex-1 flex-col overflow-hidden'
               : 'overflow-auto',

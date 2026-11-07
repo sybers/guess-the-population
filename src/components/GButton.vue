@@ -1,34 +1,86 @@
 <script setup lang="ts">
-import { computed } from 'vue';
-
-const props = withDefaults(defineProps<{
-  type?: 'primary' | 'secondary' | 'danger';
-  size?: 'small' | 'medium' | 'large';
-
+withDefaults(defineProps<{
+  variant?: 'primary' | 'secondary' | 'link';
+  size?: 'default' | 'small';
 }>(), {
-  type: 'primary',
-  size: 'medium',
-});
-
-const typeClasses = computed(() => {
-  return {
-    'color-bg bg-primary disabled:(bg-gray text-light)': props.type === 'primary',
-    'text-primary bg-bg border-primary border-2 disabled:(border-gray text-gray)': props.type === 'secondary',
-    'bg-danger disabled:(bg-gray text-light)': props.type === 'danger',
-  };
-});
-
-const sizeClasses = computed(() => {
-  return {
-    'text-xs px-3 py-2': props.size === 'small',
-    'px-3 py-4': props.size === 'medium',
-    'text-lg px-4 py-6': props.size === 'large',
-  };
+  variant: 'primary',
+  size: 'default',
 });
 </script>
 
 <template>
-  <button class="relative cursor-pointer rounded-md font-bold disabled:pointer-events-none" :class="[typeClasses, sizeClasses]" v-bind="$attrs">
+  <button
+    class="g-button cursor-pointer font-bold"
+    :class="[`g-button--${variant}`, `g-button--${size}`, { 'g-block': variant !== 'link' }]"
+  >
     <slot />
   </button>
 </template>
+
+<style scoped>
+.g-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  transition: transform 80ms ease-out;
+}
+
+.g-button:focus-visible {
+  outline: 2px solid var(--color-text-heading);
+  outline-offset: 4px;
+}
+
+.g-button--default {
+  min-height: 3.5rem;
+  padding: 0 1.5rem;
+  font-size: 1.125rem;
+}
+
+.g-button--small {
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  font-size: 0.8125rem;
+}
+
+.g-button--primary,
+.g-button--secondary {
+  --block-cut: var(--cut-small);
+  --block-shadow: 4px;
+}
+
+.g-button--primary {
+  --block-fill: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.g-button--secondary {
+  --block-fill: var(--color-bg-muted);
+  color: var(--color-primary);
+}
+
+.g-button--primary:active:not(:disabled),
+.g-button--secondary:active:not(:disabled) {
+  --block-shadow: 1px;
+  transform: translate(3px, 3px);
+}
+
+.g-button--primary:disabled {
+  background: none;
+  filter: none;
+  outline: 2px dashed var(--color-primary);
+  outline-offset: -2px;
+  color: color-mix(in srgb, var(--color-primary) 60%, transparent);
+  cursor: default;
+}
+
+.g-button--link {
+  color: var(--color-text-body);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.g-button--link:hover {
+  color: var(--color-text-heading);
+}
+</style>

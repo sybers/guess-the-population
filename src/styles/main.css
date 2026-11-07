@@ -1,12 +1,16 @@
 :root {
   --color-primary: #fffc4e;
   --color-success: #4bdf48;
-  --color-danger: #ff5959;
-  --color-danger-dark: #b91e13;
+  --color-danger: #ff7a7a;
   --color-bg: #220d47;
   --color-bg-muted: #48228f;
+  --color-shadow: #2a1550;
+  --color-on-primary: #220d47;
   --color-text-heading: #ffffff;
-  --color-text-body: #b1bbc8;
+  --color-text-body: #c4b8e8;
+
+  --cut: 18px;
+  --cut-small: 10px;
 }
 
 html,
@@ -20,4 +24,17 @@ body,
 html {
   background-color: var(--color-bg-muted);
   color: var(--color-text-body);
+}
+
+/*
+ * The logo's stacked-block look: a cut top-right corner and a hard offset shadow.
+ * The corner is painted by the background rather than clip-path, because clip-path
+ * would also clip the drop-shadow.
+ */
+.g-block {
+  --block-fill: var(--color-bg);
+  --block-cut: var(--cut);
+  --block-shadow: 6px;
+  background: linear-gradient(225deg, transparent calc(var(--block-cut) * 0.7071), var(--block-fill) 0);
+  filter: drop-shadow(var(--block-shadow) var(--block-shadow) 0 var(--color-shadow));
 }

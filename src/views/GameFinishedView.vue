@@ -32,7 +32,7 @@ const roundsBreakdown = computed(() =>
 </script>
 
 <template>
-  <div class="mx-auto flex h-full min-h-0 w-full max-w-2xl flex-1 flex-col">
+  <div class="mx-auto h-full max-w-2xl min-h-0 w-full flex flex-1 flex-col">
     <div class="min-h-0 flex-1 overflow-y-auto pb-4">
       <div class="flex flex-col gap-10">
         <header class="text-center">
@@ -69,13 +69,13 @@ const roundsBreakdown = computed(() =>
     </div>
 
     <div
-      class="shrink-0 border-t border-primary/20 pt-4 pb-20 sm:pb-16 md:pb-12"
+      class="shrink-0 border-t border-primary/20 pb-20 pt-4 md:pb-12 sm:pb-16"
     >
       <div class="flex flex-col gap-3 sm:flex-row sm:justify-center">
-        <GButton class="w-full sm:max-w-xs" size="large" @click="game.playAgain()">
+        <GButton class="w-full sm:max-w-xs" @click="game.playAgain()">
           Play again
         </GButton>
-        <GButton class="w-full sm:max-w-xs" type="secondary" size="large" @click="game.backToHome()">
+        <GButton class="w-full sm:max-w-xs" variant="link" @click="game.backToHome()">
           Back to home
         </GButton>
       </div>

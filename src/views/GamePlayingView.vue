@@ -72,7 +72,7 @@ onKeyStroke('Enter', (event) => {
       :answer="isCompleted ? game.currentCountry.population : null"
     />
 
-    <GButton v-if="!isCompleted" class="mt-6 w-full" size="large" :disabled="guess === null" @click="completeRound">
+    <GButton v-if="!isCompleted" class="mt-6 w-full" :disabled="guess === null" @click="completeRound">
       Validate answer
     </GButton>
     <template v-else>
@@ -94,7 +94,7 @@ onKeyStroke('Enter', (event) => {
           </GGameAnswer>
         </div>
       </div>
-      <GButton v-autofocus class="mt-6 w-full" size="large" @click="nextRound">
+      <GButton v-autofocus class="mt-6 w-full" @click="nextRound">
         Next round
       </GButton>
     </template>

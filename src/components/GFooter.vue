@@ -6,7 +6,7 @@ import GModal from './GModal.vue';
 
 const kofiUrl = 'https://ko-fi.com/sybers';
 
-type FooterLink = { href: string; text: string; icon?: Component };
+interface FooterLink { href: string; text: string; icon?: Component }
 
 const footerLinks: FooterLink[] = [
   {
