@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import ThreeGlobe from 'three-globe';
 import countriesJSON from '~/assets/countries.json';
 import { computeFlagPlacement } from '~/lib/flag-placement';
-import { mainlandExtentDeg, zoomForExtent } from '~/lib/geo-extent';
+import { geometryContains, mainlandExtentDeg, pickDemoCountry, zoomForExtent } from '~/lib/geo-extent';
 import { computeFraming, shortestAngle } from '~/lib/globe-framing';
 import { createQualityGovernor, initialPixelRatio } from '~/lib/quality-governor';
 import { createAtmosphere } from './atmosphere';
@@ -39,6 +39,14 @@ const COUNTRY_ALTITUDE = 0.01;
 // Neighbouring borders overlap slightly in the simplified GeoJSON; at equal altitude the
 // overlap z-fights, so the selected country sits a notch above the others.
 const SELECTED_COUNTRY_ALTITUDE = 0.018;
+const DEMO_COUNTRY_ALTITUDE = 0.07;
+const ALTITUDE_TRANSITION_MS = 450;
+const DEMO_INTERVAL_MS = 3500;
+const DEMO_RETRY_MS = 600;
+const DEMO_RESUME_AFTER_MS = 3000;
+const DEMO_RECENT_COUNT = 8;
+const TAP_MAX_DISTANCE = 6;
+const TAP_MAX_DURATION = 300;
 /** Camera-space depth of the flag: in front of the globe and its atmosphere at every framing. */
 const FLAG_DEPTH = 120;
 // Aiming a little off the country reads as a framed shot rather than a crosshair.
@@ -46,6 +54,18 @@ const AIM_OFFSET = { lat: 6, lon: 8 };
 const RESTING_ORIENTATION = { x: THREE.MathUtils.degToRad(20), y: THREE.MathUtils.degToRad(-10) };
 
 export class WebGLUnavailableError extends Error {}
+
+type CountryCode = keyof typeof countriesJSON;
+
+function countryOf(code: string | null): Country | undefined {
+  return code ? countriesJSON[code as CountryCode] : undefined;
+}
+
+const demoCandidates = Object.values(countriesJSON).map(country => ({
+  code: country.code,
+  coordinates: country.coordinates,
+  extentDeg: mainlandExtentDeg(country.geo.geometry as CountryGeometry),
+}));
 
 function easeOutCubic(t: number): number {
   return 1 - (1 - t) ** 3;
@@ -112,7 +132,8 @@ export function createGlobe() {
     .polygonAltitude(COUNTRY_ALTITUDE)
     .polygonCapColor(() => colors.country)
     .polygonSideColor(() => colors.countrySide)
-    .polygonStrokeColor(() => colors.countryStroke);
+    .polygonStrokeColor(() => colors.countryStroke)
+    .polygonsTransitionDuration(prefersReducedMotion ? 0 : ALTITUDE_TRANSITION_MS);
   scene.add(globe);
 
   const atmosphere = createAtmosphere({ radius: GLOBE_RADIUS, altitude: 0.2, color: colors.atmosphere });
@@ -122,7 +143,8 @@ export function createGlobe() {
   const velocity = { x: 0, y: 0 };
   let targetCoordinates: { lat: number; lon: number } | null = null;
   let isIdleRotating = true;
-  let drag: { pointerId: number; lastX: number; lastY: number; lastTime: number } | null = null;
+  let drag: { pointerId: number; startX: number; startY: number; startTime: number; lastX: number; lastY: number; lastTime: number } | null = null;
+  let lastInteractionAt = Number.NEGATIVE_INFINITY;
   let radiusPx = 1;
 
   let rootElement: HTMLElement | null = null;
@@ -268,6 +290,7 @@ export function createGlobe() {
     globe.rotation.set(orientation.x, orientation.y, 0);
     updateCamera(dt);
     updateFlag(elapsedSeconds);
+    updateDemo(now);
 
     post.render(elapsedSeconds);
   }
@@ -276,9 +299,18 @@ export function createGlobe() {
     if (event.button !== 0)
       return;
     canvas.setPointerCapture(event.pointerId);
-    drag = { pointerId: event.pointerId, lastX: event.clientX, lastY: event.clientY, lastTime: event.timeStamp };
+    drag = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      startTime: event.timeStamp,
+      lastX: event.clientX,
+      lastY: event.clientY,
+      lastTime: event.timeStamp,
+    };
     velocity.x = 0;
     velocity.y = 0;
+    lastInteractionAt = performance.now();
     canvas.style.cursor = 'grabbing';
   }
 
@@ -306,8 +338,14 @@ export function createGlobe() {
       velocity.x = 0;
       velocity.y = 0;
     }
+    const isTap = event.type === 'pointerup'
+      && Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) < TAP_MAX_DISTANCE
+      && event.timeStamp - drag.startTime < TAP_MAX_DURATION;
     drag = null;
+    lastInteractionAt = performance.now();
     canvas.style.cursor = 'grab';
+    if (isTap)
+      handleTap(event);
   }
 
   canvas.style.cursor = 'grab';
@@ -362,15 +400,34 @@ export function createGlobe() {
     flagAnchor = value?.anchor ?? null;
   }
 
-  let selectedCode: string | null = null;
+  let highlights = new Map<string, { color: string; altitude: number }>();
   let pulseTimers: ReturnType<typeof setTimeout>[] = [];
 
-  function paintSelection(color: string) {
-    const code = selectedCode;
+  function paintColors() {
     globe
-      .polygonCapColor((feature: any) => feature.properties.code === code ? color : colors.country)
+      .polygonCapColor((feature: any) => highlights.get(feature.properties.code)?.color ?? colors.country)
       // The simplified borders carry a few spikes; a stroke matching the cap hides them.
-      .polygonStrokeColor((feature: any) => feature.properties.code === code ? color : colors.countryStroke);
+      .polygonStrokeColor((feature: any) => highlights.get(feature.properties.code)?.color ?? colors.countryStroke);
+  }
+
+  /** Altitude changes make three-globe rebuild polygon geometry, so only reapply them when they change. */
+  function setHighlights(next: Map<string, { color: string; altitude: number }>) {
+    const altitudesChanged = next.size !== highlights.size
+      || [...next].some(([code, { altitude }]) => highlights.get(code)?.altitude !== altitude);
+    highlights = next;
+    paintColors();
+    if (altitudesChanged) {
+      const altitudes = new Map(Array.from(next, ([code, { altitude }]) => [code, altitude]));
+      globe.polygonAltitude((feature: any) => altitudes.get(feature.properties.code) ?? COUNTRY_ALTITUDE);
+    }
+  }
+
+  function recolor(code: string, color: string) {
+    const highlight = highlights.get(code);
+    if (!highlight)
+      return;
+    highlight.color = color;
+    paintColors();
   }
 
   function cancelPulse() {
@@ -378,45 +435,123 @@ export function createGlobe() {
     pulseTimers = [];
   }
 
-  function selectCountryCode(code: string | null) {
-    cancelPulse();
-    selectedCode = code;
-    zoomTarget = 1;
-    paintSelection(colors.countrySelected);
-    globe.polygonAltitude((feature: any) => feature.properties.code === code ? SELECTED_COUNTRY_ALTITUDE : COUNTRY_ALTITUDE);
+  type Mode = 'demo' | 'round' | 'summary';
+  let mode: Mode = 'demo';
+  let selectedCode: string | null = null;
+  let nextDemoAt = 0;
+  const recentDemoCodes: string[] = [];
+  let onCountryTap: ((code: string) => void) | null = null;
 
-    const country: Country | undefined = code ? countriesJSON[code as keyof typeof countriesJSON] : undefined;
-    targetCoordinates = country?.coordinates ?? null;
+  function setMode(next: Mode) {
+    mode = next;
+    cancelPulse();
+    zoomTarget = 1;
+    targetCoordinates = null;
+    selectedCode = null;
+    isIdleRotating = next !== 'round';
+    nextDemoAt = 0;
+    setHighlights(new Map());
+  }
+
+  const facingPoint = new THREE.Vector3();
+
+  function updateDemo(now: number) {
+    if (mode !== 'demo' || drag || now < nextDemoAt)
+      return;
+    if (now - lastInteractionAt < DEMO_RESUME_AFTER_MS) {
+      if (highlights.size > 0)
+        setHighlights(new Map());
+      return;
+    }
+
+    facingPoint.copy(camera.position);
+    globe.worldToLocal(facingPoint);
+    const { lat, lng } = globe.toGeoCoords(facingPoint);
+    const code = pickDemoCountry({ candidates: demoCandidates, facing: { lat, lon: lng }, recent: recentDemoCodes });
+
+    if (code === null) {
+      setHighlights(new Map());
+      nextDemoAt = now + DEMO_RETRY_MS;
+      return;
+    }
+    recentDemoCodes.push(code);
+    if (recentDemoCodes.length > DEMO_RECENT_COUNT)
+      recentDemoCodes.shift();
+    setHighlights(new Map([[code, { color: colors.countrySelected, altitude: DEMO_COUNTRY_ALTITUDE }]]));
+    nextDemoAt = now + DEMO_INTERVAL_MS;
+  }
+
+  function selectCountryCode(code: string | null) {
+    setMode('round');
+    selectedCode = code;
+    setHighlights(code ? new Map([[code, { color: colors.countrySelected, altitude: SELECTED_COUNTRY_ALTITUDE }]]) : new Map());
+    targetCoordinates = countryOf(code)?.coordinates ?? null;
   }
 
   function revealCountry({ tone, pulseAfterMs }: { tone: AccuracyTone; pulseAfterMs: number | null }) {
-    const country = selectedCode ? countriesJSON[selectedCode as keyof typeof countriesJSON] : undefined;
-    if (!country)
+    const code = selectedCode;
+    const country = countryOf(code);
+    if (!code || !country)
       return;
 
     cancelPulse();
     zoomTarget = zoomForExtent(mainlandExtentDeg(country.geo.geometry as CountryGeometry));
     const color = TONE_COLORS[tone];
-    paintSelection(color);
+    recolor(code, color);
 
     if (pulseAfterMs !== null && !prefersReducedMotion) {
       [colors.countryPulse, color, colors.countryPulse, color].forEach((step, index) => {
-        pulseTimers.push(setTimeout(paintSelection, pulseAfterMs + PULSE_STEP_MS * index, step));
+        pulseTimers.push(setTimeout(recolor, pulseAfterMs + PULSE_STEP_MS * index, code, step));
       });
     }
   }
 
-  function setIdleRotation(enabled: boolean) {
-    isIdleRotating = enabled;
+  function showSummary(rounds: { code: string; tone: AccuracyTone }[]) {
+    setMode('summary');
+    setHighlights(new Map(rounds.map(({ code, tone }) => [code, { color: TONE_COLORS[tone], altitude: SELECTED_COUNTRY_ALTITUDE }])));
+  }
+
+  function focusCountry(code: string | null) {
+    const country = countryOf(code);
+    targetCoordinates = country?.coordinates ?? null;
+    zoomTarget = country ? zoomForExtent(mainlandExtentDeg(country.geo.geometry as CountryGeometry)) : 1;
+  }
+
+  const raycaster = new THREE.Raycaster();
+  const globeSphere = new THREE.Sphere(new THREE.Vector3(), GLOBE_RADIUS);
+  const tapPoint = new THREE.Vector3();
+
+  function handleTap(event: PointerEvent) {
+    if (mode !== 'summary' || !onCountryTap)
+      return;
+    const rect = canvas.getBoundingClientRect();
+    const ndc = new THREE.Vector2(((event.clientX - rect.left) / rect.width) * 2 - 1, -((event.clientY - rect.top) / rect.height) * 2 + 1);
+    raycaster.setFromCamera(ndc, camera);
+    if (!raycaster.ray.intersectSphere(globeSphere, tapPoint))
+      return;
+
+    globe.worldToLocal(tapPoint);
+    const { lat, lng } = globe.toGeoCoords(tapPoint);
+    const code = [...highlights.keys()].find(candidate =>
+      geometryContains(countryOf(candidate)!.geo.geometry as CountryGeometry, { lon: lng, lat }));
+    if (code)
+      onCountryTap(code);
+  }
+
+  function setCountryTapHandler(handler: ((code: string) => void) | null) {
+    onCountryTap = handler;
   }
 
   return {
     mount,
     unmount,
     setFocus,
+    setFlag,
+    setMode,
     selectCountryCode,
     revealCountry,
-    setIdleRotation,
-    setFlag,
+    showSummary,
+    focusCountry,
+    setCountryTapHandler,
   };
 }

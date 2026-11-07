@@ -75,6 +75,8 @@ withDefaults(defineProps<{
 }
 
 .g-button--link {
+  min-height: auto;
+  padding: 0;
   color: var(--color-text-body);
   text-decoration: underline;
   text-underline-offset: 0.25em;

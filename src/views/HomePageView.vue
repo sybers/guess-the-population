@@ -1,14 +1,17 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import GButton from '~/components/GButton.vue';
 import GLogo from '~/components/GLogo.vue';
 import GSegmentedControl from '~/components/GSegmentedControl.vue';
+import { getBestScore } from '~/lib/best-scores';
 import { useGameStore } from '~/stores/game';
 
 const game = useGameStore();
 
 const roundOptions = [5, 10, 15].map(rounds => ({ value: rounds, label: String(rounds) }));
 const rounds = ref(10);
+const bestScore = computed(() => getBestScore(rounds.value));
+const scoreFormatter = new Intl.NumberFormat('en');
 
 const startGame = () => game.start({ settings: { rounds: rounds.value } });
 </script>
@@ -20,7 +23,12 @@ const startGame = () => game.start({ settings: { rounds: rounds.value } });
       Guess the population of every country on Earth.
     </p>
 
-    <GSegmentedControl v-model="rounds" class="mt-8" label="Rounds" :options="roundOptions" />
+    <div class="mt-8 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+      <GSegmentedControl v-model="rounds" label="Rounds" :options="roundOptions" />
+      <p v-if="bestScore !== null" class="text-caption text-text-body">
+        Best <span class="text-copy text-primary g-display">{{ scoreFormatter.format(bestScore) }}</span>
+      </p>
+    </div>
 
     <GButton class="mt-8 w-full" @click="startGame">
       Let's play

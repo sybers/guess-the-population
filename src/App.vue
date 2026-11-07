@@ -55,11 +55,10 @@ useHead({
           <GPanel ref="panel" class="panel">
             <Component :is="gameStateComponent" />
           </GPanel>
+          <GFooter v-if="game.state === 'not_started'" class="footer" />
         </div>
       </ClientOnly>
     </div>
-
-    <GFooter />
   </main>
 </template>
 
@@ -91,6 +90,11 @@ useHead({
   padding: 0 16px 16px;
 }
 
+.footer {
+  margin-top: 16px;
+  pointer-events: auto;
+}
+
 .panel {
   display: flex;
   flex-direction: column;
@@ -99,6 +103,8 @@ useHead({
   min-height: 0;
   margin-inline: auto;
   overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-bg-muted) transparent;
   pointer-events: auto;
 }
 

@@ -47,3 +47,52 @@ const CLOSEST_ZOOM = 0.6;
 export function zoomForExtent(extentDeg: number): number {
   return Math.min(1, Math.max(CLOSEST_ZOOM, extentDeg / FULL_VIEW_EXTENT));
 }
+
+function ringContains(ring: Ring, lon: number, lat: number): boolean {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i];
+    const [xj, yj] = ring[j];
+    if ((yi > lat) !== (yj > lat) && lon < ((xj - xi) * (lat - yi)) / (yj - yi) + xi)
+      inside = !inside;
+  }
+  return inside;
+}
+
+export function geometryContains(geometry: CountryGeometry, { lon, lat }: { lon: number; lat: number }): boolean {
+  const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
+  return polygons.some(([outer, ...holes]) =>
+    outer && ringContains(outer, lon, lat) && !holes.some(hole => ringContains(hole, lon, lat)));
+}
+
+export function greatCircleDeg(a: { lat: number; lon: number }, b: { lat: number; lon: number }): number {
+  const toRad = Math.PI / 180;
+  const cos = Math.sin(a.lat * toRad) * Math.sin(b.lat * toRad)
+    + Math.cos(a.lat * toRad) * Math.cos(b.lat * toRad) * Math.cos((a.lon - b.lon) * toRad);
+  return Math.acos(Math.min(1, Math.max(-1, cos))) / toRad;
+}
+
+export interface DemoCandidate {
+  code: string;
+  coordinates: { lat: number; lon: number };
+  extentDeg: number;
+}
+
+const DEMO_MAX_DISTANCE = 28;
+const DEMO_MIN_EXTENT = 4;
+
+/** A country readable from afar and close to where the globe faces, avoiding recent picks. */
+export function pickDemoCountry({ candidates, facing, recent, random = Math.random }: {
+  candidates: DemoCandidate[];
+  facing: { lat: number; lon: number };
+  recent: string[];
+  random?: () => number;
+}): string | null {
+  const eligible = candidates.filter(candidate =>
+    candidate.extentDeg >= DEMO_MIN_EXTENT
+    && !recent.includes(candidate.code)
+    && greatCircleDeg(candidate.coordinates, facing) <= DEMO_MAX_DISTANCE);
+  if (eligible.length === 0)
+    return null;
+  return eligible[Math.floor(random() * eligible.length)].code;
+}

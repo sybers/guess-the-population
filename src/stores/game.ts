@@ -41,6 +41,7 @@ export const useGameStore = defineStore('game', () => {
 
   const history = ref<PreviousRound[]>([]);
   const revealedGuess = ref<number | null>(null);
+  const spotlightCode = ref<string | null>(null);
   const totalScore = computed(() => history.value.reduce((total, { countryCode, guess }) => {
     return total + getScore({ guess, population: countries[countryCode].population });
   }, 0));
@@ -76,6 +77,7 @@ export const useGameStore = defineStore('game', () => {
   function start({ settings: configSettings }: { settings: GameSettings }) {
     history.value = [];
     revealedGuess.value = null;
+    spotlightCode.value = null;
     currentCountryCode.value = null;
 
     settings.rounds = configSettings.rounds;
@@ -92,6 +94,7 @@ export const useGameStore = defineStore('game', () => {
     state.value = 'not_started';
     history.value = [];
     revealedGuess.value = null;
+    spotlightCode.value = null;
     currentCountryCode.value = null;
   }
 
@@ -101,6 +104,7 @@ export const useGameStore = defineStore('game', () => {
     numberOfRounds: computed(() => settings.rounds),
     history,
     revealedGuess,
+    spotlightCode,
     totalScore,
     currentCountry,
     start,

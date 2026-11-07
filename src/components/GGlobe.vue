@@ -57,8 +57,34 @@ onMounted(() => {
 });
 onUnmounted(() => globe?.unmount());
 
-watch(state, () => globe?.setIdleRotation(state.value !== 'playing'), { immediate: true });
-watch(currentCountry, () => globe?.selectCountryCode(currentCountry.value?.code ?? null));
+const { history, spotlightCode } = storeToRefs(game);
+
+function syncMode() {
+  if (!globe)
+    return;
+  if (state.value === 'not_started') {
+    globe.setMode('demo');
+  }
+  else if (state.value === 'finished') {
+    globe.showSummary(history.value.map(({ countryCode, guess }) => ({
+      code: countryCode,
+      tone: accuracyTone(getAccuracyRatio({ guess, population: game.countries[countryCode].population })),
+    })));
+  }
+  else {
+    globe.selectCountryCode(currentCountry.value?.code ?? null);
+  }
+}
+
+watch(state, syncMode, { immediate: true });
+watch(currentCountry, () => {
+  if (state.value === 'playing')
+    globe?.selectCountryCode(currentCountry.value?.code ?? null);
+});
+watch(spotlightCode, code => globe?.focusCountry(code));
+globe?.setCountryTapHandler((code) => {
+  spotlightCode.value = code;
+});
 
 watch(revealedGuess, (guess) => {
   if (guess === null || !currentCountry.value)

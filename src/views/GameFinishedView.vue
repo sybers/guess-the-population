@@ -1,84 +1,149 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { onBeforeUnmount, onMounted, ref } from 'vue';
 import GButton from '~/components/GButton.vue';
 import GGameFinishedRoundRow from '~/components/GGameFinishedRoundRow.vue';
-
-import GGameFinishedSummary from '~/components/GGameFinishedSummary.vue';
-import { getScore } from '~/lib/score';
+import GSocialLinks from '~/components/GSocialLinks.vue';
+import { accuracyTone } from '~/lib/accuracy';
+import { recordScore } from '~/lib/best-scores';
+import { getAccuracyRatio } from '~/lib/score';
+import { buildShareText } from '~/lib/share-text';
 import { useGameStore } from '~/stores/game';
 
 const game = useGameStore();
+const scoreFormatter = new Intl.NumberFormat('en');
 
-const roundCount = computed(() => game.history.length);
+const totalScore = game.totalScore;
+const roundCount = game.history.length;
+const { isNewBest } = recordScore(roundCount, totalScore);
 
-const averageScore = computed(() => {
-  const n = roundCount.value;
-  if (n === 0)
-    return 0;
-  return game.totalScore / n;
+const averageScore = roundCount === 0 ? 0 : totalScore / roundCount;
+const tierMessage = averageScore >= 3500
+  ? 'Outstanding intuition!'
+  : averageScore >= 2500
+    ? 'Great job!'
+    : averageScore >= 1500
+      ? 'Solid effort, keep going!'
+      : 'Practice makes perfect!';
+
+const rounds = game.history.map(round => ({
+  country: game.countries[round.countryCode],
+  guess: round.guess,
+}));
+
+const displayedScore = ref(0);
+let frame = 0;
+
+onMounted(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    displayedScore.value = totalScore;
+    return;
+  }
+  const startedAt = performance.now();
+  const step = (now: number) => {
+    const t = Math.min(1, (now - startedAt) / 1200);
+    displayedScore.value = Math.round(totalScore * (1 - (1 - t) ** 3));
+    if (t < 1)
+      frame = requestAnimationFrame(step);
+  };
+  frame = requestAnimationFrame(step);
 });
+onBeforeUnmount(() => cancelAnimationFrame(frame));
 
-const roundsBreakdown = computed(() =>
-  game.history.map((round, index) => ({
-    roundIndex: index + 1,
-    country: game.countries[round.countryCode],
-    guess: round.guess,
-    roundScore: getScore({
-      guess: round.guess,
-      population: game.countries[round.countryCode].population,
-    }),
-  })),
-);
+function toggleSpotlight(code: string) {
+  game.spotlightCode = game.spotlightCode === code ? null : code;
+}
+
+const shareFeedback = ref<string | null>(null);
+let feedbackTimer: ReturnType<typeof setTimeout> | undefined;
+
+async function share() {
+  const text = buildShareText({
+    tones: rounds.map(({ country, guess }) => accuracyTone(getAccuracyRatio({ guess, population: country.population }))),
+    totalScore,
+    url: window.location.origin,
+  });
+  try {
+    if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+      await navigator.share({ text });
+      return;
+    }
+    await navigator.clipboard.writeText(text);
+    shareFeedback.value = 'Copied to clipboard';
+  }
+  catch (error) {
+    if ((error as DOMException)?.name === 'AbortError')
+      return;
+    shareFeedback.value = 'Could not share';
+  }
+  clearTimeout(feedbackTimer);
+  feedbackTimer = setTimeout(() => {
+    shareFeedback.value = null;
+  }, 2000);
+}
+onBeforeUnmount(() => clearTimeout(feedbackTimer));
 </script>
 
 <template>
-  <div class="mx-auto h-full max-w-2xl min-h-0 w-full flex flex-1 flex-col">
-    <div class="min-h-0 flex-1 overflow-y-auto pb-4">
-      <div class="flex flex-col gap-10">
-        <header class="text-center">
-          <h1 class="text-3xl text-text-heading font-900 lg:text-4xl">
-            Game over
-          </h1>
-          <p class="mt-2 text-text-body">
-            Here is how you did in this game.
-          </p>
-        </header>
+  <div class="flex flex-col">
+    <header>
+      <p class="text-caption text-text-body font-bold tracking-wider uppercase">
+        Final score
+      </p>
+      <div class="mt-1 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <p class="text-display-xl text-text-heading g-display">
+          {{ scoreFormatter.format(displayedScore) }}
+        </p>
+        <span v-if="isNewBest" class="new-best g-display">NEW BEST</span>
+      </div>
+      <p class="mt-2 text-lead text-primary">
+        {{ tierMessage }}
+      </p>
+    </header>
 
-        <GGameFinishedSummary
-          :total-score="game.totalScore"
-          :round-count="roundCount"
-          :average-score="averageScore"
+    <ol class="mt-6 flex flex-col gap-1" aria-label="Rounds">
+      <li v-for="round in rounds" :key="round.country.code">
+        <GGameFinishedRoundRow
+          :country="round.country"
+          :guess="round.guess"
+          :active="game.spotlightCode === round.country.code"
+          @select="toggleSpotlight(round.country.code)"
         />
+      </li>
+    </ol>
 
-        <section>
-          <h2 class="mb-4 text-lg text-text-heading font-bold">
-            Round breakdown
-          </h2>
-          <ul class="flex flex-col gap-3">
-            <li v-for="row in roundsBreakdown" :key="`${row.country.code}-${row.roundIndex}`">
-              <GGameFinishedRoundRow
-                :round-index="row.roundIndex"
-                :country="row.country"
-                :guess="row.guess"
-                :round-score="row.roundScore"
-              />
-            </li>
-          </ul>
-        </section>
-      </div>
+    <div class="mt-6 flex gap-3">
+      <GButton v-autofocus class="flex-1" @click="game.playAgain()">
+        Play again
+      </GButton>
+      <GButton variant="secondary" @click="share">
+        Share
+      </GButton>
+    </div>
+    <div class="mt-3 flex items-center justify-between">
+      <GButton variant="link" size="small" @click="game.backToHome()">
+        Back to home
+      </GButton>
+      <p class="text-caption text-success" aria-live="polite">
+        {{ shareFeedback }}
+      </p>
     </div>
 
-    <div
-      class="shrink-0 border-t border-primary/20 pt-4"
-    >
-      <div class="flex flex-col gap-3 sm:flex-row sm:justify-center">
-        <GButton class="w-full sm:max-w-xs" @click="game.playAgain()">
-          Play again
-        </GButton>
-        <GButton class="w-full sm:max-w-xs" variant="link" @click="game.backToHome()">
-          Back to home
-        </GButton>
-      </div>
-    </div>
+    <section class="mt-6 border-t-2 border-shadow pt-6">
+      <p class="text-copy text-text-body">
+        Enjoyed it? I’m <b class="text-text-heading">Stanyslas</b>, and I make this game in my spare time.
+      </p>
+      <GSocialLinks class="mt-4" />
+    </section>
   </div>
 </template>
+
+<style scoped>
+.new-best {
+  padding: 2px 10px;
+  font-size: 0.9375rem;
+  color: var(--color-on-primary);
+  background: linear-gradient(225deg, transparent calc(var(--cut-small) * 0.7071), var(--color-primary) 0);
+  filter: drop-shadow(3px 3px 0 var(--color-shadow));
+  transform: rotate(-6deg);
+}
+</style>

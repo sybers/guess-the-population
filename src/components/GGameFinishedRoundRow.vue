@@ -1,60 +1,69 @@
 <script setup lang="ts">
 import type { Country } from '~/types';
-import { computed } from 'vue';
+import { computed, ref, watch } from 'vue';
+import { ACCURACY_TONE_COLOR_VAR, accuracyTone } from '~/lib/accuracy';
 import { formatCompactNumber } from '~/lib/compact-numbers';
+import { getAccuracyRatio, getScore } from '~/lib/score';
 
 const props = defineProps<{
-  roundIndex: number;
   country: Country;
   guess: number;
-  roundScore: number;
+  active: boolean;
 }>();
 
-const formattedGuess = computed(() => formatCompactNumber(props.guess));
-const formattedPopulation = computed(() => formatCompactNumber(props.country.population));
-const flagSrc = computed(() => `/${props.country.flag.svg}`);
+defineEmits<{
+  select: [];
+}>();
+
+const answer = computed(() => ({ guess: props.guess, population: props.country.population }));
+const score = computed(() => getScore(answer.value));
+const toneColor = computed(() => `var(${ACCURACY_TONE_COLOR_VAR[accuracyTone(getAccuracyRatio(answer.value))]})`);
+const scoreFormatter = new Intl.NumberFormat('en');
+
+const row = ref<HTMLElement | null>(null);
+watch(() => props.active, (active) => {
+  if (active)
+    row.value?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+});
 </script>
 
 <template>
-  <article
-    class="grid grid-cols-1 gap-4 border-2 border-primary/30 rounded-xl bg-bg-muted/50 p-4 sm:grid-cols-[auto_auto_minmax(0,1fr)_minmax(12rem,auto)_4.5rem] sm:items-center sm:gap-x-4 sm:gap-y-0"
+  <button
+    ref="row"
+    type="button"
+    class="row grid grid-cols-[auto_minmax(0,1fr)_auto] w-full cursor-pointer items-center gap-3 px-3 py-2 text-left"
+    :class="{ 'row--active': active }"
+    :aria-pressed="active"
+    @click="$emit('select')"
   >
-    <div class="min-w-0 flex items-center gap-3 sm:contents">
-      <span class="shrink-0 text-sm text-text-body tabular-nums">
-        #{{ roundIndex }}
+    <img :src="`/${country.flag.svg}`" alt="" class="h-5 w-7 object-cover" loading="lazy">
+    <span class="min-w-0">
+      <span class="block truncate text-copy text-text-heading font-bold">{{ country.name }}</span>
+      <span class="block text-caption text-text-body tabular-nums">
+        {{ formatCompactNumber(guess) }} <span class="opacity-60">/</span> {{ formatCompactNumber(country.population) }}
       </span>
-      <img
-        :src="flagSrc"
-        :alt="`${country.name} flag`"
-        class="h-10 w-14 shrink-0 rounded object-cover shadow-md"
-        loading="lazy"
-      >
-      <p class="min-w-0 flex-1 truncate text-text-heading font-600 sm:min-w-0" :title="country.name">
-        {{ country.name }}
-      </p>
-    </div>
-
-    <div class="min-w-0 overflow-x-auto sm:min-w-0 sm:justify-self-end">
-      <div class="inline-flex flex-nowrap items-baseline gap-2 whitespace-nowrap text-sm">
-        <span class="text-text-body">Your guess</span>
-        <span class="rounded-lg bg-bg px-2 py-1 text-base text-primary font-bold tabular-nums">
-          {{ formattedGuess }}
-        </span>
-        <span class="text-text-body">→</span>
-        <span class="text-text-body">Answer</span>
-        <span class="rounded-lg bg-primary/20 px-2 py-1 text-base text-text-heading font-bold tabular-nums">
-          {{ formattedPopulation }}
-        </span>
-      </div>
-    </div>
-
-    <div class="text-right sm:min-w-[4.5rem]">
-      <p class="text-xs text-text-body">
-        Points
-      </p>
-      <p class="text-xl text-primary font-bold tabular-nums">
-        {{ roundScore }}
-      </p>
-    </div>
-  </article>
+    </span>
+    <span class="text-lead g-display" :style="{ color: toneColor }">{{ scoreFormatter.format(score) }}</span>
+  </button>
 </template>
+
+<style scoped>
+.row {
+  border-left: 3px solid transparent;
+  transition: background 150ms ease-out;
+}
+
+.row:hover,
+.row--active {
+  background: var(--color-shadow);
+}
+
+.row--active {
+  border-left-color: var(--color-primary);
+}
+
+.row:focus-visible {
+  outline: 2px solid var(--color-text-heading);
+  outline-offset: -2px;
+}
+</style>

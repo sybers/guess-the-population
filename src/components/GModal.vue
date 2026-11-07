@@ -1,26 +1,47 @@
 <script setup lang="ts">
-import { onKeyStroke, useToggle } from '@vueuse/core';
+import { onKeyStroke } from '@vueuse/core';
+import { ref, useId } from 'vue';
 
-const [isVisible, toggleVisible] = useToggle(false);
+defineProps<{
+  title: string;
+}>();
+
+const isOpen = ref(false);
+const titleId = useId();
 
 onKeyStroke('Escape', () => {
-  if (!isVisible.value)
-    return;
-
-  isVisible.value = false;
+  isOpen.value = false;
 }, { eventName: 'keydown' });
 </script>
 
 <template>
-  <div class="inline-block">
-    <span class="cursor-pointer" @click="() => toggleVisible()">
-      <slot />
-    </span>
+  <button type="button" class="cursor-pointer hover:text-text-heading" @click="isOpen = true">
+    <slot name="trigger" />
+  </button>
 
-    <div class="fixed inset-0 z-1000 items-center justify-center bg-black bg-opacity-65" :class="{ hidden: !isVisible, flex: isVisible }" @click="toggleVisible(false)">
-      <div class="rounded-3 bg-bg-muted px-4 py-6" @click.stop>
-        <slot name="modal" />
+  <Teleport to="body">
+    <div
+      v-if="isOpen"
+      class="fixed inset-0 z-1000 flex items-center justify-center bg-black/65 p-4"
+      @click="isOpen = false"
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        :aria-labelledby="titleId"
+        class="g-block max-w-lg w-full p-6 md:p-8"
+        @click.stop
+      >
+        <h2 :id="titleId" class="text-display-l text-text-heading g-display">
+          {{ title }}
+        </h2>
+        <div class="mt-4 text-copy text-text-body">
+          <slot />
+        </div>
+        <button type="button" class="mt-6 text-caption text-text-body underline underline-offset-4 hover:text-text-heading" @click="isOpen = false">
+          Close
+        </button>
       </div>
     </div>
-  </div>
+  </Teleport>
 </template>
