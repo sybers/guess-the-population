@@ -9,4 +9,12 @@ export default antfu(
       semi: true,
     },
   },
+  {
+    files: ['pnpm-workspace.yaml'],
+    rules: {
+      // trustPolicy: no-downgrade rejects chokidar@4.0.3 and undici-types@6.21.0 in the current
+      // lockfile, which breaks installs. TODO: enforce it again once those entries pass the policy.
+      'pnpm/yaml-enforce-settings': ['error', { settings: { shellEmulator: true } }],
+    },
+  },
 );

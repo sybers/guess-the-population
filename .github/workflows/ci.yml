@@ -12,16 +12,16 @@ jobs:
   lint_typecheck:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - uses: pnpm/action-setup@v2
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
         with:
-          version: 8
-      - uses: actions/setup-node@v3
+          version: 12.18.0
+      - uses: actions/setup-node@v4
         with:
-          node-version: 24.x
+          node-version: 26.x
           cache: pnpm
       - name: Install
-        run: pnpm install
+        run: pnpm install --frozen-lockfile
       - name: Lint
         run: pnpm run lint
       - name: Typecheck
@@ -30,15 +30,15 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - uses: pnpm/action-setup@v2
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
         with:
-          version: 8
-      - name: Use Node.js 24.x
-        uses: actions/setup-node@v3
+          version: 12.18.0
+      - uses: actions/setup-node@v4
         with:
-          node-version: 24.x
-          registry-url: https://registry.npmjs.org/
+          node-version: 26.x
           cache: pnpm
-      - run: pnpm install
-      - run: pnpm run test:unit
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Test
+        run: pnpm vitest run
