@@ -10,8 +10,8 @@ const props = defineProps<{
   roundScore: number;
 }>();
 
-const formattedGuess = computed(() => formatCompactNumber(props.guess).toUpperCase());
-const formattedPopulation = computed(() => formatCompactNumber(props.country.population).toUpperCase());
+const formattedGuess = computed(() => formatCompactNumber(props.guess));
+const formattedPopulation = computed(() => formatCompactNumber(props.country.population));
 const flagSrc = computed(() => `/${props.country.flag.svg}`);
 </script>
 

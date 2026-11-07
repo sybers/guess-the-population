@@ -4,44 +4,52 @@ import { computed, ref } from 'vue';
 import GButton from '~/components/GButton.vue';
 import GFlag from '~/components/GFlag.vue';
 import GGameAnswer from '~/components/GGameAnswer.vue';
-
-import GSmartNumberInput from '~/components/GSmartNumberInput.vue';
-import { formatCompactNumber, parseCompactNumber } from '~/lib/compact-numbers';
+import GPopulationRuler from '~/components/GPopulationRuler.vue';
+import { formatCompactNumber } from '~/lib/compact-numbers';
 import { getScore } from '~/lib/score';
 import { useGameStore } from '~/stores/game';
 
 const game = useGameStore();
 
-const guess = ref('');
+const guess = ref<number | null>(null);
 const isCompleted = ref(false);
 
-const guessAsNumber = computed(() => parseCompactNumber(guess.value));
-const isGuessValid = computed(() => !Number.isNaN(guessAsNumber.value));
-const roundScore = computed(() => getScore({ guess: guessAsNumber.value, population: game.currentCountry.population }));
+const roundScore = computed(() => guess.value === null ? 0 : getScore({ guess: guess.value, population: game.currentCountry.population }));
 
-const formattedGuess = computed(() => formatCompactNumber(guessAsNumber.value).toUpperCase());
-const formattedCountryPopulation = computed(() => formatCompactNumber(game.currentCountry.population).toUpperCase());
+const formattedGuess = computed(() => guess.value === null ? '' : formatCompactNumber(guess.value));
+const formattedCountryPopulation = computed(() => formatCompactNumber(game.currentCountry.population));
 
 function resetState() {
-  guess.value = '';
+  guess.value = null;
   isCompleted.value = false;
 }
 
 function completeRound() {
-  if (!isGuessValid.value)
+  if (guess.value === null)
     return;
 
   isCompleted.value = true;
 }
 
 function nextRound() {
-  game.endRound({ guess: guessAsNumber.value });
+  if (guess.value === null)
+    return;
+
+  game.endRound({ guess: guess.value });
   resetState();
 }
 
-onKeyStroke('Enter', () => {
-  if (game.state === 'playing' && isCompleted.value)
+onKeyStroke('Enter', (event) => {
+  // A focused button already turns Enter into a click.
+  if (game.state !== 'playing' || event.repeat || (event.target as HTMLElement | null)?.closest('button'))
+    return;
+
+  // Vue moves focus to the freshly rendered button before Enter's default action runs, which would click it too.
+  event.preventDefault();
+  if (isCompleted.value)
     nextRound();
+  else
+    completeRound();
 }, { eventName: 'keydown' });
 </script>
 
@@ -57,17 +65,18 @@ onKeyStroke('Enter', () => {
       {{ game.currentCountry.name }}
     </p>
 
-    <template v-if="!isCompleted">
-      <h2 class="mt-4 text-2xl text-text-heading font-bold">
-        Enter your guess
-      </h2>
-      <GSmartNumberInput v-model="guess" autofocus class="mt-2 w-full" placeholder="Type in a number (e.g. 12k, 48M, 1.2B)" @keyup.enter="completeRound" />
-      <GButton class="mt-6 w-full" size="large" :disabled="!isGuessValid" @click="completeRound">
-        Validate answer
-      </GButton>
-    </template>
+    <GPopulationRuler
+      :key="game.currentCountry.code"
+      v-model="guess"
+      class="mt-4"
+      :answer="isCompleted ? game.currentCountry.population : null"
+    />
+
+    <GButton v-if="!isCompleted" class="mt-6 w-full" size="large" :disabled="guess === null" @click="completeRound">
+      Validate answer
+    </GButton>
     <template v-else>
-      <div class="flex items-center justify-center gap-xl lg:gap-4xl">
+      <div class="mt-4 flex items-center justify-center gap-xl lg:gap-4xl">
         <div>
           <span class="text-xs">Your guess</span>
           <GGameAnswer>{{ formattedGuess }}</GGameAnswer>
@@ -85,7 +94,7 @@ onKeyStroke('Enter', () => {
           </GGameAnswer>
         </div>
       </div>
-      <GButton class="mt-6 w-full" size="large" @click="nextRound">
+      <GButton v-autofocus class="mt-6 w-full" size="large" @click="nextRound">
         Next round
       </GButton>
     </template>

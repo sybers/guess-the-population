@@ -1,13 +1,11 @@
-export function percentageToAnswer(answer: number, guess: number): number {
-  return Math.abs(100 - (guess / answer * 100));
+export const MAXIMUM_ROUND_SCORE = 5000;
+
+export function getAccuracyRatio({ population, guess }: { population: number; guess: number }): number {
+  return Math.min(guess, population) / Math.max(guess, population);
 }
 
-const MAXIMUM_COUNTRY_POPULATION = 1_500_000_000;
-
 export function getScore({ population, guess }: { population: number; guess: number }): number {
-  const absoluteError = Math.abs(guess - population);
-  const scaledError = (absoluteError / MAXIMUM_COUNTRY_POPULATION) * 100;
-  const inversedScaledError = 1 / (1 + scaledError);
+  const ratio = getAccuracyRatio({ population, guess });
 
-  return Math.round(inversedScaledError * 5000);
+  return Math.round(MAXIMUM_ROUND_SCORE * ratio * ratio);
 }

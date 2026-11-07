@@ -1,25 +1,10 @@
-const factors: Record<string, number> = {
-  k: 1e3,
-  m: 1e6,
-  b: 1e9,
-};
+const compactFormatter = Intl.NumberFormat('en', { notation: 'compact', maximumSignificantDigits: 3 });
+const longFormatter = Intl.NumberFormat('en', { notation: 'compact', compactDisplay: 'long', maximumSignificantDigits: 3 });
 
-function unitToFactor(unit: string): number {
-  return factors[unit.toLowerCase()] ?? Number.NaN;
-}
-
-const compactNumberRegex = /^\s*(\d+(?:\.\d+)?)\s*([a-z]?)\s*$/i;
-export function parseCompactNumber(value: string): number {
-  const matches = compactNumberRegex.exec(value);
-  if (!matches)
-    return Number.NaN;
-
-  const unit = matches[2] ?? null;
-
-  return Number.parseFloat(matches[1]) * (unit ? unitToFactor(unit) : 1);
-}
-
-const formatter = Intl.NumberFormat('en', { notation: 'compact' });
 export function formatCompactNumber(value: number): string {
-  return formatter.format(value);
+  return compactFormatter.format(value);
+}
+
+export function formatLongNumber(value: number): string {
+  return longFormatter.format(value);
 }
