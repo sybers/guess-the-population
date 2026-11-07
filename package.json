@@ -1,7 +1,10 @@
 {
   "type": "module",
   "private": true,
-  "packageManager": "pnpm@10.18.1",
+  "devEngines": {
+    "runtime": { "name": "node", "version": "26.13.0" },
+    "packageManager": { "name": "pnpm", "version": "12.18.0" }
+  },
   "scripts": {
     "build": "vite-ssg build",
     "dev": "vite --port 3333",
