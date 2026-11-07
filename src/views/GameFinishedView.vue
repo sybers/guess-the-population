@@ -69,7 +69,7 @@ const roundsBreakdown = computed(() =>
     </div>
 
     <div
-      class="shrink-0 border-t border-primary/20 pb-20 pt-4 md:pb-12 sm:pb-16"
+      class="shrink-0 border-t border-primary/20 pt-4"
     >
       <div class="flex flex-col gap-3 sm:flex-row sm:justify-center">
         <GButton class="w-full sm:max-w-xs" @click="game.playAgain()">

@@ -2,9 +2,10 @@
 import type { Component } from 'vue';
 import type { GameState } from './stores/game';
 import { useHead } from '@vueuse/head';
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import GFooter from '~/components/GFooter.vue';
 import GGlobe from '~/components/GGlobe.vue';
+import GPanel from '~/components/GPanel.vue';
 import { useGameStore } from '~/stores/game';
 import GGameStats from './components/GGameStats.vue';
 import GameFinishedView from './views/GameFinishedView.vue';
@@ -22,48 +23,92 @@ const gameStateComponent = computed(() => {
   return components[game.state];
 });
 
+const stage = ref<HTMLElement | null>(null);
+
 useHead({
   title: 'Guess the population',
   meta: [
     { name: 'description', content: 'Can you guess the population of all the countries in the world? 😏' },
     {
       name: 'theme-color',
-      content: '#5278FF',
+      content: '#220d47',
     },
   ],
 });
 </script>
 
 <template>
-  <main class="relative h-full w-full flex flex-row font-sans">
-    <div class="relative hidden overflow-hidden lg:block lg:w-1/2">
+  <main class="app relative h-full w-full overflow-hidden bg-bg font-sans">
+    <ClientOnly>
+      <GGlobe class="absolute inset-0" :focus="stage" />
+    </ClientOnly>
+
+    <div class="shell">
+      <div ref="stage" class="stage" />
+
       <ClientOnly>
-        <GGlobe class="absolute inset-0 h-full w-full bg-bg" />
+        <div class="panel-column">
+          <GGameStats v-if="game.state === 'playing'" class="w-full" />
+          <GPanel class="panel">
+            <Component :is="gameStateComponent" />
+          </GPanel>
+        </div>
       </ClientOnly>
     </div>
-
-    <ClientOnly>
-      <div class="relative max-w-full flex flex-1 grow flex-col md:w-1/2">
-        <div class="g-app-clip-border absolute hidden h-full w-[40px] bg-bg-muted -left-[38px] lg:block" />
-
-        <GGameStats v-if="game.state === 'playing'" class="w-full" />
-        <Component
-          :is="gameStateComponent"
-          class="w-full grow p-8 md:p-12" :class="[
-            game.state === 'finished'
-              ? 'flex min-h-0 flex-1 flex-col overflow-hidden'
-              : 'overflow-auto',
-          ]"
-        />
-      </div>
-    </ClientOnly>
 
     <GFooter />
   </main>
 </template>
 
 <style scoped>
-.g-app-clip-border {
-  clip-path: polygon(100% 0, 100% 100%, 0% 100%);
+.shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  pointer-events: none;
+}
+
+.stage {
+  flex: 0 0 auto;
+  height: clamp(200px, 36vh, 420px);
+}
+
+.panel-column {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 0;
+  padding: 0 16px 16px;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 560px;
+  min-height: 0;
+  margin-inline: auto;
+  overflow-y: auto;
+  pointer-events: auto;
+}
+
+@media (min-width: 1024px) and (orientation: landscape) {
+  .shell {
+    flex-direction: row;
+  }
+
+  .stage {
+    flex: 1;
+    height: auto;
+  }
+
+  .panel-column {
+    flex: 0 0 auto;
+    justify-content: center;
+    width: calc(440px + 48px);
+    padding: 48px 48px 48px 0;
+  }
 }
 </style>

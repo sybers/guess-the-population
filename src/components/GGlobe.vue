@@ -1,21 +1,76 @@
 <script setup lang="ts">
+import { useResizeObserver } from '@vueuse/core';
 import { storeToRefs } from 'pinia';
 import { onMounted, onUnmounted, ref, watch } from 'vue';
-import { createGlobe } from '~/models/globe';
-
+import { createGlobe, WebGLUnavailableError } from '~/models/globe';
 import { useGameStore } from '~/stores/game';
 
-const gameStore = useGameStore();
-const globeContainer = ref<HTMLDivElement | null>(null);
+const props = defineProps<{
+  focus: HTMLElement | null;
+}>();
 
-const globe = createGlobe();
-onMounted(() => globe.mount({ element: globeContainer.value! }));
-onUnmounted(() => globe.unmount());
+const game = useGameStore();
+const { currentCountry, state } = storeToRefs(game);
 
-const { currentCountry } = storeToRefs(gameStore);
-watch(currentCountry, () => globe.selectCountryCode(currentCountry.value.code));
+const container = ref<HTMLDivElement | null>(null);
+
+function tryCreateGlobe() {
+  try {
+    return createGlobe();
+  }
+  catch (error) {
+    if (error instanceof WebGLUnavailableError)
+      return null;
+    throw error;
+  }
+}
+
+const globe = tryCreateGlobe();
+
+function syncFocus() {
+  if (!globe || !container.value)
+    return;
+  if (!props.focus) {
+    globe.setFocus(null);
+    return;
+  }
+  const root = container.value.getBoundingClientRect();
+  const focus = props.focus.getBoundingClientRect();
+  globe.setFocus({ x: focus.left - root.left, y: focus.top - root.top, width: focus.width, height: focus.height });
+}
+
+useResizeObserver(() => props.focus, syncFocus);
+useResizeObserver(container, syncFocus);
+watch(() => props.focus, syncFocus);
+
+onMounted(() => {
+  if (!globe || !container.value)
+    return;
+  globe.mount(container.value);
+  syncFocus();
+});
+onUnmounted(() => globe?.unmount());
+
+watch(state, () => globe?.setIdleRotation(state.value !== 'playing'), { immediate: true });
+watch(currentCountry, () => globe?.selectCountryCode(currentCountry.value?.code ?? null));
 </script>
 
 <template>
-  <div ref="globeContainer" />
+  <div ref="container">
+    <div v-if="!globe" class="globe-fallback" aria-hidden="true" />
+  </div>
 </template>
+
+<style scoped>
+.globe-fallback {
+  position: absolute;
+  left: 50%;
+  top: 8vh;
+  width: min(80vmin, 640px);
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #5a2fae, var(--color-bg-muted) 55%, var(--color-bg) 100%);
+  box-shadow: 0 0 60px 8px color-mix(in srgb, var(--color-primary) 35%, transparent);
+}
+</style>
