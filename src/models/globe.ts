@@ -1,9 +1,12 @@
+import type { AccuracyTone } from '~/lib/accuracy';
+import type { CountryGeometry } from '~/lib/geo-extent';
 import type { Framing, Rect } from '~/lib/globe-framing';
 import type { Country } from '~/types';
 import * as THREE from 'three';
 import ThreeGlobe from 'three-globe';
 import countriesJSON from '~/assets/countries.json';
 import { computeFlagPlacement } from '~/lib/flag-placement';
+import { mainlandExtentDeg, zoomForExtent } from '~/lib/geo-extent';
 import { computeFraming, shortestAngle } from '~/lib/globe-framing';
 import { createQualityGovernor, initialPixelRatio } from '~/lib/quality-governor';
 import { createAtmosphere } from './atmosphere';
@@ -15,6 +18,7 @@ const colors = {
   atmosphere: '#fffc4e',
   country: '#220d47',
   countrySelected: '#fffc4e',
+  countryPulse: '#ffffff',
   countryStroke: '#7251af',
   countrySide: '#220d47',
 };
@@ -28,6 +32,9 @@ const MAX_TILT = THREE.MathUtils.degToRad(70);
 const INERTIA_DECAY = 0.9;
 const TARGET_TIME_CONSTANT = 0.35;
 const FRAMING_TIME_CONSTANT = 0.3;
+const ZOOM_TIME_CONSTANT = 0.5;
+const PULSE_STEP_MS = 140;
+const TONE_COLORS: Record<AccuracyTone, string> = { great: '#4bdf48', close: '#fffc4e', off: '#ff7a7a' };
 const COUNTRY_ALTITUDE = 0.01;
 // Neighbouring borders overlap slightly in the simplified GeoJSON; at equal altitude the
 // overlap z-fights, so the selected country sits a notch above the others.
@@ -48,8 +55,8 @@ function orientationFor({ lat, lon }: { lat: number; lon: number }) {
   return { x: THREE.MathUtils.degToRad(lat), y: THREE.MathUtils.degToRad(-lon) };
 }
 
-function aimedOrientationFor({ lat, lon }: { lat: number; lon: number }) {
-  return orientationFor({ lat: lat - AIM_OFFSET.lat, lon: lon + AIM_OFFSET.lon });
+function aimedOrientationFor({ lat, lon }: { lat: number; lon: number }, zoom: number) {
+  return orientationFor({ lat: lat - AIM_OFFSET.lat * zoom, lon: lon + AIM_OFFSET.lon * zoom });
 }
 
 export function createGlobe() {
@@ -125,6 +132,8 @@ export function createGlobe() {
   let flagOverhang = 0;
   let framingTarget: Framing | null = null;
   let framing: Framing | null = null;
+  let zoom = 1;
+  let zoomTarget = 1;
   let introStartedAt: number | null = null;
 
   function updateFramingTarget({ snap }: { snap: boolean }) {
@@ -162,7 +171,8 @@ export function createGlobe() {
     for (const key of ['distance', 'viewOffsetX', 'viewOffsetY'] as const)
       framing[key] += (framingTarget[key] - framing[key]) * blend;
 
-    camera.position.set(0, 0, framing.distance);
+    zoom += (zoomTarget - zoom) * (prefersReducedMotion ? 1 : 1 - Math.exp(-dt / ZOOM_TIME_CONSTANT));
+    camera.position.set(0, 0, GLOBE_RADIUS + (framing.distance - GLOBE_RADIUS) * zoom);
     camera.lookAt(0, 0, 0);
     camera.setViewOffset(viewport.width, viewport.height, framing.viewOffsetX, framing.viewOffsetY, viewport.width, viewport.height);
     camera.updateProjectionMatrix();
@@ -212,7 +222,7 @@ export function createGlobe() {
     }
 
     if (targetCoordinates) {
-      const target = aimedOrientationFor(targetCoordinates);
+      const target = aimedOrientationFor(targetCoordinates, zoom);
       const blend = prefersReducedMotion ? 1 : 1 - Math.exp(-dt / TARGET_TIME_CONSTANT);
       orientation.x += (target.x - orientation.x) * blend;
       orientation.y += shortestAngle(orientation.y, target.y) * blend;
@@ -335,6 +345,7 @@ export function createGlobe() {
     canvas.removeEventListener('pointerup', onPointerUp);
     canvas.removeEventListener('pointercancel', onPointerUp);
     canvas.remove();
+    cancelPulse();
     flag.dispose();
     atmosphere.dispose();
     post.dispose();
@@ -351,15 +362,48 @@ export function createGlobe() {
     flagAnchor = value?.anchor ?? null;
   }
 
-  function selectCountryCode(code: string | null) {
+  let selectedCode: string | null = null;
+  let pulseTimers: ReturnType<typeof setTimeout>[] = [];
+
+  function paintSelection(color: string) {
+    const code = selectedCode;
     globe
-      .polygonCapColor((feature: any) => feature.properties.code === code ? colors.countrySelected : colors.country)
+      .polygonCapColor((feature: any) => feature.properties.code === code ? color : colors.country)
       // The simplified borders carry a few spikes; a stroke matching the cap hides them.
-      .polygonStrokeColor((feature: any) => feature.properties.code === code ? colors.countrySelected : colors.countryStroke)
-      .polygonAltitude((feature: any) => feature.properties.code === code ? SELECTED_COUNTRY_ALTITUDE : COUNTRY_ALTITUDE);
+      .polygonStrokeColor((feature: any) => feature.properties.code === code ? color : colors.countryStroke);
+  }
+
+  function cancelPulse() {
+    pulseTimers.forEach(clearTimeout);
+    pulseTimers = [];
+  }
+
+  function selectCountryCode(code: string | null) {
+    cancelPulse();
+    selectedCode = code;
+    zoomTarget = 1;
+    paintSelection(colors.countrySelected);
+    globe.polygonAltitude((feature: any) => feature.properties.code === code ? SELECTED_COUNTRY_ALTITUDE : COUNTRY_ALTITUDE);
 
     const country: Country | undefined = code ? countriesJSON[code as keyof typeof countriesJSON] : undefined;
     targetCoordinates = country?.coordinates ?? null;
+  }
+
+  function revealCountry({ tone, pulseAfterMs }: { tone: AccuracyTone; pulseAfterMs: number | null }) {
+    const country = selectedCode ? countriesJSON[selectedCode as keyof typeof countriesJSON] : undefined;
+    if (!country)
+      return;
+
+    cancelPulse();
+    zoomTarget = zoomForExtent(mainlandExtentDeg(country.geo.geometry as CountryGeometry));
+    const color = TONE_COLORS[tone];
+    paintSelection(color);
+
+    if (pulseAfterMs !== null && !prefersReducedMotion) {
+      [colors.countryPulse, color, colors.countryPulse, color].forEach((step, index) => {
+        pulseTimers.push(setTimeout(paintSelection, pulseAfterMs + PULSE_STEP_MS * index, step));
+      });
+    }
   }
 
   function setIdleRotation(enabled: boolean) {
@@ -371,6 +415,7 @@ export function createGlobe() {
     unmount,
     setFocus,
     selectCountryCode,
+    revealCountry,
     setIdleRotation,
     setFlag,
   };

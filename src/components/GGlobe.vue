@@ -2,6 +2,8 @@
 import { useResizeObserver } from '@vueuse/core';
 import { storeToRefs } from 'pinia';
 import { onMounted, onUnmounted, ref, watch } from 'vue';
+import { accuracyTone, celebrationTier, COUNT_UP_DURATION } from '~/lib/accuracy';
+import { getAccuracyRatio, getScore } from '~/lib/score';
 import { isWebGLSupported } from '~/lib/webgl-support';
 import { createGlobe, WebGLUnavailableError } from '~/models/globe';
 import { useGameStore } from '~/stores/game';
@@ -12,7 +14,7 @@ const props = defineProps<{
 }>();
 
 const game = useGameStore();
-const { currentCountry, state } = storeToRefs(game);
+const { currentCountry, revealedGuess, state } = storeToRefs(game);
 
 const container = ref<HTMLDivElement | null>(null);
 
@@ -57,6 +59,17 @@ onUnmounted(() => globe?.unmount());
 
 watch(state, () => globe?.setIdleRotation(state.value !== 'playing'), { immediate: true });
 watch(currentCountry, () => globe?.selectCountryCode(currentCountry.value?.code ?? null));
+
+watch(revealedGuess, (guess) => {
+  if (guess === null || !currentCountry.value)
+    return;
+  const answer = { guess, population: currentCountry.value.population };
+  const tier = celebrationTier(getScore(answer));
+  globe?.revealCountry({
+    tone: accuracyTone(getAccuracyRatio(answer)),
+    pulseAfterMs: tier === 'burst' || tier === 'bullseye' ? COUNT_UP_DURATION[tier] : null,
+  });
+});
 
 watch([currentCountry, () => props.flagAnchor], () => {
   const anchor = props.flagAnchor;

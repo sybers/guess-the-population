@@ -40,6 +40,7 @@ export const useGameStore = defineStore('game', () => {
   const currentCountry = computed(() => countries[currentCountryCode.value ?? '']);
 
   const history = ref<PreviousRound[]>([]);
+  const revealedGuess = ref<number | null>(null);
   const totalScore = computed(() => history.value.reduce((total, { countryCode, guess }) => {
     return total + getScore({ guess, population: countries[countryCode].population });
   }, 0));
@@ -56,7 +57,12 @@ export const useGameStore = defineStore('game', () => {
     return countryCodesNeverGuessed[randomCountryIndex];
   }
 
+  function revealRound({ guess }: { guess: number }) {
+    revealedGuess.value = guess;
+  }
+
   function endRound({ guess }: { guess: number }) {
+    revealedGuess.value = null;
     history.value.push({ guess, countryCode: currentCountry.value.code });
 
     if (history.value.length >= settings.rounds) {
@@ -69,6 +75,7 @@ export const useGameStore = defineStore('game', () => {
 
   function start({ settings: configSettings }: { settings: GameSettings }) {
     history.value = [];
+    revealedGuess.value = null;
     currentCountryCode.value = null;
 
     settings.rounds = configSettings.rounds;
@@ -84,6 +91,7 @@ export const useGameStore = defineStore('game', () => {
   function backToHome() {
     state.value = 'not_started';
     history.value = [];
+    revealedGuess.value = null;
     currentCountryCode.value = null;
   }
 
@@ -92,9 +100,11 @@ export const useGameStore = defineStore('game', () => {
     countries,
     numberOfRounds: computed(() => settings.rounds),
     history,
+    revealedGuess,
     totalScore,
     currentCountry,
     start,
+    revealRound,
     endRound,
     playAgain,
     backToHome,

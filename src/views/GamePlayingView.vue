@@ -2,10 +2,8 @@
 import { onKeyStroke } from '@vueuse/core';
 import { computed, ref } from 'vue';
 import GButton from '~/components/GButton.vue';
-import GGameAnswer from '~/components/GGameAnswer.vue';
 import GPopulationRuler from '~/components/GPopulationRuler.vue';
-import { formatCompactNumber } from '~/lib/compact-numbers';
-import { getScore } from '~/lib/score';
+import GRoundScore from '~/components/GRoundScore.vue';
 import { isWebGLSupported } from '~/lib/webgl-support';
 import { useGameStore } from '~/stores/game';
 
@@ -13,31 +11,22 @@ const game = useGameStore();
 const hasSceneFlag = isWebGLSupported();
 
 const guess = ref<number | null>(null);
-const isCompleted = ref(false);
-
-const roundScore = computed(() => guess.value === null ? 0 : getScore({ guess: guess.value, population: game.currentCountry.population }));
-
-const formattedGuess = computed(() => guess.value === null ? '' : formatCompactNumber(guess.value));
-const formattedCountryPopulation = computed(() => formatCompactNumber(game.currentCountry.population));
-
-function resetState() {
-  guess.value = null;
-  isCompleted.value = false;
-}
+const isRevealed = computed(() => game.revealedGuess !== null);
+const isLastRound = computed(() => game.history.length + 1 >= game.numberOfRounds);
 
 function completeRound() {
   if (guess.value === null)
     return;
 
-  isCompleted.value = true;
+  game.revealRound({ guess: guess.value });
 }
 
 function nextRound() {
-  if (guess.value === null)
+  if (game.revealedGuess === null)
     return;
 
-  game.endRound({ guess: guess.value });
-  resetState();
+  game.endRound({ guess: game.revealedGuess });
+  guess.value = null;
 }
 
 onKeyStroke('Enter', (event) => {
@@ -47,7 +36,7 @@ onKeyStroke('Enter', (event) => {
 
   // Vue moves focus to the freshly rendered button before Enter's default action runs, which would click it too.
   event.preventDefault();
-  if (isCompleted.value)
+  if (isRevealed.value)
     nextRound();
   else
     completeRound();
@@ -74,34 +63,22 @@ onKeyStroke('Enter', (event) => {
       :key="game.currentCountry.code"
       v-model="guess"
       class="mt-4"
-      :answer="isCompleted ? game.currentCountry.population : null"
-    />
+      :answer="isRevealed ? game.currentCountry.population : null"
+    >
+      <template #reveal>
+        <GRoundScore
+          v-if="game.revealedGuess !== null"
+          :guess="game.revealedGuess"
+          :population="game.currentCountry.population"
+        />
+      </template>
+    </GPopulationRuler>
 
-    <GButton v-if="!isCompleted" class="mt-6 w-full" :disabled="guess === null" @click="completeRound">
+    <GButton v-if="!isRevealed" class="mt-6 w-full" :disabled="guess === null" @click="completeRound">
       Validate answer
     </GButton>
-    <template v-else>
-      <div class="mt-4 flex items-center justify-center gap-xl lg:gap-4xl">
-        <div>
-          <span class="text-xs">Your guess</span>
-          <GGameAnswer>{{ formattedGuess }}</GGameAnswer>
-        </div>
-
-        <div class="line-height mt-5 flex flex-col text-center">
-          <span class="text-xl color-text-heading font-bold">{{ roundScore }}</span>
-          <span class="">points</span>
-        </div>
-
-        <div>
-          <span class="text-xs">Correct answer</span>
-          <GGameAnswer filled>
-            {{ formattedCountryPopulation }}
-          </GGameAnswer>
-        </div>
-      </div>
-      <GButton v-autofocus class="mt-6 w-full" @click="nextRound">
-        Next round
-      </GButton>
-    </template>
+    <GButton v-else v-autofocus class="mt-6 w-full" @click="nextRound">
+      {{ isLastRound ? 'See results' : 'Next round' }} →
+    </GButton>
   </div>
 </template>

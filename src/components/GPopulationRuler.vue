@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { formatCompactNumber, formatLongNumber } from '~/lib/compact-numbers';
-import { describeDeviation } from '~/lib/deviation';
+import { hasLearnedRulerDrag, markRulerDragLearned } from '~/lib/learned-gestures';
 import {
   DEFAULT_POPULATION,
   LOG_MAX_POPULATION,
@@ -12,7 +12,6 @@ import {
   snapPopulation,
   stepPopulation,
 } from '~/lib/population-scale';
-import { getAccuracyRatio } from '~/lib/score';
 
 const props = defineProps<{
   answer?: number | null;
@@ -90,22 +89,7 @@ interface DragState {
 }
 let drag: DragState | null = null;
 
-const deviation = computed(() => {
-  if (!isRevealed.value || model.value === null)
-    return null;
-  return describeDeviation({ guess: model.value, population: props.answer! });
-});
-
-const deviationColorClass = computed(() => {
-  if (!deviation.value || model.value === null)
-    return '';
-  const ratio = getAccuracyRatio({ guess: model.value, population: props.answer! });
-  if (ratio >= 0.8)
-    return 'text-success';
-  if (ratio >= 0.5)
-    return 'text-primary';
-  return 'text-danger';
-});
+const hasLearnedDrag = ref(hasLearnedRulerDrag());
 
 const formattedValue = computed(() => formatCompactNumber(displayValue.value));
 const ariaValueText = computed(() => isTouched.value
@@ -242,7 +226,7 @@ function easeOutBack(t: number): number {
 }
 
 function playDragHint() {
-  if (prefersReducedMotion || isTouched.value || isRevealed.value)
+  if (prefersReducedMotion || hasLearnedDrag.value || isTouched.value || isRevealed.value)
     return;
   cancelMotion();
   const origin = center;
@@ -289,6 +273,10 @@ function onPointerMove(event: PointerEvent) {
   if (!drag.hasMoved && Math.abs(event.clientX - drag.startX) > TAP_MAX_DISTANCE) {
     drag.hasMoved = true;
     markTouched();
+    if (!hasLearnedDrag.value) {
+      hasLearnedDrag.value = true;
+      markRulerDragLearned();
+    }
   }
   if (!drag.hasMoved)
     return;
@@ -613,7 +601,7 @@ function draw() {
   const answerIsRight = answerX > guessX;
   const labelsInside = gap > 140;
   drawMarkerLabel(ctx, guessX, 'YOU', colors.primary, labelsInside === answerIsRight ? 'left' : 'right');
-  drawMarkerLabel(ctx, answerX, 'ANSWER', colors.success, labelsInside === answerIsRight ? 'right' : 'left', answerMarkerProgress);
+  drawMarkerLabel(ctx, answerX, formatCompactNumber(props.answer), colors.success, labelsInside === answerIsRight ? 'right' : 'left', answerMarkerProgress);
 }
 
 function resize() {
@@ -657,7 +645,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="select-none">
-    <div class="h-20 flex flex-col items-center justify-center text-center" aria-live="polite">
+    <div class="h-24 flex flex-col items-center justify-center text-center" aria-live="polite">
       <Transition
         mode="out-in"
         enter-active-class="transition duration-250 ease-out"
@@ -665,29 +653,26 @@ onBeforeUnmount(() => {
         leave-active-class="transition duration-150 ease-in"
         leave-to-class="opacity-0 -translate-y-2"
       >
-        <div v-if="deviation" key="deviation">
-          <p class="text-4xl font-900 tabular-nums" :class="deviationColorClass">
-            {{ deviation.label }}
-          </p>
-          <p class="mt-1 text-sm text-text-body">
-            {{ deviation.direction === 'exact' ? 'Right on the money.' : 'compared to the real population' }}
-          </p>
+        <div v-if="isRevealed" key="reveal">
+          <slot name="reveal" />
         </div>
         <div v-else key="value" aria-hidden="true">
           <p
-            class="text-5xl text-text-heading font-900 tabular-nums transition-opacity duration-200"
+            class="text-display-xl text-text-heading g-display transition-opacity duration-200"
             :class="isTouched ? 'opacity-100' : 'opacity-35'"
-            style="letter-spacing: 0.02em"
           >
             {{ formattedValue }}
           </p>
-          <p class="mt-1 text-sm text-text-body">
+          <p class="mt-2 text-caption text-text-body">
             <template v-if="isTouched">
               {{ formatLongNumber(displayValue) }} people
             </template>
-            <template v-else>
+            <template v-else-if="!hasLearnedDrag">
               <span class="i-carbon-arrows-horizontal mr-1 inline-block align-[-0.2em]" />
               Drag the ruler to guess
+            </template>
+            <template v-else>
+              &nbsp;
             </template>
           </p>
         </div>

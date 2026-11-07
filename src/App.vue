@@ -5,10 +5,10 @@ import { useHead } from '@vueuse/head';
 import { computed, ref } from 'vue';
 import GFooter from '~/components/GFooter.vue';
 import GGlobe from '~/components/GGlobe.vue';
+import GHud from '~/components/GHud.vue';
 import GPanel from '~/components/GPanel.vue';
 import { MAX_FLAG_OVERHANG } from '~/lib/flag-placement';
 import { useGameStore } from '~/stores/game';
-import GGameStats from './components/GGameStats.vue';
 import GameFinishedView from './views/GameFinishedView.vue';
 import GamePlayingView from './views/GamePlayingView.vue';
 import HomePageView from './views/HomePageView.vue';
@@ -50,7 +50,7 @@ useHead({
       <div ref="stage" class="stage" />
 
       <ClientOnly>
-        <GGameStats v-if="game.state === 'playing'" class="hud" />
+        <GHud v-if="game.state === 'playing'" class="hud" />
         <div class="panel-column" :class="{ 'has-flag': game.state === 'playing' }">
           <GPanel ref="panel" class="panel">
             <Component :is="gameStateComponent" />
