@@ -1,3 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <text y=".9em" font-size="90">🌍</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .icon { fill: #633ab0; }
+    @media (prefers-color-scheme: dark) { .icon { fill: #fffc4e; } }
+  </style>
+  <mask id="cutout">
+    <rect width="64" height="64" fill="white" />
+    <g transform="translate(32 0) skewX(-12) translate(-32 0)">
+      <path d="M23 24a9 9 0 1 1 13.5 7.8c-3 1.8-4.5 3.4-4.5 7.2" fill="none" stroke="black" stroke-width="7.5" stroke-linecap="round" />
+      <circle cx="32" cy="50" r="4.6" fill="black" />
+    </g>
+  </mask>
+  <path class="icon" mask="url(#cutout)" d="M6 0H46L64 18V58Q64 64 58 64H6Q0 64 0 58V6Q0 0 6 0Z" />
 </svg>

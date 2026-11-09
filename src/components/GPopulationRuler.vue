@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import { formatCompactNumber, formatLongNumber } from '~/lib/compact-numbers';
+import { formatCompactNumber, formatLongNumber, formatTrimmedCompactNumber } from '~/lib/compact-numbers';
 import { hasLearnedRulerDrag, markRulerDragLearned } from '~/lib/learned-gestures';
 import {
   DEFAULT_POPULATION,
@@ -571,13 +571,13 @@ function draw() {
         ctx.globalAlpha = proximity;
         ctx.font = '700 12px "DM Sans", sans-serif';
         ctx.fillStyle = colors.heading;
-        ctx.fillText(formatCompactNumber(value), x, BASELINE_Y + 46);
+        ctx.fillText(formatTrimmedCompactNumber(value), x, BASELINE_Y + 46);
       }
       else if (showMediumLabels && (tick.mantissa === 2 || tick.mantissa === 5)) {
         ctx.globalAlpha = proximity * 0.75;
         ctx.font = '500 10px "DM Sans", sans-serif';
         ctx.fillStyle = colors.body;
-        ctx.fillText(formatCompactNumber(value), x, BASELINE_Y + 44);
+        ctx.fillText(formatTrimmedCompactNumber(value), x, BASELINE_Y + 44);
       }
     }
   }

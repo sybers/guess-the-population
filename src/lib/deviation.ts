@@ -1,4 +1,4 @@
-import { formatCompactNumber } from './compact-numbers';
+import { formatTrimmedCompactNumber } from './compact-numbers';
 
 export type DeviationDirection = 'exact' | 'high' | 'low';
 
@@ -12,7 +12,7 @@ const TRAILING_ZERO_DECIMAL = /\.0$/;
 function formatMultiplier(multiplier: number): string {
   const rounded = multiplier < 10
     ? multiplier.toFixed(1).replace(TRAILING_ZERO_DECIMAL, '')
-    : formatCompactNumber(multiplier);
+    : formatTrimmedCompactNumber(multiplier);
   return `${rounded}×`;
 }
 
