@@ -17,6 +17,9 @@ import GSocialLinks from './GSocialLinks.vue';
       <p class="mt-2">
         If you would like to work with me, check out <a :href="WEBSITE_URL" target="_blank" rel="noopener noreferrer" class="text-text-heading underline underline-offset-4">my website</a> and say hello.
       </p>
+      <p class="mt-4 text-caption">
+        Population: United Nations, <a href="https://population.un.org/wpp/" target="_blank" rel="noopener noreferrer" class="text-text-heading underline underline-offset-4">World Population Prospects 2024</a> (CC BY 3.0 IGO), 1 July estimates and projections. Flags: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener noreferrer" class="text-text-heading underline underline-offset-4">Wikimedia Commons</a> via Wikidata. Map: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer" class="text-text-heading underline underline-offset-4">Natural Earth</a>.
+      </p>
       <GSocialLinks class="mt-6" />
     </GModal>
     <span aria-hidden="true">·</span>

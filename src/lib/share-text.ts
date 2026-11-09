@@ -6,10 +6,10 @@ const TONE_SQUARES: Record<AccuracyTone, string> = {
   off: '🟥',
 };
 
-export function buildShareText({ tones, totalScore, url }: { tones: AccuracyTone[]; totalScore: number; url: string }): string {
+export function buildShareText({ year, tones, totalScore, url }: { year: number; tones: AccuracyTone[]; totalScore: number; url: string }): string {
   const score = new Intl.NumberFormat('en').format(totalScore);
   return [
-    `Guess the Population — ${score} pts in ${tones.length} rounds`,
+    `Guess the Population ${year} — ${score} pts in ${tones.length} rounds`,
     tones.map(tone => TONE_SQUARES[tone]).join(''),
     url,
   ].join('\n');

@@ -14,7 +14,7 @@ const scoreFormatter = new Intl.NumberFormat('en');
 
 const totalScore = game.totalScore;
 const roundCount = game.history.length;
-const { isNewBest } = recordScore(roundCount, totalScore);
+const { isNewBest } = recordScore({ year: game.year, rounds: roundCount }, totalScore);
 
 const averageScore = roundCount === 0 ? 0 : totalScore / roundCount;
 const tierMessage = averageScore >= 3500
@@ -58,6 +58,7 @@ let feedbackTimer: ReturnType<typeof setTimeout> | undefined;
 
 async function share() {
   const text = buildShareText({
+    year: game.year,
     tones: rounds.map(({ country, guess }) => accuracyTone(getAccuracyRatio({ guess, population: country.population }))),
     totalScore,
     url: window.location.origin,

@@ -16,16 +16,25 @@ function write(key: string, value: string) {
   catch {}
 }
 
-export function getBestScore(rounds: number): number | null {
-  const stored = Number.parseInt(read(`${KEY_PREFIX}${rounds}`) ?? '', 10);
+export interface GameKind {
+  year: number;
+  rounds: number;
+}
+
+function keyOf({ year, rounds }: GameKind): string {
+  return `${KEY_PREFIX}${year}:${rounds}`;
+}
+
+export function getBestScore(kind: GameKind): number | null {
+  const stored = Number.parseInt(read(keyOf(kind)) ?? '', 10);
   return Number.isFinite(stored) ? stored : null;
 }
 
-/** Records a finished game; a best is kept per game length since longer games score higher. */
-export function recordScore(rounds: number, score: number): { isNewBest: boolean; previousBest: number | null } {
-  const previousBest = getBestScore(rounds);
+/** Records a finished game; a best is kept per year, whose answers differ, and per game length, since longer games score higher. */
+export function recordScore(kind: GameKind, score: number): { isNewBest: boolean; previousBest: number | null } {
+  const previousBest = getBestScore(kind);
   const isNewBest = previousBest === null || score > previousBest;
   if (isNewBest)
-    write(`${KEY_PREFIX}${rounds}`, String(score));
+    write(keyOf(kind), String(score));
   return { isNewBest, previousBest };
 }

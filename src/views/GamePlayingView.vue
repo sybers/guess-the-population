@@ -52,7 +52,7 @@ onKeyStroke('Enter', (event) => {
       class="mb-4 h-16 w-auto self-start shadow-[4px_4px_0_var(--color-shadow)]"
     >
     <p class="text-caption text-text-body">
-      What's the population of…
+      In {{ game.year }}, what's the population of…
     </p>
 
     <p class="truncate text-display-l text-text-heading g-display" :title="game.currentCountry.name">

@@ -10,7 +10,7 @@ const game = useGameStore();
 
 const roundOptions = [5, 10, 15].map(rounds => ({ value: rounds, label: String(rounds) }));
 const rounds = ref(10);
-const bestScore = computed(() => getBestScore(rounds.value));
+const bestScore = computed(() => getBestScore({ year: game.year, rounds: rounds.value }));
 const scoreFormatter = new Intl.NumberFormat('en');
 
 const startGame = () => game.start({ settings: { rounds: rounds.value } });
@@ -20,7 +20,7 @@ const startGame = () => game.start({ settings: { rounds: rounds.value } });
   <div class="flex flex-col">
     <GLogo class="w-full" />
     <p class="mt-6 text-lead text-text-body">
-      Guess the population of every country on Earth.
+      Guess the population of every country on Earth in {{ game.year }}.
     </p>
 
     <div class="mt-8 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
