@@ -102,20 +102,45 @@ export function createFlagRig() {
   cloth.position.set(MAST_RADIUS, MAST_LENGTH - CLOTH_TOP_INSET, 0);
   tilt.add(cloth);
 
-  let currentSrc: string | null = null;
+  let requestedSrc: string | null = null;
+  let shownSrc: string | null = null;
+  let retryTimer: ReturnType<typeof setTimeout> | undefined;
+
+  // A texture whose image has not arrived renders black, so the cloth stays hidden until then.
+  function loadFlag(src: string, attempt = 0) {
+    textureLoader.load(
+      src,
+      (texture) => {
+        if (src !== requestedSrc) {
+          texture.dispose();
+          return;
+        }
+        texture.colorSpace = THREE.SRGBColorSpace;
+        texture.anisotropy = 4;
+        clothMaterial.map?.dispose();
+        clothMaterial.map = texture;
+        clothMaterial.needsUpdate = true;
+        shownSrc = src;
+        cloth.visible = true;
+      },
+      undefined,
+      () => {
+        if (src !== requestedSrc)
+          return;
+        retryTimer = setTimeout(loadFlag, Math.min(1000 * 2 ** attempt, 8000), src, attempt + 1);
+      },
+    );
+  }
 
   function setFlagUrl(src: string | null) {
     rig.visible = src !== null;
-    if (src === null || src === currentSrc)
+    if (src === requestedSrc)
       return;
-    currentSrc = src;
-
-    const texture = textureLoader.load(src);
-    texture.colorSpace = THREE.SRGBColorSpace;
-    texture.anisotropy = 4;
-    clothMaterial.map?.dispose();
-    clothMaterial.map = texture;
-    clothMaterial.needsUpdate = true;
+    requestedSrc = src;
+    clearTimeout(retryTimer);
+    cloth.visible = src !== null && src === shownSrc;
+    if (src !== null && src !== shownSrc)
+      loadFlag(src);
   }
 
   /**
@@ -132,6 +157,8 @@ export function createFlagRig() {
   }
 
   function dispose() {
+    requestedSrc = null;
+    clearTimeout(retryTimer);
     clothGeometry.dispose();
     clothMaterial.map?.dispose();
     clothMaterial.dispose();
