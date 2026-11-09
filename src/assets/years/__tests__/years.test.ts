@@ -1,16 +1,20 @@
-import type { YearData } from '~/types';
+import type { WorldMap, YearData } from '~/types';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { getMap } from '..';
 import playable from '../../../../data/playable.json';
+import { referenceDate } from '../../../../scripts/lib/dates';
+import { codesAt } from '../../../../scripts/lib/timeline';
+import flagCredits from '../../flag-credits.json';
 import checksums from '../checksums.json';
 
 const YEARS_DIR = path.resolve(__dirname, '..');
+const MAPS_DIR = path.resolve(__dirname, '../../maps');
 const PUBLIC_DIR = path.resolve(__dirname, '../../../../public');
 
 const yearFiles = fs.readdirSync(YEARS_DIR).filter(file => /^\d{4}\.json$/.test(file));
+const readMap = (id: string): WorldMap => JSON.parse(fs.readFileSync(path.join(MAPS_DIR, `${id}.json`), 'utf8'));
 
 describe.each(yearFiles)('%s', (file) => {
   const contents = fs.readFileSync(path.join(YEARS_DIR, file));
@@ -20,12 +24,12 @@ describe.each(yearFiles)('%s', (file) => {
     expect(createHash('sha256').update(contents).digest('hex')).toBe(checksums[file as keyof typeof checksums]);
   });
 
-  it('covers exactly the playable countries', () => {
-    expect(Object.keys(data.countries).sort()).toEqual([...playable].sort());
+  it('covers exactly the states playable on 1 July of its year', () => {
+    expect(Object.keys(data.countries).sort()).toEqual(codesAt(playable, referenceDate(data.year)));
   });
 
   it('places every country on its map', () => {
-    const map = getMap(data.map);
+    const map = readMap(data.map);
     expect(Object.keys(data.countries).filter(code => !map[code])).toEqual([]);
   });
 
@@ -35,5 +39,11 @@ describe.each(yearFiles)('%s', (file) => {
       expect(root, flag).toMatch(/\swidth="[^"%]+"/);
       expect(root, flag).toMatch(/\sheight="[^"%]+"/);
     }
+  });
+});
+
+describe('flag credits', () => {
+  it('state the licence of every flag', () => {
+    expect(flagCredits.filter(({ license }) => !license)).toEqual([]);
   });
 });

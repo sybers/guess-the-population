@@ -21,20 +21,20 @@ describe('featureCode', () => {
 
 describe('buildWorldMap', () => {
   it('keys features by code and aims at their centre', () => {
-    expect(buildWorldMap([{ properties: { ISO_A3: 'AAA' }, geometry: square(10, 20) }])).toEqual({
+    expect(buildWorldMap([{ code: 'AAA', geometry: square(10, 20) }])).toEqual({
       AAA: { code: 'AAA', coordinates: { lat: 21, lon: 11 }, geometry: square(10, 20) },
     });
   });
 
   it('refuses two features with the same code', () => {
-    const feature = { properties: { ISO_A3: 'AAA' }, geometry: square(0, 0) };
+    const feature = { code: 'AAA', geometry: square(0, 0) };
     expect(() => buildWorldMap([feature, feature])).toThrow('AAA');
   });
 
   it('centres a landmass that crosses the antimeridian on the right side', () => {
     const map = buildWorldMap([{
-      properties: { ISO_A3: 'FJI' },
-      geometry: { type: 'Polygon', coordinates: [[[179, -17], [-179, -17], [-179, -15], [179, -15], [179, -17]]] },
+      code: 'FJI',
+      geometry: { type: 'Polygon' as const, coordinates: [[[179, -17], [-179, -17], [-179, -15], [179, -15], [179, -17]]] },
     }]);
     expect(map.FJI.coordinates).toEqual({ lat: -16, lon: 180 });
   });

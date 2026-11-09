@@ -1,7 +1,7 @@
 import type { WorldMap } from '~/types';
 import { describe, expect, it } from 'vitest';
-import worldMap from '../../assets/maps/ne-110m.json';
-import { geometryContains, greatCircleDeg, mainlandCentroid, mainlandExtentDeg, pickDemoCountry, zoomForExtent } from '../geo-extent';
+import worldMap from '../../assets/maps/ne-50m.json';
+import { geometryContains, greatCircleDeg, mainlandCentroid, mainlandExtentDeg, needsMarker, pickDemoCountry, zoomForExtent } from '../geo-extent';
 
 const countries = worldMap as WorldMap;
 
@@ -94,5 +94,15 @@ describe('pickDemoCountry', () => {
 
   it('returns null when nothing qualifies, e.g. facing the open ocean', () => {
     expect(pickDemoCountry({ candidates, facing: { lat: 0, lon: -140 }, recent: [] })).toBeNull();
+  });
+});
+
+describe('needsMarker', () => {
+  it.each(['MCO', 'VAT', 'NRU', 'MLT', 'SGP'])('marks %s, too small to see', (code) => {
+    expect(needsMarker(countries[code].geometry)).toBe(true);
+  });
+
+  it.each(['LUX', 'FRA', 'TTO'])('leaves %s, visible on its own', (code) => {
+    expect(needsMarker(countries[code].geometry)).toBe(false);
   });
 });

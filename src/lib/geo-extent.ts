@@ -91,6 +91,13 @@ function ringContains(ring: Ring, lon: number, lat: number): boolean {
   return inside;
 }
 
+/** Below this extent a country is a few pixels across even at the closest zoom, so it needs a marker to be seen. */
+const MARKER_BELOW_EXTENT = 0.5;
+
+export function needsMarker(geometry: CountryGeometry): boolean {
+  return mainlandExtentDeg(geometry) < MARKER_BELOW_EXTENT;
+}
+
 export function geometryContains(geometry: CountryGeometry, { lon, lat }: { lon: number; lat: number }): boolean {
   const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
   return polygons.some(([outer, ...holes]) =>

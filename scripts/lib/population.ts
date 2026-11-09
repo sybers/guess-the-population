@@ -1,4 +1,7 @@
+import type { Dated } from './timeline.ts';
 import { parseCsvLine } from './csv.ts';
+import { referenceDate } from './dates.ts';
+import { valueAt } from './timeline.ts';
 
 const BYTE_ORDER_MARK = /^\uFEFF/;
 const LINE_BREAK = /\r?\n/;
@@ -58,4 +61,71 @@ export function parsePopulationCsv(csv: string): PopulationRow[] {
 
 export function populationAt(rows: PopulationRow[], code: string, year: number): number | undefined {
   return rows.find(row => row.code === code && row.year === year)?.population;
+}
+
+export interface SuccessorPart {
+  wpp: string;
+  /** Takes only this share of the WPP area, anchored in `PopulationAnchor`s of that name. */
+  share?: string;
+  /** Takes what the share leaves: West Germany is the German total minus East Germany. */
+  complement?: boolean;
+}
+
+export type Successors = Dated<{ code: string; parts: SuccessorPart[] }>[];
+
+/** A published count for part of an area WPP only reports as a whole. */
+export interface PopulationAnchor {
+  share: string;
+  year: number;
+  population: number;
+}
+
+/** The share at each anchor, relative to the WPP whole that year; linear between anchors, held outside them. */
+function shareAt(name: string, wholeCode: string, year: number, rows: PopulationRow[], anchors: PopulationAnchor[]): number | undefined {
+  const points = anchors
+    .filter(anchor => anchor.share === name)
+    .map((anchor) => {
+      const whole = populationAt(rows, wholeCode, anchor.year);
+      if (whole === undefined)
+        throw new Error(`no WPP ${wholeCode} population in ${anchor.year} to anchor the ${name} share`);
+      return { year: anchor.year, share: anchor.population / whole };
+    })
+    .sort((a, b) => a.year - b.year);
+  const [first, last] = [points.at(0), points.at(-1)];
+  if (!first || !last)
+    return undefined;
+
+  if (year <= first.year)
+    return first.share;
+  if (year >= last.year)
+    return last.share;
+  const after = points.findIndex(point => point.year >= year);
+  const [a, b] = [points[after - 1], points[after]];
+  return a.share + ((b.share - a.share) * (year - a.year)) / (b.year - a.year);
+}
+
+export function populationOf(code: string, year: number, { rows, successors, anchors }: {
+  rows: PopulationRow[];
+  successors: Successors;
+  anchors: PopulationAnchor[];
+}): number | undefined {
+  const rule = valueAt(successors.filter(entry => entry.code === code), referenceDate(year));
+  if (!rule)
+    return populationAt(rows, code, year);
+
+  let total = 0;
+  for (const { wpp, share, complement } of rule.parts) {
+    const whole = populationAt(rows, wpp, year);
+    if (whole === undefined)
+      return undefined;
+    if (!share) {
+      total += whole;
+      continue;
+    }
+    const fraction = shareAt(share, wpp, year, rows, anchors);
+    if (fraction === undefined)
+      throw new Error(`${code}: no anchors for the ${share} share in data/sources/population-anchors.csv`);
+    total += Math.round(whole * (complement ? 1 - fraction : fraction));
+  }
+  return total;
 }

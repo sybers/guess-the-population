@@ -1,0 +1,7 @@
+The tables in this folder (playable.json, cshapes-codes.json, names.json, flags.json, successors.json)
+and the CShapes extract in sources/cshapes-index.csv are licensed under the Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International License, as adaptations of CShapes 2.0:
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+The other files in sources/ keep the licence of their source, listed in README.md and in each
+*.meta.json file.

@@ -1,11 +1,10 @@
 import type { AccuracyTone } from '~/lib/accuracy';
 import type { Framing, Rect } from '~/lib/globe-framing';
-import type { MapFeature } from '~/types';
+import type { MapFeature, WorldMap } from '~/types';
 import * as THREE from 'three';
 import ThreeGlobe from 'three-globe';
-import { getMap, getYear, LATEST_YEAR } from '~/assets/years';
 import { computeFlagPlacement } from '~/lib/flag-placement';
-import { geometryContains, mainlandExtentDeg, pickDemoCountry, zoomForExtent } from '~/lib/geo-extent';
+import { geometryContains, mainlandExtentDeg, needsMarker, pickDemoCountry, zoomForExtent } from '~/lib/geo-extent';
 import { computeFraming, shortestAngle } from '~/lib/globe-framing';
 import { createQualityGovernor, initialPixelRatio } from '~/lib/quality-governor';
 import { createAtmosphere } from './atmosphere';
@@ -51,20 +50,26 @@ const FLAG_DEPTH = 120;
 // Aiming a little off the country reads as a framed shot rather than a crosshair.
 const AIM_OFFSET = { lat: 6, lon: 8 };
 const RESTING_ORIENTATION = { x: THREE.MathUtils.degToRad(20), y: THREE.MathUtils.degToRad(-10) };
+const MAP_FADE_MS = 160;
+const MARKER_DIAMETER_PX = 30;
+const MARKER_ALTITUDE = 0.02;
+const MAP_FADE_OPACITY = 0.35;
 
 export class WebGLUnavailableError extends Error {}
 
-const worldMap = getMap(getYear(LATEST_YEAR).map);
-
-function countryOf(code: string | null): MapFeature | undefined {
-  return code ? worldMap[code] : undefined;
+function createRingTexture(): THREE.CanvasTexture {
+  const size = 128;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const context = canvas.getContext('2d')!;
+  context.strokeStyle = '#ffffff';
+  context.lineWidth = 10;
+  context.beginPath();
+  context.arc(size / 2, size / 2, size / 2 - context.lineWidth, 0, Math.PI * 2);
+  context.stroke();
+  return new THREE.CanvasTexture(canvas);
 }
-
-const demoCandidates = Object.values(worldMap).map(country => ({
-  code: country.code,
-  coordinates: country.coordinates,
-  extentDeg: mainlandExtentDeg(country.geometry),
-}));
 
 function easeOutCubic(t: number): number {
   return 1 - (1 - t) ** 3;
@@ -121,11 +126,9 @@ export function createGlobe() {
 
   const post = createPostProcessing({ renderer, scene, camera, bloom: !isCoarsePointer });
 
-  const countriesData = Object.values(worldMap).map(({ code, geometry }) => ({ type: 'Feature', geometry, properties: { code } }));
-
   const globe = new ThreeGlobe({ animateIn: false })
     .polygonsTransitionDuration(0)
-    .polygonsData(countriesData)
+    .polygonsData([])
     .globeMaterial(new THREE.MeshStandardMaterial({ color: colors.globe }))
     .showAtmosphere(false)
     .polygonAltitude(COUNTRY_ALTITUDE)
@@ -156,6 +159,9 @@ export function createGlobe() {
   let zoom = 1;
   let zoomTarget = 1;
   let introStartedAt: number | null = null;
+  let fadeTimer: ReturnType<typeof setTimeout> | null = null;
+  const ringTexture = createRingTexture();
+  const rings = new Map<string, THREE.Sprite>();
 
   function updateFramingTarget({ snap }: { snap: boolean }) {
     if (viewport.width === 0 || viewport.height === 0)
@@ -290,6 +296,7 @@ export function createGlobe() {
     updateCamera(dt);
     updateFlag(elapsedSeconds);
     updateDemo(now);
+    sizeRings();
 
     post.render(elapsedSeconds);
   }
@@ -382,6 +389,11 @@ export function createGlobe() {
     canvas.removeEventListener('pointerup', onPointerUp);
     canvas.removeEventListener('pointercancel', onPointerUp);
     canvas.remove();
+    if (fadeTimer !== null)
+      clearTimeout(fadeTimer);
+    for (const ring of rings.values())
+      ring.material.dispose();
+    ringTexture.dispose();
     cancelPulse();
     flag.dispose();
     atmosphere.dispose();
@@ -402,7 +414,41 @@ export function createGlobe() {
   let highlights = new Map<string, { color: string; altitude: number }>();
   let pulseTimers: ReturnType<typeof setTimeout>[] = [];
 
+  /** Highlighted countries too small to see get a ring of constant on-screen size around them. */
+  function syncRings() {
+    for (const [code, ring] of rings) {
+      if (!highlights.has(code)) {
+        globe.remove(ring);
+        ring.material.dispose();
+        rings.delete(code);
+      }
+    }
+    for (const [code, { color }] of highlights) {
+      const country = countryOf(code);
+      if (!country || !needsMarker(country.geometry))
+        continue;
+      let ring = rings.get(code);
+      if (!ring) {
+        ring = new THREE.Sprite(new THREE.SpriteMaterial({ map: ringTexture, transparent: true, depthWrite: false, sizeAttenuation: false }));
+        const { x, y, z } = globe.getCoords(country.coordinates.lat, country.coordinates.lon, MARKER_ALTITUDE);
+        ring.position.set(x, y, z);
+        globe.add(ring);
+        rings.set(code, ring);
+      }
+      ring.material.color.set(color);
+    }
+  }
+
+  function sizeRings() {
+    if (rings.size === 0 || viewport.height === 0)
+      return;
+    const scale = (MARKER_DIAMETER_PX * 2 * Math.tan(THREE.MathUtils.degToRad(FOV / 2))) / viewport.height;
+    for (const ring of rings.values())
+      ring.scale.set(scale, scale, 1);
+  }
+
   function paintColors() {
+    syncRings();
     globe
       .polygonCapColor((feature: any) => highlights.get(feature.properties.code)?.color ?? colors.country)
       // The simplified borders carry a few spikes; a stroke matching the cap hides them.
@@ -450,6 +496,45 @@ export function createGlobe() {
     isIdleRotating = next !== 'round';
     nextDemoAt = 0;
     setHighlights(new Map());
+  }
+
+  let worldMap: WorldMap = {};
+  let demoCandidates: { code: string; coordinates: MapFeature['coordinates']; extentDeg: number }[] = [];
+
+  function countryOf(code: string | null): MapFeature | undefined {
+    return code ? worldMap[code] : undefined;
+  }
+
+  function applyMap(map: WorldMap) {
+    worldMap = map;
+    demoCandidates = Object.values(map).map(country => ({
+      code: country.code,
+      coordinates: country.coordinates,
+      extentDeg: mainlandExtentDeg(country.geometry),
+    }));
+    recentDemoCodes.length = 0;
+    nextDemoAt = 0;
+    setHighlights(new Map());
+    globe.polygonsData(Object.values(map).map(({ code, geometry }) => ({ type: 'Feature', geometry, properties: { code } })));
+  }
+
+  /** The first map appears with the intro; later ones swap behind a short dip so borders never jump. */
+  function setMap(map: WorldMap) {
+    if (map === worldMap)
+      return;
+    if (fadeTimer !== null)
+      clearTimeout(fadeTimer);
+    if (prefersReducedMotion || Object.keys(worldMap).length === 0) {
+      applyMap(map);
+      return;
+    }
+    canvas.style.transition = `opacity ${MAP_FADE_MS}ms ease-in-out`;
+    canvas.style.opacity = String(MAP_FADE_OPACITY);
+    fadeTimer = setTimeout(() => {
+      fadeTimer = null;
+      applyMap(map);
+      canvas.style.opacity = '1';
+    }, MAP_FADE_MS);
   }
 
   const facingPoint = new THREE.Vector3();
@@ -544,6 +629,7 @@ export function createGlobe() {
   return {
     mount,
     unmount,
+    setMap,
     setFocus,
     setFlag,
     setMode,

@@ -1,0 +1,11 @@
+{
+  "source": "Gleditsch, K. S., & Ward, M. D. (1999). A revised list of independent states since the congress of Vienna. International Interactions, 25(4), 393-413. Independent states and microstates lists.",
+  "urls": [
+    "http://ksgleditsch.com/data/iisystem.dat",
+    "http://ksgleditsch.com/data/microstatessystem.dat"
+  ],
+  "sha256": [
+    "c9e559020492c246d2d7b60ac5b6fbd75ba1e681136be2212ed1444b0a28e067",
+    "5a220717ca4fa27b69c4ef0670f9897438999ef5a08ee5e18dda84574e04b629"
+  ]
+}

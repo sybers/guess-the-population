@@ -41,6 +41,7 @@
     "cross-env": "^10.1.0",
     "eslint": "^10.1.0",
     "eslint-plugin-format": "^2.0.1",
+    "mapshaper": "^0.7.101",
     "three": "^0.183.2",
     "three-globe": "^2.45.1",
     "typescript": "^6.0.2",

@@ -3,6 +3,8 @@ import antfu from '@antfu/eslint-config';
 
 export default antfu(
   {
+    // Built by scripts/build-year.ts and deduplicated by exact content, so never reformatted.
+    ignores: ['src/assets/maps/*.json'],
     unocss: true,
     formatters: true,
     stylistic: {

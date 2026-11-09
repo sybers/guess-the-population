@@ -1,0 +1,21 @@
+[
+  { "code": "CHN", "to": "1950-10-02", "parts": [{ "wpp": "CHN", "share": "X711", "complement": true }] },
+  { "code": "CSK", "parts": [{ "wpp": "CZE" }, { "wpp": "SVK" }] },
+  { "code": "DDR", "parts": [{ "wpp": "DEU", "share": "DDR" }] },
+  { "code": "DEU", "to": "1990-10-03", "parts": [{ "wpp": "DEU", "share": "DDR", "complement": true }] },
+  { "code": "ETH", "from": "1952-09-15", "to": "1993-05-24", "parts": [{ "wpp": "ETH" }, { "wpp": "ERI" }] },
+  { "code": "MYS", "to": "1963-09-16", "parts": [{ "wpp": "MYS", "share": "MALAYA" }] },
+  { "code": "MYS", "from": "1963-09-16", "to": "1965-08-09", "parts": [{ "wpp": "MYS" }, { "wpp": "SGP" }] },
+  { "code": "PAK", "to": "1971-12-16", "parts": [{ "wpp": "PAK" }, { "wpp": "BGD" }] },
+  { "code": "SCG", "parts": [{ "wpp": "SRB" }, { "wpp": "MNE" }, { "wpp": "KSV" }] },
+  { "code": "SDN", "to": "2011-07-09", "parts": [{ "wpp": "SDN" }, { "wpp": "SSD" }] },
+  { "code": "SRB", "to": "2008-02-17", "parts": [{ "wpp": "SRB" }, { "wpp": "KSV" }] },
+  { "code": "SUN", "parts": [{ "wpp": "RUS" }, { "wpp": "UKR" }, { "wpp": "BLR" }, { "wpp": "UZB" }, { "wpp": "KAZ" }, { "wpp": "GEO" }, { "wpp": "AZE" }, { "wpp": "LTU" }, { "wpp": "MDA" }, { "wpp": "LVA" }, { "wpp": "KGZ" }, { "wpp": "TJK" }, { "wpp": "ARM" }, { "wpp": "TKM" }, { "wpp": "EST" }] },
+  { "code": "VDR", "parts": [{ "wpp": "VNM", "share": "VDR" }] },
+  { "code": "VNM", "to": "1975-05-01", "parts": [{ "wpp": "VNM", "share": "VDR", "complement": true }] },
+  { "code": "X711", "parts": [{ "wpp": "CHN", "share": "X711" }] },
+  { "code": "YEM", "to": "1990-05-22", "parts": [{ "wpp": "YEM", "share": "YMD", "complement": true }] },
+  { "code": "YMD", "parts": [{ "wpp": "YEM", "share": "YMD" }] },
+  { "code": "YUG", "to": "1992-04-27", "parts": [{ "wpp": "SRB" }, { "wpp": "HRV" }, { "wpp": "BIH" }, { "wpp": "MKD" }, { "wpp": "SVN" }, { "wpp": "KSV" }, { "wpp": "MNE" }] },
+  { "code": "YUG", "from": "1992-04-27", "parts": [{ "wpp": "SRB" }, { "wpp": "MNE" }, { "wpp": "KSV" }] }
+]

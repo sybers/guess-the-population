@@ -57,7 +57,12 @@ onMounted(() => {
 });
 onUnmounted(() => globe?.unmount());
 
-const { history, spotlightCode } = storeToRefs(game);
+const { history, spotlightCode, worldMap } = storeToRefs(game);
+
+watch(worldMap, (map) => {
+  if (map)
+    globe?.setMap(map);
+}, { immediate: true });
 
 function syncMode() {
   if (!globe)

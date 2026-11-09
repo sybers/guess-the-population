@@ -1,0 +1,848 @@
+[
+  {
+    "gwcode": 2,
+    "code": "USA"
+  },
+  {
+    "gwcode": 3,
+    "code": "X3"
+  },
+  {
+    "gwcode": 4,
+    "code": "X4"
+  },
+  {
+    "gwcode": 6,
+    "code": "PRI"
+  },
+  {
+    "gwcode": 20,
+    "code": "CAN"
+  },
+  {
+    "gwcode": 31,
+    "code": "BHS"
+  },
+  {
+    "gwcode": 40,
+    "code": "CUB"
+  },
+  {
+    "gwcode": 41,
+    "code": "HTI"
+  },
+  {
+    "gwcode": 42,
+    "code": "DOM"
+  },
+  {
+    "gwcode": 51,
+    "code": "JAM"
+  },
+  {
+    "gwcode": 52,
+    "code": "TTO"
+  },
+  {
+    "gwcode": 53,
+    "code": "BRB"
+  },
+  {
+    "gwcode": 65,
+    "code": "GLP"
+  },
+  {
+    "gwcode": 66,
+    "code": "MTQ"
+  },
+  {
+    "gwcode": 70,
+    "code": "MEX"
+  },
+  {
+    "gwcode": 80,
+    "code": "BLZ"
+  },
+  {
+    "gwcode": 90,
+    "code": "GTM"
+  },
+  {
+    "gwcode": 91,
+    "code": "HND"
+  },
+  {
+    "gwcode": 92,
+    "code": "SLV"
+  },
+  {
+    "gwcode": 93,
+    "code": "NIC"
+  },
+  {
+    "gwcode": 94,
+    "code": "CRI"
+  },
+  {
+    "gwcode": 95,
+    "code": "PAN"
+  },
+  {
+    "gwcode": 100,
+    "code": "COL"
+  },
+  {
+    "gwcode": 101,
+    "code": "VEN"
+  },
+  {
+    "gwcode": 110,
+    "code": "GUY"
+  },
+  {
+    "gwcode": 115,
+    "code": "SUR"
+  },
+  {
+    "gwcode": 120,
+    "code": "GUF"
+  },
+  {
+    "gwcode": 130,
+    "code": "ECU"
+  },
+  {
+    "gwcode": 135,
+    "code": "PER"
+  },
+  {
+    "gwcode": 140,
+    "code": "BRA"
+  },
+  {
+    "gwcode": 145,
+    "code": "BOL"
+  },
+  {
+    "gwcode": 150,
+    "code": "PRY"
+  },
+  {
+    "gwcode": 155,
+    "code": "CHL"
+  },
+  {
+    "gwcode": 160,
+    "code": "ARG"
+  },
+  {
+    "gwcode": 165,
+    "code": "URY"
+  },
+  {
+    "gwcode": 200,
+    "code": "GBR"
+  },
+  {
+    "gwcode": 205,
+    "code": "IRL"
+  },
+  {
+    "gwcode": 210,
+    "code": "NLD"
+  },
+  {
+    "gwcode": 211,
+    "code": "BEL"
+  },
+  {
+    "gwcode": 212,
+    "code": "LUX"
+  },
+  {
+    "gwcode": 220,
+    "code": "FRA"
+  },
+  {
+    "gwcode": 225,
+    "code": "CHE"
+  },
+  {
+    "gwcode": 230,
+    "code": "ESP"
+  },
+  {
+    "gwcode": 235,
+    "code": "PRT"
+  },
+  {
+    "gwcode": 260,
+    "code": "DEU"
+  },
+  {
+    "gwcode": 265,
+    "code": "DDR"
+  },
+  {
+    "gwcode": 290,
+    "code": "POL"
+  },
+  {
+    "gwcode": 305,
+    "code": "AUT"
+  },
+  {
+    "gwcode": 310,
+    "code": "HUN"
+  },
+  {
+    "gwcode": 315,
+    "code": "CSK"
+  },
+  {
+    "gwcode": 316,
+    "code": "CZE"
+  },
+  {
+    "gwcode": 317,
+    "code": "SVK"
+  },
+  {
+    "gwcode": 325,
+    "code": "ITA"
+  },
+  {
+    "gwcode": 338,
+    "code": "MLT"
+  },
+  {
+    "gwcode": 339,
+    "code": "ALB"
+  },
+  {
+    "gwcode": 340,
+    "code": "SRB"
+  },
+  {
+    "gwcode": 341,
+    "code": "MNE"
+  },
+  {
+    "gwcode": 343,
+    "code": "MKD"
+  },
+  {
+    "gwcode": 344,
+    "code": "HRV"
+  },
+  {
+    "gwcode": 345,
+    "to": "2003-02-04",
+    "code": "YUG"
+  },
+  {
+    "gwcode": 345,
+    "from": "2003-02-04",
+    "code": "SCG"
+  },
+  {
+    "gwcode": 346,
+    "code": "BIH"
+  },
+  {
+    "gwcode": 347,
+    "code": "KSV"
+  },
+  {
+    "gwcode": 349,
+    "code": "SVN"
+  },
+  {
+    "gwcode": 350,
+    "code": "GRC"
+  },
+  {
+    "gwcode": 352,
+    "code": "CYP"
+  },
+  {
+    "gwcode": 355,
+    "code": "BGR"
+  },
+  {
+    "gwcode": 359,
+    "code": "MDA"
+  },
+  {
+    "gwcode": 360,
+    "code": "ROU"
+  },
+  {
+    "gwcode": 365,
+    "to": "1991-12-26",
+    "code": "SUN"
+  },
+  {
+    "gwcode": 365,
+    "from": "1991-12-26",
+    "code": "RUS"
+  },
+  {
+    "gwcode": 366,
+    "code": "EST"
+  },
+  {
+    "gwcode": 367,
+    "code": "LVA"
+  },
+  {
+    "gwcode": 368,
+    "code": "LTU"
+  },
+  {
+    "gwcode": 369,
+    "code": "UKR"
+  },
+  {
+    "gwcode": 370,
+    "code": "BLR"
+  },
+  {
+    "gwcode": 371,
+    "code": "ARM"
+  },
+  {
+    "gwcode": 372,
+    "code": "GEO"
+  },
+  {
+    "gwcode": 373,
+    "code": "AZE"
+  },
+  {
+    "gwcode": 375,
+    "code": "FIN"
+  },
+  {
+    "gwcode": 380,
+    "code": "SWE"
+  },
+  {
+    "gwcode": 385,
+    "code": "NOR"
+  },
+  {
+    "gwcode": 390,
+    "code": "DNK"
+  },
+  {
+    "gwcode": 395,
+    "code": "ISL"
+  },
+  {
+    "gwcode": 402,
+    "code": "CPV"
+  },
+  {
+    "gwcode": 404,
+    "code": "GNB"
+  },
+  {
+    "gwcode": 411,
+    "code": "GNQ"
+  },
+  {
+    "gwcode": 420,
+    "code": "GMB"
+  },
+  {
+    "gwcode": 432,
+    "code": "MLI"
+  },
+  {
+    "gwcode": 433,
+    "code": "SEN"
+  },
+  {
+    "gwcode": 434,
+    "code": "BEN"
+  },
+  {
+    "gwcode": 435,
+    "code": "MRT"
+  },
+  {
+    "gwcode": 436,
+    "code": "NER"
+  },
+  {
+    "gwcode": 437,
+    "code": "CIV"
+  },
+  {
+    "gwcode": 438,
+    "code": "GIN"
+  },
+  {
+    "gwcode": 439,
+    "code": "BFA"
+  },
+  {
+    "gwcode": 450,
+    "code": "LBR"
+  },
+  {
+    "gwcode": 451,
+    "code": "SLE"
+  },
+  {
+    "gwcode": 452,
+    "code": "GHA"
+  },
+  {
+    "gwcode": 461,
+    "code": "TGO"
+  },
+  {
+    "gwcode": 462,
+    "code": "X462"
+  },
+  {
+    "gwcode": 471,
+    "code": "CMR"
+  },
+  {
+    "gwcode": 472,
+    "code": "X472"
+  },
+  {
+    "gwcode": 475,
+    "code": "NGA"
+  },
+  {
+    "gwcode": 481,
+    "code": "GAB"
+  },
+  {
+    "gwcode": 482,
+    "code": "CAF"
+  },
+  {
+    "gwcode": 483,
+    "code": "TCD"
+  },
+  {
+    "gwcode": 484,
+    "code": "COG"
+  },
+  {
+    "gwcode": 490,
+    "code": "COD"
+  },
+  {
+    "gwcode": 500,
+    "code": "UGA"
+  },
+  {
+    "gwcode": 501,
+    "code": "KEN"
+  },
+  {
+    "gwcode": 510,
+    "code": "TZA"
+  },
+  {
+    "gwcode": 511,
+    "code": "X511"
+  },
+  {
+    "gwcode": 515,
+    "code": "X515"
+  },
+  {
+    "gwcode": 516,
+    "code": "BDI"
+  },
+  {
+    "gwcode": 517,
+    "code": "RWA"
+  },
+  {
+    "gwcode": 520,
+    "code": "SOM"
+  },
+  {
+    "gwcode": 521,
+    "code": "X521"
+  },
+  {
+    "gwcode": 522,
+    "code": "DJI"
+  },
+  {
+    "gwcode": 530,
+    "code": "ETH"
+  },
+  {
+    "gwcode": 531,
+    "code": "ERI"
+  },
+  {
+    "gwcode": 540,
+    "code": "AGO"
+  },
+  {
+    "gwcode": 541,
+    "code": "MOZ"
+  },
+  {
+    "gwcode": 550,
+    "code": "X550"
+  },
+  {
+    "gwcode": 551,
+    "code": "ZMB"
+  },
+  {
+    "gwcode": 552,
+    "code": "ZWE"
+  },
+  {
+    "gwcode": 553,
+    "code": "MWI"
+  },
+  {
+    "gwcode": 560,
+    "code": "ZAF"
+  },
+  {
+    "gwcode": 565,
+    "code": "NAM"
+  },
+  {
+    "gwcode": 570,
+    "code": "LSO"
+  },
+  {
+    "gwcode": 571,
+    "code": "BWA"
+  },
+  {
+    "gwcode": 572,
+    "code": "SWZ"
+  },
+  {
+    "gwcode": 580,
+    "code": "MDG"
+  },
+  {
+    "gwcode": 581,
+    "code": "COM"
+  },
+  {
+    "gwcode": 585,
+    "code": "REU"
+  },
+  {
+    "gwcode": 590,
+    "code": "MUS"
+  },
+  {
+    "gwcode": 600,
+    "code": "MAR"
+  },
+  {
+    "gwcode": 602,
+    "code": "X602"
+  },
+  {
+    "gwcode": 609,
+    "code": "ESH"
+  },
+  {
+    "gwcode": 610,
+    "code": "X610"
+  },
+  {
+    "gwcode": 615,
+    "code": "DZA"
+  },
+  {
+    "gwcode": 616,
+    "code": "TUN"
+  },
+  {
+    "gwcode": 620,
+    "code": "LBY"
+  },
+  {
+    "gwcode": 625,
+    "code": "SDN"
+  },
+  {
+    "gwcode": 630,
+    "code": "IRN"
+  },
+  {
+    "gwcode": 640,
+    "code": "TUR"
+  },
+  {
+    "gwcode": 645,
+    "code": "IRQ"
+  },
+  {
+    "gwcode": 651,
+    "code": "EGY"
+  },
+  {
+    "gwcode": 652,
+    "code": "SYR"
+  },
+  {
+    "gwcode": 660,
+    "code": "LBN"
+  },
+  {
+    "gwcode": 663,
+    "code": "JOR"
+  },
+  {
+    "gwcode": 666,
+    "code": "ISR"
+  },
+  {
+    "gwcode": 670,
+    "code": "SAU"
+  },
+  {
+    "gwcode": 678,
+    "code": "YEM"
+  },
+  {
+    "gwcode": 680,
+    "code": "YMD"
+  },
+  {
+    "gwcode": 681,
+    "code": "X681"
+  },
+  {
+    "gwcode": 690,
+    "code": "KWT"
+  },
+  {
+    "gwcode": 692,
+    "code": "BHR"
+  },
+  {
+    "gwcode": 694,
+    "code": "QAT"
+  },
+  {
+    "gwcode": 696,
+    "code": "ARE"
+  },
+  {
+    "gwcode": 698,
+    "code": "OMN"
+  },
+  {
+    "gwcode": 700,
+    "code": "AFG"
+  },
+  {
+    "gwcode": 701,
+    "code": "TKM"
+  },
+  {
+    "gwcode": 702,
+    "code": "TJK"
+  },
+  {
+    "gwcode": 703,
+    "code": "KGZ"
+  },
+  {
+    "gwcode": 704,
+    "code": "UZB"
+  },
+  {
+    "gwcode": 705,
+    "code": "KAZ"
+  },
+  {
+    "gwcode": 710,
+    "code": "CHN"
+  },
+  {
+    "gwcode": 711,
+    "code": "X711"
+  },
+  {
+    "gwcode": 712,
+    "code": "MNG"
+  },
+  {
+    "gwcode": 713,
+    "code": "TWN"
+  },
+  {
+    "gwcode": 731,
+    "code": "PRK"
+  },
+  {
+    "gwcode": 732,
+    "code": "KOR"
+  },
+  {
+    "gwcode": 740,
+    "code": "JPN"
+  },
+  {
+    "gwcode": 750,
+    "code": "IND"
+  },
+  {
+    "gwcode": 760,
+    "code": "BTN"
+  },
+  {
+    "gwcode": 770,
+    "code": "PAK"
+  },
+  {
+    "gwcode": 771,
+    "code": "BGD"
+  },
+  {
+    "gwcode": 775,
+    "code": "MMR"
+  },
+  {
+    "gwcode": 780,
+    "code": "LKA"
+  },
+  {
+    "gwcode": 781,
+    "code": "MDV"
+  },
+  {
+    "gwcode": 790,
+    "code": "NPL"
+  },
+  {
+    "gwcode": 800,
+    "code": "THA"
+  },
+  {
+    "gwcode": 811,
+    "code": "KHM"
+  },
+  {
+    "gwcode": 812,
+    "code": "LAO"
+  },
+  {
+    "gwcode": 815,
+    "code": "X815"
+  },
+  {
+    "gwcode": 816,
+    "to": "1975-05-01",
+    "code": "VDR"
+  },
+  {
+    "gwcode": 816,
+    "from": "1975-05-01",
+    "code": "VNM"
+  },
+  {
+    "gwcode": 817,
+    "code": "VNM"
+  },
+  {
+    "gwcode": 820,
+    "code": "MYS"
+  },
+  {
+    "gwcode": 823,
+    "code": "X823"
+  },
+  {
+    "gwcode": 824,
+    "code": "X824"
+  },
+  {
+    "gwcode": 830,
+    "code": "SGP"
+  },
+  {
+    "gwcode": 835,
+    "code": "BRN"
+  },
+  {
+    "gwcode": 840,
+    "code": "PHL"
+  },
+  {
+    "gwcode": 850,
+    "code": "IDN"
+  },
+  {
+    "gwcode": 851,
+    "code": "X851"
+  },
+  {
+    "gwcode": 860,
+    "code": "TLS"
+  },
+  {
+    "gwcode": 900,
+    "code": "AUS"
+  },
+  {
+    "gwcode": 910,
+    "code": "PNG"
+  },
+  {
+    "gwcode": 920,
+    "code": "NZL"
+  },
+  {
+    "gwcode": 930,
+    "code": "NCL"
+  },
+  {
+    "gwcode": 940,
+    "code": "SLB"
+  },
+  {
+    "gwcode": 950,
+    "code": "FJI"
+  },
+  {
+    "gwcode": 960,
+    "code": "PYF"
+  },
+  {
+    "gwcode": 5200,
+    "code": "X5200"
+  },
+  {
+    "gwcode": 6511,
+    "code": "X6511"
+  },
+  {
+    "gwcode": 6631,
+    "code": "X6631"
+  },
+  {
+    "gwcode": 6801,
+    "code": "X6801"
+  },
+  {
+    "gwcode": 6812,
+    "code": "X6812"
+  }
+]

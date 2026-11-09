@@ -20,7 +20,7 @@ export interface YearCountry {
 export interface YearData {
   year: number;
   map: string;
-  sources: { population: string; flags: string };
+  sources: { population: string; flags: string; borders: string };
   countries: Record<string, YearCountry>;
 }
 

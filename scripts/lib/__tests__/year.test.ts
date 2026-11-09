@@ -2,54 +2,69 @@ import type { YearInputs } from '../year.ts';
 import { describe, expect, it } from 'vitest';
 import { selectYear } from '../year.ts';
 
+const square = { type: 'Polygon' as const, coordinates: [] };
+
 function inputs(overrides: Partial<YearInputs> = {}): YearInputs {
   return {
-    year: 2026,
-    playable: ['SYR'],
-    names: { SYR: 'Syria' },
-    map: { SYR: { code: 'SYR', coordinates: { lat: 35, lon: 38 }, geometry: { type: 'Polygon', coordinates: [] } } },
-    population: [{ code: 'SYR', year: 2026, population: 26_472_497 }],
-    flagStatements: {
-      SYR: [
-        { item: 'Q858', file: 'Flag of Syria (1980–2024).svg', rank: 'normal', start: '1980-03-29', end: '2024-12-08' },
-        { item: 'Q858', file: 'Flag of Syria (2025-).svg', rank: 'preferred', start: '2024-12-08' },
+    year: 1985,
+    playable: [{ code: 'SUN', from: '1922-12-30', to: '1991-12-26' }, { code: 'RUS', from: '1991-12-26' }, { code: 'DEU', from: '1949-09-21' }],
+    names: { SUN: 'Soviet Union', RUS: 'Russia', DEU: [{ name: 'West Germany', to: '1990-10-03' }, { name: 'Germany', from: '1990-10-03' }] },
+    map: {
+      SUN: { code: 'SUN', coordinates: { lat: 60, lon: 90 }, geometry: square },
+      DEU: { code: 'DEU', coordinates: { lat: 51, lon: 10 }, geometry: square },
+    },
+    population: {
+      rows: [
+        { code: 'RUS', year: 1985, population: 143_000_000 },
+        { code: 'UKR', year: 1985, population: 51_000_000 },
+        { code: 'DEU', year: 1985, population: 77_600_000 },
       ],
+      successors: [
+        { code: 'SUN', parts: [{ wpp: 'RUS' }, { wpp: 'UKR' }] },
+        { code: 'DEU', to: '1990-10-03', parts: [{ wpp: 'DEU', share: 'DDR', complement: true }] },
+      ],
+      anchors: [{ share: 'DDR', year: 1985, population: 16_600_000 }],
+    },
+    flags: {
+      SUN: [{ file: 'Flag of the Soviet Union.svg' }],
+      DEU: [{ file: 'Flag of Germany.svg' }],
     },
     flagFiles: {
-      'Flag of Syria (1980–2024).svg': { url: 'https://example.test/a.svg', sha1: 'a', license: 'pd' },
-      'Flag of Syria (2025-).svg': { url: 'https://example.test/b.svg', sha1: 'b', license: 'pd' },
+      'Flag of the Soviet Union.svg': { url: 'https://example.test/sun.svg', sha1: 'a', license: 'pd', artist: '' },
+      'Flag of Germany.svg': { url: 'https://example.test/deu.svg', sha1: 'b', license: 'pd', artist: '' },
     },
-    flagOverrides: {},
     ...overrides,
   };
 }
 
 describe('selectYear', () => {
-  it('takes the population and the flag of 1 July', () => {
+  it('plays the states, names, populations and flags of 1 July', () => {
     expect(selectYear(inputs())).toEqual({
-      countries: { SYR: { name: 'Syria', population: 26_472_497, flagFile: 'Flag of Syria (2025-).svg' } },
+      countries: {
+        DEU: { name: 'West Germany', population: 61_000_000, flagFile: 'Flag of Germany.svg' },
+        SUN: { name: 'Soviet Union', population: 194_000_000, flagFile: 'Flag of the Soviet Union.svg' },
+      },
       errors: [],
     });
-    expect(selectYear(inputs({ year: 2024, population: [{ code: 'SYR', year: 2024, population: 24_672_760 }] })).countries.SYR.flagFile)
-      .toBe('Flag of Syria (1980–2024).svg');
   });
 
   it('reports every missing input of every country at once', () => {
-    const { countries, errors } = selectYear(inputs({ playable: ['SYR', 'XYZ'], names: {} }));
+    const { countries, errors } = selectYear(inputs({ year: 1995, names: {} }));
     expect(countries).toEqual({});
     expect(errors).toEqual([
-      'SYR: no name in data/names.json',
-      'XYZ: no name in data/names.json',
-      'XYZ: no geometry on the map',
-      'XYZ: no WPP population for 2026',
-      'XYZ: no flag in force on 2026-07-01',
+      'DEU: no name in data/names.json',
+      'DEU: no WPP population for 1995',
+      'RUS: no name in data/names.json',
+      'RUS: no geometry on the map',
+      'RUS: no WPP population for 1995',
+      'RUS: no flag in data/flags.json on 1995-07-01',
     ]);
   });
 
   it('refuses a flag that is not freely licensed', () => {
     const { errors } = selectYear(inputs({
-      flagFiles: { 'Flag of Syria (2025-).svg': { url: 'https://example.test/b.svg', sha1: 'b', license: 'cc-by-nc-4.0' } },
+      flagFiles: { ...inputs().flagFiles, 'Flag of Germany.svg': { url: 'https://example.test/deu.svg', sha1: 'b', license: 'cc-by-nc-4.0', artist: '' } },
     }));
-    expect(errors).toEqual(['SYR: "Flag of Syria (2025-).svg" is licensed "cc-by-nc-4.0", which is not free']);
+    expect(errors).toEqual(['DEU: "Flag of Germany.svg" is licensed "cc-by-nc-4.0", which is not free']);
   });
 });

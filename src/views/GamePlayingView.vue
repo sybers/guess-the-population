@@ -5,10 +5,12 @@ import GButton from '~/components/GButton.vue';
 import GPopulationRuler from '~/components/GPopulationRuler.vue';
 import GRoundScore from '~/components/GRoundScore.vue';
 import { isWebGLSupported } from '~/lib/webgl-support';
+import { isPastYear } from '~/lib/year-tense';
 import { useGameStore } from '~/stores/game';
 
 const game = useGameStore();
 const hasSceneFlag = isWebGLSupported();
+const question = computed(() => `In ${game.year}, ${isPastYear(game.year) ? 'what was' : 'what\'s'} the population of…`);
 
 const guess = ref<number | null>(null);
 const isRevealed = computed(() => game.revealedGuess !== null);
@@ -52,7 +54,7 @@ onKeyStroke('Enter', (event) => {
       class="mb-4 h-16 w-auto self-start shadow-[4px_4px_0_var(--color-shadow)]"
     >
     <p class="text-caption text-text-body">
-      In {{ game.year }}, what's the population of…
+      {{ question }}
     </p>
 
     <p class="truncate text-display-l text-text-heading g-display" :title="game.currentCountry.name">

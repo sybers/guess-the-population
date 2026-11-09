@@ -2,7 +2,7 @@
 import type { Component } from 'vue';
 import type { GameState } from './stores/game';
 import { useHead } from '@vueuse/head';
-import { computed, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import GFooter from '~/components/GFooter.vue';
 import GGlobe from '~/components/GGlobe.vue';
 import GHud from '~/components/GHud.vue';
@@ -14,6 +14,7 @@ import GamePlayingView from './views/GamePlayingView.vue';
 import HomePageView from './views/HomePageView.vue';
 
 const game = useGameStore();
+onMounted(() => game.selectYear(game.year));
 const gameStateComponent = computed(() => {
   const components: Record<GameState, Component> = {
     not_started: HomePageView,

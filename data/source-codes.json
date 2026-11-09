@@ -1,3 +1,13 @@
 {
-  "KSV": { "wpp": "XKX", "wikidata": "Q1246" }
+  "CSK": { "wikidata": ["Q33946"] },
+  "DDR": { "wikidata": ["Q16957"] },
+  "DEU": { "wikidata": ["Q713750"] },
+  "KSV": { "wpp": "XKX", "wikidata": ["Q1246"] },
+  "SCG": { "wikidata": ["Q37024"] },
+  "SUN": { "wikidata": ["Q15180"] },
+  "VDR": { "wikidata": ["Q172640"] },
+  "VNM": { "wikidata": ["Q180573"] },
+  "YEM": { "wikidata": ["Q267584"] },
+  "YMD": { "wikidata": ["Q199841"] },
+  "YUG": { "wikidata": ["Q83286", "Q838261"] }
 }

@@ -1,0 +1,996 @@
+{
+  "year": 2020,
+  "map": "ne-50m",
+  "sources": {
+    "population": "UN World Population Prospects 2024",
+    "flags": "Wikidata, retrieved 2026-11-09",
+    "borders": "Natural Earth 1:50m, v5.1.2"
+  },
+  "countries": {
+    "AFG": {
+      "name": "Afghanistan",
+      "population": 39068979,
+      "flag": "flags/95b0f7f331c4.svg"
+    },
+    "AGO": {
+      "name": "Angola",
+      "population": 33451132,
+      "flag": "flags/c1b3fb116d39.svg"
+    },
+    "ALB": {
+      "name": "Albania",
+      "population": 2871954,
+      "flag": "flags/3f241fb4f539.svg"
+    },
+    "AND": {
+      "name": "Andorra",
+      "population": 77380,
+      "flag": "flags/643c49d312ca.svg"
+    },
+    "ARE": {
+      "name": "United Arab Emirates",
+      "population": 9448524,
+      "flag": "flags/2eb3d53df8f3.svg"
+    },
+    "ARG": {
+      "name": "Argentina",
+      "population": 45191965,
+      "flag": "flags/dafb5bc6543c.svg"
+    },
+    "ARM": {
+      "name": "Armenia",
+      "population": 2890892,
+      "flag": "flags/1eb2190d967e.svg"
+    },
+    "ATG": {
+      "name": "Antigua and Barbuda",
+      "population": 91846,
+      "flag": "flags/93e3952fcf5e.svg"
+    },
+    "AUS": {
+      "name": "Australia",
+      "population": 25743791,
+      "flag": "flags/821360d5d8e3.svg"
+    },
+    "AUT": {
+      "name": "Austria",
+      "population": 8921405,
+      "flag": "flags/82b0a6991dc9.svg"
+    },
+    "AZE": {
+      "name": "Azerbaijan",
+      "population": 10181730,
+      "flag": "flags/f16a9688b220.svg"
+    },
+    "BDI": {
+      "name": "Burundi",
+      "population": 12617036,
+      "flag": "flags/6beb4b95b917.svg"
+    },
+    "BEL": {
+      "name": "Belgium",
+      "population": 11540107,
+      "flag": "flags/605b4f837121.svg"
+    },
+    "BEN": {
+      "name": "Benin",
+      "population": 13070169,
+      "flag": "flags/03e7fd78282d.svg"
+    },
+    "BFA": {
+      "name": "Burkina Faso",
+      "population": 21478690,
+      "flag": "flags/ab95314190d4.svg"
+    },
+    "BGD": {
+      "name": "Bangladesh",
+      "population": 166298024,
+      "flag": "flags/6207db9836fc.svg"
+    },
+    "BGR": {
+      "name": "Bulgaria",
+      "population": 6933652,
+      "flag": "flags/9c0231980755.svg"
+    },
+    "BHR": {
+      "name": "Bahrain",
+      "population": 1483077,
+      "flag": "flags/bfa65642e5dc.svg"
+    },
+    "BHS": {
+      "name": "Bahamas",
+      "population": 395863,
+      "flag": "flags/6d4af8fbc025.svg"
+    },
+    "BIH": {
+      "name": "Bosnia and Herzegovina",
+      "population": 3299349,
+      "flag": "flags/2b379399e315.svg"
+    },
+    "BLR": {
+      "name": "Belarus",
+      "population": 9350944,
+      "flag": "flags/d4bf35a69507.svg"
+    },
+    "BLZ": {
+      "name": "Belize",
+      "population": 390812,
+      "flag": "flags/52374851127c.svg"
+    },
+    "BOL": {
+      "name": "Bolivia",
+      "population": 11816299,
+      "flag": "flags/714854e37084.svg"
+    },
+    "BRA": {
+      "name": "Brazil",
+      "population": 208660842,
+      "flag": "flags/041479c6a955.svg"
+    },
+    "BRB": {
+      "name": "Barbados",
+      "population": 281698,
+      "flag": "flags/85ba0b3ff5f7.svg"
+    },
+    "BRN": {
+      "name": "Brunei",
+      "population": 447404,
+      "flag": "flags/11c704ce4271.svg"
+    },
+    "BTN": {
+      "name": "Bhutan",
+      "population": 770006,
+      "flag": "flags/bfbf299f9ee0.svg"
+    },
+    "BWA": {
+      "name": "Botswana",
+      "population": 2365894,
+      "flag": "flags/c0972de37f55.svg"
+    },
+    "CAF": {
+      "name": "Central African Republic",
+      "population": 5026628,
+      "flag": "flags/b42b5c220c98.svg"
+    },
+    "CAN": {
+      "name": "Canada",
+      "population": 38171902,
+      "flag": "flags/afe6921891d5.svg"
+    },
+    "CHE": {
+      "name": "Switzerland",
+      "population": 8640582,
+      "flag": "flags/900a0befb655.svg"
+    },
+    "CHL": {
+      "name": "Chile",
+      "population": 19370624,
+      "flag": "flags/ca4d50dcf369.svg"
+    },
+    "CHN": {
+      "name": "China",
+      "population": 1426106093,
+      "flag": "flags/5fce7409cd29.svg"
+    },
+    "CIV": {
+      "name": "Ivory Coast",
+      "population": 28915449,
+      "flag": "flags/e3e3476ffa9c.svg"
+    },
+    "CMR": {
+      "name": "Cameroon",
+      "population": 26210558,
+      "flag": "flags/858909de3843.svg"
+    },
+    "COD": {
+      "name": "DR Congo",
+      "population": 95989998,
+      "flag": "flags/c862865e11e9.svg"
+    },
+    "COG": {
+      "name": "Republic of the Congo",
+      "population": 5752791,
+      "flag": "flags/79b0117de76b.svg"
+    },
+    "COL": {
+      "name": "Colombia",
+      "population": 50629997,
+      "flag": "flags/85fd47e9d0c9.svg"
+    },
+    "COM": {
+      "name": "Comoros",
+      "population": 802163,
+      "flag": "flags/0ffec041c6be.svg"
+    },
+    "CPV": {
+      "name": "Cape Verde",
+      "population": 514679,
+      "flag": "flags/1fec125ca20b.svg"
+    },
+    "CRI": {
+      "name": "Costa Rica",
+      "population": 5034320,
+      "flag": "flags/fe4927d79e73.svg"
+    },
+    "CUB": {
+      "name": "Cuba",
+      "population": 11176354,
+      "flag": "flags/40bf19be4756.svg"
+    },
+    "CYP": {
+      "name": "Cyprus",
+      "population": 1302247,
+      "flag": "flags/6b7eb910db8e.svg"
+    },
+    "CZE": {
+      "name": "Czechia",
+      "population": 10550129,
+      "flag": "flags/b68e2109de7e.svg"
+    },
+    "DEU": {
+      "name": "Germany",
+      "population": 83628708,
+      "flag": "flags/44a4580e94ae.svg"
+    },
+    "DJI": {
+      "name": "Djibouti",
+      "population": 1105188,
+      "flag": "flags/3c59dd181f57.svg"
+    },
+    "DMA": {
+      "name": "Dominica",
+      "population": 67573,
+      "flag": "flags/2b4ef1688f9b.svg"
+    },
+    "DNK": {
+      "name": "Denmark",
+      "population": 5831530,
+      "flag": "flags/843d4f761fc3.svg"
+    },
+    "DOM": {
+      "name": "Dominican Republic",
+      "population": 11008300,
+      "flag": "flags/abf70de3568a.svg"
+    },
+    "DZA": {
+      "name": "Algeria",
+      "population": 44042091,
+      "flag": "flags/35fe9924da28.svg"
+    },
+    "ECU": {
+      "name": "Ecuador",
+      "population": 17546065,
+      "flag": "flags/b6579b12e0f4.svg"
+    },
+    "EGY": {
+      "name": "Egypt",
+      "population": 109315124,
+      "flag": "flags/031b7bebb493.svg"
+    },
+    "ERI": {
+      "name": "Eritrea",
+      "population": 3291271,
+      "flag": "flags/71b773bfa5b3.svg"
+    },
+    "ESP": {
+      "name": "Spain",
+      "population": 47679489,
+      "flag": "flags/af0b860424a9.svg"
+    },
+    "EST": {
+      "name": "Estonia",
+      "population": 1329669,
+      "flag": "flags/2ec2c11b0dc6.svg"
+    },
+    "ETH": {
+      "name": "Ethiopia",
+      "population": 118917671,
+      "flag": "flags/f1feaa7f773d.svg"
+    },
+    "FIN": {
+      "name": "Finland",
+      "population": 5529612,
+      "flag": "flags/644a2d69b1a9.svg"
+    },
+    "FJI": {
+      "name": "Fiji",
+      "population": 914963,
+      "flag": "flags/e2c0c872c02b.svg"
+    },
+    "FRA": {
+      "name": "France",
+      "population": 65905277,
+      "flag": "flags/241dac7da9d2.svg"
+    },
+    "FSM": {
+      "name": "Micronesia",
+      "population": 110916,
+      "flag": "flags/1b77fbb8bdd4.svg"
+    },
+    "GAB": {
+      "name": "Gabon",
+      "population": 2322539,
+      "flag": "flags/43e2be0bceff.svg"
+    },
+    "GBR": {
+      "name": "United Kingdom",
+      "population": 67351861,
+      "flag": "flags/b93bb15033d6.svg"
+    },
+    "GEO": {
+      "name": "Georgia",
+      "population": 3795678,
+      "flag": "flags/0be14c9858af.svg"
+    },
+    "GHA": {
+      "name": "Ghana",
+      "population": 31887809,
+      "flag": "flags/777bffbb8430.svg"
+    },
+    "GIN": {
+      "name": "Guinea",
+      "population": 13371183,
+      "flag": "flags/4932e18d832d.svg"
+    },
+    "GMB": {
+      "name": "Gambia",
+      "population": 2515733,
+      "flag": "flags/1f95fb77a8b0.svg"
+    },
+    "GNB": {
+      "name": "Guinea-Bissau",
+      "population": 2013255,
+      "flag": "flags/198766a42c30.svg"
+    },
+    "GNQ": {
+      "name": "Equatorial Guinea",
+      "population": 1716468,
+      "flag": "flags/88d8921155c8.svg"
+    },
+    "GRC": {
+      "name": "Greece",
+      "population": 10699369,
+      "flag": "flags/d65b82614f0c.svg"
+    },
+    "GRD": {
+      "name": "Grenada",
+      "population": 116341,
+      "flag": "flags/a2068c160ddd.svg"
+    },
+    "GTM": {
+      "name": "Guatemala",
+      "population": 17357325,
+      "flag": "flags/46f3b0c5a8db.svg"
+    },
+    "GUY": {
+      "name": "Guyana",
+      "population": 807481,
+      "flag": "flags/680182ee72c0.svg"
+    },
+    "HND": {
+      "name": "Honduras",
+      "population": 10119640,
+      "flag": "flags/9b16a4626ae4.svg"
+    },
+    "HRV": {
+      "name": "Croatia",
+      "population": 3953958,
+      "flag": "flags/220af373c570.svg"
+    },
+    "HTI": {
+      "name": "Haiti",
+      "population": 11243848,
+      "flag": "flags/3512c10d4582.svg"
+    },
+    "HUN": {
+      "name": "Hungary",
+      "population": 9749457,
+      "flag": "flags/2e52f26ef457.svg"
+    },
+    "IDN": {
+      "name": "Indonesia",
+      "population": 274814866,
+      "flag": "flags/2ab57d2d418b.svg"
+    },
+    "IND": {
+      "name": "India",
+      "population": 1402617695,
+      "flag": "flags/95d723970748.svg"
+    },
+    "IRL": {
+      "name": "Ireland",
+      "population": 4982606,
+      "flag": "flags/96c46e68d858.svg"
+    },
+    "IRN": {
+      "name": "Iran",
+      "population": 87723443,
+      "flag": "flags/c1d6eb64f706.svg"
+    },
+    "IRQ": {
+      "name": "Iraq",
+      "population": 42116605,
+      "flag": "flags/2a3ac265b9ef.svg"
+    },
+    "ISL": {
+      "name": "Iceland",
+      "population": 366614,
+      "flag": "flags/225f2c249cb0.svg"
+    },
+    "ISR": {
+      "name": "Israel",
+      "population": 8800376,
+      "flag": "flags/a5732410968d.svg"
+    },
+    "ITA": {
+      "name": "Italy",
+      "population": 59912769,
+      "flag": "flags/c939e50605c5.svg"
+    },
+    "JAM": {
+      "name": "Jamaica",
+      "population": 2830739,
+      "flag": "flags/ebad0857b427.svg"
+    },
+    "JOR": {
+      "name": "Jordan",
+      "population": 10865228,
+      "flag": "flags/7a044c4d0f99.svg"
+    },
+    "JPN": {
+      "name": "Japan",
+      "population": 126304543,
+      "flag": "flags/35e785339e19.svg"
+    },
+    "KAZ": {
+      "name": "Kazakhstan",
+      "population": 19482117,
+      "flag": "flags/bcf331e5a927.svg"
+    },
+    "KEN": {
+      "name": "Kenya",
+      "population": 52217334,
+      "flag": "flags/4e750d2b4aba.svg"
+    },
+    "KGZ": {
+      "name": "Kyrgyzstan",
+      "population": 6664140,
+      "flag": "flags/825628a3c25f.svg"
+    },
+    "KHM": {
+      "name": "Cambodia",
+      "population": 16725474,
+      "flag": "flags/d3e7df02fdb4.svg"
+    },
+    "KIR": {
+      "name": "Kiribati",
+      "population": 126099,
+      "flag": "flags/ddefae7f5a49.svg"
+    },
+    "KNA": {
+      "name": "Saint Kitts and Nevis",
+      "population": 46870,
+      "flag": "flags/c1b62da9d8c2.svg"
+    },
+    "KOR": {
+      "name": "South Korea",
+      "population": 51858482,
+      "flag": "flags/d8ec2a77a317.svg"
+    },
+    "KSV": {
+      "name": "Kosovo",
+      "population": 1751417,
+      "flag": "flags/9c6ee498a2f9.svg"
+    },
+    "KWT": {
+      "name": "Kuwait",
+      "population": 4400144,
+      "flag": "flags/b550075b6f53.svg"
+    },
+    "LAO": {
+      "name": "Laos",
+      "population": 7346533,
+      "flag": "flags/4d8b2ffd9f05.svg"
+    },
+    "LBN": {
+      "name": "Lebanon",
+      "population": 5702398,
+      "flag": "flags/ad184d36e718.svg"
+    },
+    "LBR": {
+      "name": "Liberia",
+      "population": 5149463,
+      "flag": "flags/278a8dc3053e.svg"
+    },
+    "LBY": {
+      "name": "Libya",
+      "population": 7045399,
+      "flag": "flags/f2a61cb08640.svg"
+    },
+    "LCA": {
+      "name": "Saint Lucia",
+      "population": 178250,
+      "flag": "flags/79d6eec40542.svg"
+    },
+    "LIE": {
+      "name": "Liechtenstein",
+      "population": 38767,
+      "flag": "flags/b103062879cf.svg"
+    },
+    "LKA": {
+      "name": "Sri Lanka",
+      "population": 22561807,
+      "flag": "flags/eea9217df822.svg"
+    },
+    "LSO": {
+      "name": "Lesotho",
+      "population": 2235727,
+      "flag": "flags/5a7712cdaafa.svg"
+    },
+    "LTU": {
+      "name": "Lithuania",
+      "population": 2795765,
+      "flag": "flags/9743f780184a.svg"
+    },
+    "LUX": {
+      "name": "Luxembourg",
+      "population": 630597,
+      "flag": "flags/e824bd8bc479.svg"
+    },
+    "LVA": {
+      "name": "Latvia",
+      "population": 1901123,
+      "flag": "flags/cf4a4e429118.svg"
+    },
+    "MAR": {
+      "name": "Morocco",
+      "population": 36584208,
+      "flag": "flags/576f97976dfd.svg"
+    },
+    "MCO": {
+      "name": "Monaco",
+      "population": 38050,
+      "flag": "flags/28d1941e74f7.svg"
+    },
+    "MDA": {
+      "name": "Moldova",
+      "population": 3069131,
+      "flag": "flags/267604cb3052.svg"
+    },
+    "MDG": {
+      "name": "Madagascar",
+      "population": 28953556,
+      "flag": "flags/a302a82027fb.svg"
+    },
+    "MDV": {
+      "name": "Maldives",
+      "population": 502118,
+      "flag": "flags/45f64c4eecbd.svg"
+    },
+    "MEX": {
+      "name": "Mexico",
+      "population": 126799054,
+      "flag": "flags/bcfebaa9d948.svg"
+    },
+    "MHL": {
+      "name": "Marshall Islands",
+      "population": 42706,
+      "flag": "flags/36253e5f47ca.svg"
+    },
+    "MKD": {
+      "name": "North Macedonia",
+      "population": 1872015,
+      "flag": "flags/f9a526edefb4.svg"
+    },
+    "MLI": {
+      "name": "Mali",
+      "population": 21713836,
+      "flag": "flags/ae9516c41b4b.svg"
+    },
+    "MLT": {
+      "name": "Malta",
+      "population": 518207,
+      "flag": "flags/a5c2eee915ed.svg"
+    },
+    "MMR": {
+      "name": "Myanmar",
+      "population": 53016522,
+      "flag": "flags/b96625d297f1.svg"
+    },
+    "MNE": {
+      "name": "Montenegro",
+      "population": 607935,
+      "flag": "flags/53761b966181.svg"
+    },
+    "MNG": {
+      "name": "Mongolia",
+      "population": 3290785,
+      "flag": "flags/b7ccaa99a79f.svg"
+    },
+    "MOZ": {
+      "name": "Mozambique",
+      "population": 30783688,
+      "flag": "flags/391e69a4674d.svg"
+    },
+    "MRT": {
+      "name": "Mauritania",
+      "population": 4600131,
+      "flag": "flags/fd7158368611.svg"
+    },
+    "MUS": {
+      "name": "Mauritius",
+      "population": 1283223,
+      "flag": "flags/37ba98746c41.svg"
+    },
+    "MWI": {
+      "name": "Malawi",
+      "population": 19533888,
+      "flag": "flags/2d982e9605bf.svg"
+    },
+    "MYS": {
+      "name": "Malaysia",
+      "population": 33889558,
+      "flag": "flags/53b0aa224ba6.svg"
+    },
+    "NAM": {
+      "name": "Namibia",
+      "population": 2728762,
+      "flag": "flags/33c2a98ecf5a.svg"
+    },
+    "NER": {
+      "name": "Niger",
+      "population": 23717613,
+      "flag": "flags/841f8f45796b.svg"
+    },
+    "NGA": {
+      "name": "Nigeria",
+      "population": 213996181,
+      "flag": "flags/29a8a7fff1ca.svg"
+    },
+    "NIC": {
+      "name": "Nicaragua",
+      "population": 6565267,
+      "flag": "flags/fdb152e6dcb6.svg"
+    },
+    "NLD": {
+      "name": "Netherlands",
+      "population": 17636731,
+      "flag": "flags/9c2a624a9ca5.svg"
+    },
+    "NOR": {
+      "name": "Norway",
+      "population": 5379274,
+      "flag": "flags/3a8ef8edcc8d.svg"
+    },
+    "NPL": {
+      "name": "Nepal",
+      "population": 28966574,
+      "flag": "flags/98b33ea847a3.svg"
+    },
+    "NRU": {
+      "name": "Nauru",
+      "population": 11643,
+      "flag": "flags/473c54044f8e.svg"
+    },
+    "NZL": {
+      "name": "New Zealand",
+      "population": 5069895,
+      "flag": "flags/e4b1bc62d828.svg"
+    },
+    "OMN": {
+      "name": "Oman",
+      "population": 4522497,
+      "flag": "flags/5081a7ff1289.svg"
+    },
+    "PAK": {
+      "name": "Pakistan",
+      "population": 235001746,
+      "flag": "flags/d6ace20003ef.svg"
+    },
+    "PAN": {
+      "name": "Panama",
+      "population": 4293261,
+      "flag": "flags/464fc8f974b5.svg"
+    },
+    "PER": {
+      "name": "Peru",
+      "population": 32838579,
+      "flag": "flags/4358cec74782.svg"
+    },
+    "PHL": {
+      "name": "Philippines",
+      "population": 112081264,
+      "flag": "flags/b0010e0b5f59.svg"
+    },
+    "PLW": {
+      "name": "Palau",
+      "population": 17792,
+      "flag": "flags/d6d41e2af2a4.svg"
+    },
+    "PNG": {
+      "name": "Papua New Guinea",
+      "population": 9815746,
+      "flag": "flags/6ee1b87f3ea1.svg"
+    },
+    "POL": {
+      "name": "Poland",
+      "population": 38171012,
+      "flag": "flags/c6a5131abfd6.svg"
+    },
+    "PRK": {
+      "name": "North Korea",
+      "population": 26136312,
+      "flag": "flags/0facdb3b7f40.svg"
+    },
+    "PRT": {
+      "name": "Portugal",
+      "population": 10370519,
+      "flag": "flags/211074edc5a1.svg"
+    },
+    "PRY": {
+      "name": "Paraguay",
+      "population": 6603739,
+      "flag": "flags/f564b33791a5.svg"
+    },
+    "PSE": {
+      "name": "Palestine",
+      "population": 5069692,
+      "flag": "flags/df299146faff.svg"
+    },
+    "QAT": {
+      "name": "Qatar",
+      "population": 2803375,
+      "flag": "flags/92a082037fa2.svg"
+    },
+    "ROU": {
+      "name": "Romania",
+      "population": 19392469,
+      "flag": "flags/57e1c4d27fee.svg"
+    },
+    "RUS": {
+      "name": "Russia",
+      "population": 146371299,
+      "flag": "flags/eb1dbd977fdb.svg"
+    },
+    "RWA": {
+      "name": "Rwanda",
+      "population": 13065837,
+      "flag": "flags/4b2b50d1a73c.svg"
+    },
+    "SAU": {
+      "name": "Saudi Arabia",
+      "population": 30991207,
+      "flag": "flags/b0b36326e3e5.svg"
+    },
+    "SDN": {
+      "name": "Sudan",
+      "population": 46789231,
+      "flag": "flags/1f7504f8d4b3.svg"
+    },
+    "SEN": {
+      "name": "Senegal",
+      "population": 16789219,
+      "flag": "flags/c9fb30d11cf7.svg"
+    },
+    "SGP": {
+      "name": "Singapore",
+      "population": 5620150,
+      "flag": "flags/261a4507c08c.svg"
+    },
+    "SLB": {
+      "name": "Solomon Islands",
+      "population": 744498,
+      "flag": "flags/c893758e4935.svg"
+    },
+    "SLE": {
+      "name": "Sierra Leone",
+      "population": 7912558,
+      "flag": "flags/21d7e0663d2b.svg"
+    },
+    "SLV": {
+      "name": "El Salvador",
+      "population": 6234673,
+      "flag": "flags/20bf4c3b91d2.svg"
+    },
+    "SMR": {
+      "name": "San Marino",
+      "population": 34769,
+      "flag": "flags/050539f131fb.svg"
+    },
+    "SOM": {
+      "name": "Somalia",
+      "population": 16651191,
+      "flag": "flags/dcae884cb3f4.svg"
+    },
+    "SRB": {
+      "name": "Serbia",
+      "population": 6907812,
+      "flag": "flags/e0a8bff6ee54.svg"
+    },
+    "SSD": {
+      "name": "South Sudan",
+      "population": 10698467,
+      "flag": "flags/40337cecf575.svg"
+    },
+    "STP": {
+      "name": "São Tomé and Príncipe",
+      "population": 217435,
+      "flag": "flags/4bf0fca47d12.svg"
+    },
+    "SUR": {
+      "name": "Suriname",
+      "population": 612317,
+      "flag": "flags/1dc665586500.svg"
+    },
+    "SVK": {
+      "name": "Slovakia",
+      "population": 5455024,
+      "flag": "flags/de60b8f1ba41.svg"
+    },
+    "SVN": {
+      "name": "Slovenia",
+      "population": 2102419,
+      "flag": "flags/aa4fda18694f.svg"
+    },
+    "SWE": {
+      "name": "Sweden",
+      "population": 10353686,
+      "flag": "flags/350fa9d5023d.svg"
+    },
+    "SWZ": {
+      "name": "Eswatini",
+      "population": 1192729,
+      "flag": "flags/ff1aba207b35.svg"
+    },
+    "SYC": {
+      "name": "Seychelles",
+      "population": 120291,
+      "flag": "flags/b55c102d24e3.svg"
+    },
+    "SYR": {
+      "name": "Syria",
+      "population": 21049429,
+      "flag": "flags/331d12374444.svg"
+    },
+    "TCD": {
+      "name": "Chad",
+      "population": 17224679,
+      "flag": "flags/46d9a786225c.svg"
+    },
+    "TGO": {
+      "name": "Togo",
+      "population": 8669720,
+      "flag": "flags/2a3334bb8ccd.svg"
+    },
+    "THA": {
+      "name": "Thailand",
+      "population": 71641484,
+      "flag": "flags/f137bb494e00.svg"
+    },
+    "TJK": {
+      "name": "Tajikistan",
+      "population": 9749310,
+      "flag": "flags/ada0a2fe78b9.svg"
+    },
+    "TKM": {
+      "name": "Turkmenistan",
+      "population": 6949912,
+      "flag": "flags/f0bf471d0f30.svg"
+    },
+    "TLS": {
+      "name": "Timor-Leste",
+      "population": 1326053,
+      "flag": "flags/086a0f322643.svg"
+    },
+    "TON": {
+      "name": "Tonga",
+      "population": 105704,
+      "flag": "flags/2a85421fae36.svg"
+    },
+    "TTO": {
+      "name": "Trinidad and Tobago",
+      "population": 1481024,
+      "flag": "flags/71f6d39d7ea2.svg"
+    },
+    "TUN": {
+      "name": "Tunisia",
+      "population": 11974057,
+      "flag": "flags/0e8dd5d1b2a8.svg"
+    },
+    "TUR": {
+      "name": "Turkey",
+      "population": 86091692,
+      "flag": "flags/5a47e932cdb3.svg"
+    },
+    "TUV": {
+      "name": "Tuvalu",
+      "population": 10399,
+      "flag": "flags/837c091d5749.svg"
+    },
+    "TWN": {
+      "name": "Taiwan",
+      "population": 23663459,
+      "flag": "flags/11a8acaecfcc.svg"
+    },
+    "TZA": {
+      "name": "Tanzania",
+      "population": 60972798,
+      "flag": "flags/88760e4ce561.svg"
+    },
+    "UGA": {
+      "name": "Uganda",
+      "population": 44457152,
+      "flag": "flags/3b2508f07d95.svg"
+    },
+    "UKR": {
+      "name": "Ukraine",
+      "population": 44680014,
+      "flag": "flags/77e3eb29bbc7.svg"
+    },
+    "URY": {
+      "name": "Uruguay",
+      "population": 3398968,
+      "flag": "flags/24d6bf21214b.svg"
+    },
+    "USA": {
+      "name": "United States",
+      "population": 339436159,
+      "flag": "flags/1daaa17db7ca.svg"
+    },
+    "UZB": {
+      "name": "Uzbekistan",
+      "population": 33586372,
+      "flag": "flags/705caaf44438.svg"
+    },
+    "VAT": {
+      "name": "Vatican City",
+      "population": 528,
+      "flag": "flags/06174a53b59e.svg"
+    },
+    "VCT": {
+      "name": "Saint Vincent and the Grenadines",
+      "population": 103526,
+      "flag": "flags/91dd575f767f.svg"
+    },
+    "VEN": {
+      "name": "Venezuela",
+      "population": 28444077,
+      "flag": "flags/facdf9d39929.svg"
+    },
+    "VNM": {
+      "name": "Vietnam",
+      "population": 98079191,
+      "flag": "flags/175120e06bb9.svg"
+    },
+    "VUT": {
+      "name": "Vanuatu",
+      "population": 298858,
+      "flag": "flags/dda80df85742.svg"
+    },
+    "WSM": {
+      "name": "Samoa",
+      "population": 211944,
+      "flag": "flags/3b7f004e35c7.svg"
+    },
+    "YEM": {
+      "name": "Yemen",
+      "population": 36134863,
+      "flag": "flags/a92f39891820.svg"
+    },
+    "ZAF": {
+      "name": "South Africa",
+      "population": 60562381,
+      "flag": "flags/90a3147fd9e2.svg"
+    },
+    "ZMB": {
+      "name": "Zambia",
+      "population": 19059395,
+      "flag": "flags/5a49c51dc87e.svg"
+    },
+    "ZWE": {
+      "name": "Zimbabwe",
+      "population": 15526888,
+      "flag": "flags/81548edd2e93.svg"
+    }
+  }
+}

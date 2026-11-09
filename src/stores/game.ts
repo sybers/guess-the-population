@@ -1,7 +1,7 @@
-import type { PlayableCountry } from '~/types';
+import type { PlayableCountry, WorldMap, YearData } from '~/types';
 import { acceptHMRUpdate, defineStore } from 'pinia';
-import { computed, reactive, ref } from 'vue';
-import { getMap, getYear, LATEST_YEAR } from '~/assets/years';
+import { computed, reactive, ref, shallowRef } from 'vue';
+import { LATEST_YEAR, loadYearWithMap, prefetchAround } from '~/assets/years';
 import { getScore } from '~/lib/score';
 
 export type GameState = 'not_started' | 'playing' | 'finished';
@@ -19,9 +19,7 @@ const DEFAULT_GAME_SETTINGS: GameSettings = {
   rounds: 5,
 };
 
-function getPlayableCountries(year: number): Record<string, PlayableCountry> {
-  const data = getYear(year);
-  const map = getMap(data.map);
+function joinCountries(data: YearData, map: WorldMap): Record<string, PlayableCountry> {
   return Object.fromEntries(Object.entries(data.countries).map(([code, country]) => [code, { ...map[code], ...country }]));
 }
 
@@ -41,7 +39,20 @@ export const useGameStore = defineStore('game', () => {
   const state = ref<GameState>('not_started');
 
   const year = ref(LATEST_YEAR);
-  const countries = computed(() => getPlayableCountries(year.value));
+  const loaded = shallowRef<{ data: YearData; map: WorldMap } | null>(null);
+  const isLoading = computed(() => loaded.value?.data.year !== year.value);
+  const worldMap = computed(() => loaded.value?.map ?? null);
+  const countries = computed(() => (loaded.value ? joinCountries(loaded.value.data, loaded.value.map) : {}));
+
+  /** The wheel can move on before a year arrives; only the last year asked for is applied. */
+  async function selectYear(next: number) {
+    year.value = next;
+    const result = await loadYearWithMap(next);
+    if (year.value !== next)
+      return;
+    loaded.value = result;
+    prefetchAround(next);
+  }
 
   const currentCountryCode = ref<string | null>(null);
   const currentCountry = computed(() => countries.value[currentCountryCode.value ?? '']);
@@ -82,6 +93,8 @@ export const useGameStore = defineStore('game', () => {
   }
 
   function start({ settings: configSettings }: { settings: GameSettings }) {
+    if (isLoading.value)
+      throw new Error(`cannot start before ${year.value} has loaded`);
     history.value = [];
     revealedGuess.value = null;
     spotlightCode.value = null;
@@ -108,6 +121,10 @@ export const useGameStore = defineStore('game', () => {
   return {
     state,
     year,
+    loaded,
+    isLoading,
+    worldMap,
+    selectYear,
     countries,
     numberOfRounds: computed(() => settings.rounds),
     history,
