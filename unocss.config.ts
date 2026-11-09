@@ -39,6 +39,7 @@ export default defineConfig({
       'success': 'var(--color-success)',
       'danger': 'var(--color-danger)',
       'bg': 'var(--color-bg)',
+      'surface': 'var(--color-surface)',
       'bg-muted': 'var(--color-bg-muted)',
       'shadow': 'var(--color-shadow)',
       'on-primary': 'var(--color-on-primary)',

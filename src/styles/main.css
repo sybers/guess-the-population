@@ -3,6 +3,7 @@
   --color-success: #4bdf48;
   --color-danger: #ff7a7a;
   --color-bg: #220d47;
+  --color-surface: #341a6b;
   --color-bg-muted: #48228f;
   --color-shadow: #2a1550;
   --color-on-primary: #220d47;
@@ -32,7 +33,7 @@ html {
  * would also clip the drop-shadow.
  */
 .g-block {
-  --block-fill: var(--color-bg);
+  --block-fill: var(--color-surface);
   --block-cut: var(--cut);
   --block-shadow: 6px;
   background: linear-gradient(225deg, transparent calc(var(--block-cut) * 0.7071), var(--block-fill) 0);

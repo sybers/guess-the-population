@@ -25,8 +25,11 @@ const startGame = () => game.start({ settings: { rounds: rounds.value } });
 
     <div class="mt-8 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
       <GSegmentedControl v-model="rounds" label="Rounds" :options="roundOptions" />
-      <p v-if="bestScore !== null" class="text-caption text-text-body">
-        Best <span class="text-copy text-primary g-display">{{ scoreFormatter.format(bestScore) }}</span>
+      <p class="text-caption text-text-body">
+        Best
+        <span class="inline-block min-w-[6.5ch] text-left text-copy g-display" :class="{ 'text-primary': bestScore !== null }">
+          {{ bestScore !== null ? scoreFormatter.format(bestScore) : 'None' }}
+        </span>
       </p>
     </div>
 
