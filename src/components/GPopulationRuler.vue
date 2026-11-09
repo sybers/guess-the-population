@@ -657,11 +657,17 @@ onBeforeUnmount(() => {
           <slot name="reveal" />
         </div>
         <div v-else key="value" aria-hidden="true">
-          <p
-            class="text-display-xl text-text-heading g-display transition-opacity duration-200"
-            :class="isTouched ? 'opacity-100' : 'opacity-35'"
-          >
-            {{ formattedValue }}
+          <p class="text-display-xl text-text-heading g-display">
+            <Transition
+              mode="out-in"
+              enter-active-class="transition duration-200 ease-out"
+              enter-from-class="opacity-0 scale-90"
+              leave-active-class="unknown-leave transition duration-150 ease-in"
+              leave-to-class="unknown-leave-to"
+            >
+              <span v-if="isTouched" key="value" class="inline-block">{{ formattedValue }}</span>
+              <span v-else key="unknown" class="unknown inline-block">?</span>
+            </Transition>
           </p>
           <p class="mt-2 text-caption text-text-body">
             <template v-if="isTouched">
@@ -707,6 +713,44 @@ onBeforeUnmount(() => {
 .ruler {
   touch-action: pan-y;
   -webkit-tap-highlight-color: transparent;
+}
+
+.unknown {
+  color: var(--color-primary);
+  text-shadow: 4px 4px 0 var(--color-shadow);
+  transform: rotate(-8deg);
+  animation: unknown-wobble 2.4s ease-in-out infinite;
+}
+
+@keyframes unknown-wobble {
+  0%,
+  70%,
+  100% {
+    transform: rotate(-8deg);
+  }
+
+  80% {
+    transform: rotate(6deg);
+  }
+
+  90% {
+    transform: rotate(-12deg);
+  }
+}
+
+.unknown-leave {
+  animation: none;
+}
+
+.unknown-leave-to {
+  opacity: 0;
+  transform: scale(0.5) rotate(20deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .unknown {
+    animation: none;
+  }
 }
 
 .ruler-canvas {
