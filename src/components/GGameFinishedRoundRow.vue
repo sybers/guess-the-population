@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import type { Country } from '~/types';
+import type { PlayableCountry } from '~/types';
 import { computed, ref, watch } from 'vue';
 import { ACCURACY_TONE_COLOR_VAR, accuracyTone } from '~/lib/accuracy';
 import { formatCompactNumber } from '~/lib/compact-numbers';
 import { getAccuracyRatio, getScore } from '~/lib/score';
 
 const props = defineProps<{
-  country: Country;
+  country: PlayableCountry;
   guess: number;
   active: boolean;
 }>();
@@ -36,7 +36,7 @@ watch(() => props.active, (active) => {
     :aria-pressed="active"
     @click="$emit('select')"
   >
-    <img :src="`/${country.flag.svg}`" alt="" class="h-5 w-7 object-cover" loading="lazy">
+    <img :src="`/${country.flag}`" alt="" class="h-5 w-7 object-cover" loading="lazy">
     <span class="min-w-0">
       <span class="block truncate text-copy text-text-heading font-bold">{{ country.name }}</span>
       <span class="block text-caption text-text-body tabular-nums">

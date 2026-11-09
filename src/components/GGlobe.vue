@@ -100,7 +100,7 @@ watch(revealedGuess, (guess) => {
 watch([currentCountry, () => props.flagAnchor], () => {
   const anchor = props.flagAnchor;
   const country = currentCountry.value;
-  globe?.setFlag(anchor && country ? { src: `/${country.flag.svg}`, anchor } : null);
+  globe?.setFlag(anchor && country ? { src: `/${country.flag}`, anchor } : null);
 }, { immediate: true });
 </script>
 

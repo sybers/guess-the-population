@@ -47,7 +47,7 @@ onKeyStroke('Enter', (event) => {
   <div class="flex flex-1 flex-col">
     <img
       v-if="!hasSceneFlag"
-      :src="`/${game.currentCountry.flag.svg}`"
+      :src="`/${game.currentCountry.flag}`"
       alt=""
       class="mb-4 h-16 w-auto self-start shadow-[4px_4px_0_var(--color-shadow)]"
     >

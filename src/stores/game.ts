@@ -1,7 +1,7 @@
-import type { Country } from '~/types';
+import type { PlayableCountry } from '~/types';
 import { acceptHMRUpdate, defineStore } from 'pinia';
 import { computed, reactive, ref } from 'vue';
-import countriesJSON from '~/assets/countries.json';
+import { getMap, getYear, LATEST_YEAR } from '~/assets/years';
 import { getScore } from '~/lib/score';
 
 export type GameState = 'not_started' | 'playing' | 'finished';
@@ -19,6 +19,12 @@ const DEFAULT_GAME_SETTINGS: GameSettings = {
   rounds: 5,
 };
 
+function getPlayableCountries(year: number): Record<string, PlayableCountry> {
+  const data = getYear(year);
+  const map = getMap(data.map);
+  return Object.fromEntries(Object.entries(data.countries).map(([code, country]) => [code, { ...map[code], ...country }]));
+}
+
 function getCountryCodesNeverGuessed({
   countryCodes,
   alreadyGuessedCountryCodes,
@@ -34,22 +40,23 @@ export const useGameStore = defineStore('game', () => {
 
   const state = ref<GameState>('not_started');
 
-  const countries: Record<string, Country> = countriesJSON;
+  const year = ref(LATEST_YEAR);
+  const countries = computed(() => getPlayableCountries(year.value));
 
   const currentCountryCode = ref<string | null>(null);
-  const currentCountry = computed(() => countries[currentCountryCode.value ?? '']);
+  const currentCountry = computed(() => countries.value[currentCountryCode.value ?? '']);
 
   const history = ref<PreviousRound[]>([]);
   const revealedGuess = ref<number | null>(null);
   const spotlightCode = ref<string | null>(null);
   const totalScore = computed(() => history.value.reduce((total, { countryCode, guess }) => {
-    return total + getScore({ guess, population: countries[countryCode].population });
+    return total + getScore({ guess, population: countries.value[countryCode].population });
   }, 0));
 
   function getRandomCountryCodeNeverGuessed() {
     const alreadyGuessedCountryCodes = history.value.map(round => round.countryCode);
     const countryCodesNeverGuessed = getCountryCodesNeverGuessed({
-      countryCodes: Object.keys(countries),
+      countryCodes: Object.keys(countries.value),
       alreadyGuessedCountryCodes,
     });
 
@@ -100,6 +107,7 @@ export const useGameStore = defineStore('game', () => {
 
   return {
     state,
+    year,
     countries,
     numberOfRounds: computed(() => settings.rounds),
     history,

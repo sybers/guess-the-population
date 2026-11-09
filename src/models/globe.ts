@@ -1,10 +1,9 @@
 import type { AccuracyTone } from '~/lib/accuracy';
-import type { CountryGeometry } from '~/lib/geo-extent';
 import type { Framing, Rect } from '~/lib/globe-framing';
-import type { Country } from '~/types';
+import type { MapFeature } from '~/types';
 import * as THREE from 'three';
 import ThreeGlobe from 'three-globe';
-import countriesJSON from '~/assets/countries.json';
+import { getMap, getYear, LATEST_YEAR } from '~/assets/years';
 import { computeFlagPlacement } from '~/lib/flag-placement';
 import { geometryContains, mainlandExtentDeg, pickDemoCountry, zoomForExtent } from '~/lib/geo-extent';
 import { computeFraming, shortestAngle } from '~/lib/globe-framing';
@@ -55,16 +54,16 @@ const RESTING_ORIENTATION = { x: THREE.MathUtils.degToRad(20), y: THREE.MathUtil
 
 export class WebGLUnavailableError extends Error {}
 
-type CountryCode = keyof typeof countriesJSON;
+const worldMap = getMap(getYear(LATEST_YEAR).map);
 
-function countryOf(code: string | null): Country | undefined {
-  return code ? countriesJSON[code as CountryCode] : undefined;
+function countryOf(code: string | null): MapFeature | undefined {
+  return code ? worldMap[code] : undefined;
 }
 
-const demoCandidates = Object.values(countriesJSON).map(country => ({
+const demoCandidates = Object.values(worldMap).map(country => ({
   code: country.code,
   coordinates: country.coordinates,
-  extentDeg: mainlandExtentDeg(country.geo.geometry as CountryGeometry),
+  extentDeg: mainlandExtentDeg(country.geometry),
 }));
 
 function easeOutCubic(t: number): number {
@@ -122,7 +121,7 @@ export function createGlobe() {
 
   const post = createPostProcessing({ renderer, scene, camera, bloom: !isCoarsePointer });
 
-  const countriesData = Object.entries(countriesJSON).map(([code, { geo }]) => ({ ...geo, properties: { code } }));
+  const countriesData = Object.values(worldMap).map(({ code, geometry }) => ({ type: 'Feature', geometry, properties: { code } }));
 
   const globe = new ThreeGlobe({ animateIn: false })
     .polygonsTransitionDuration(0)
@@ -495,7 +494,7 @@ export function createGlobe() {
       return;
 
     cancelPulse();
-    zoomTarget = zoomForExtent(mainlandExtentDeg(country.geo.geometry as CountryGeometry));
+    zoomTarget = zoomForExtent(mainlandExtentDeg(country.geometry));
     const color = TONE_COLORS[tone];
     recolor(code, color);
 
@@ -514,7 +513,7 @@ export function createGlobe() {
   function focusCountry(code: string | null) {
     const country = countryOf(code);
     targetCoordinates = country?.coordinates ?? null;
-    zoomTarget = country ? zoomForExtent(mainlandExtentDeg(country.geo.geometry as CountryGeometry)) : 1;
+    zoomTarget = country ? zoomForExtent(mainlandExtentDeg(country.geometry)) : 1;
   }
 
   const raycaster = new THREE.Raycaster();
@@ -533,7 +532,7 @@ export function createGlobe() {
     globe.worldToLocal(tapPoint);
     const { lat, lng } = globe.toGeoCoords(tapPoint);
     const code = [...highlights.keys()].find(candidate =>
-      geometryContains(countryOf(candidate)!.geo.geometry as CountryGeometry, { lon: lng, lat }));
+      geometryContains(countryOf(candidate)!.geometry, { lon: lng, lat }));
     if (code)
       onCountryTap(code);
   }

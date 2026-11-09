@@ -20,7 +20,6 @@
     "test": "vitest",
     "test:unit": "vitest",
     "typecheck": "vue-tsc --noEmit",
-    "prepare:countries": "node scripts/prepare-countries.js",
     "data:fetch": "node scripts/fetch-sources.ts",
     "data:build-year": "node scripts/build-year.ts"
   },
@@ -28,7 +27,6 @@
     "@unocss/reset": "^66.6.7",
     "@vueuse/core": "^14.2.1",
     "@vueuse/head": "^2.0.0",
-    "lodash": "^4.17.21",
     "pinia": "^3.0.4",
     "vue": "^3.5.32"
   },

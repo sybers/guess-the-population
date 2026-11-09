@@ -1,6 +1,9 @@
+import type { WorldMap } from '~/types';
 import { describe, expect, it } from 'vitest';
-import countries from '../../assets/countries.json';
-import { geometryContains, greatCircleDeg, mainlandExtentDeg, pickDemoCountry, zoomForExtent } from '../geo-extent';
+import worldMap from '../../assets/maps/ne-110m.json';
+import { geometryContains, greatCircleDeg, mainlandCentroid, mainlandExtentDeg, pickDemoCountry, zoomForExtent } from '../geo-extent';
+
+const countries = worldMap as WorldMap;
 
 function square(lon: number, lat: number, size: number) {
   return [[[lon, lat], [lon + size, lat], [lon + size, lat + size], [lon, lat + size], [lon, lat]]];
@@ -22,7 +25,15 @@ describe('mainlandExtentDeg', () => {
   });
 
   it('measures France by its mainland, not French Guiana', () => {
-    expect(mainlandExtentDeg(countries.FRA.geo.geometry as any)).toBeLessThan(15);
+    expect(mainlandExtentDeg(countries.FRA.geometry)).toBeLessThan(15);
+  });
+});
+
+describe('mainlandCentroid', () => {
+  it('aims at mainland France, not French Guiana', () => {
+    const { lat, lon } = mainlandCentroid(countries.FRA.geometry);
+    expect(lat).toBeCloseTo(46.5, 0);
+    expect(lon).toBeCloseTo(2.5, 0);
   });
 });
 
@@ -55,7 +66,7 @@ describe('geometryContains', () => {
   });
 
   it('finds Paris in France', () => {
-    expect(geometryContains(countries.FRA.geo.geometry as any, { lon: 2.35, lat: 48.85 })).toBe(true);
+    expect(geometryContains(countries.FRA.geometry, { lon: 2.35, lat: 48.85 })).toBe(true);
   });
 });
 
