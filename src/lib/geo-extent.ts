@@ -19,17 +19,49 @@ function unwrapLongitudes(longitudes: number[]): number[] {
   return max - min > 180 ? longitudes.map(lon => (lon < 0 ? lon + 360 : lon)) : longitudes;
 }
 
+function mainlandRing(geometry: CountryGeometry): Ring | undefined {
+  const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
+  const outerRings = polygons.map(polygon => polygon[0]).filter(ring => ring?.length);
+  if (outerRings.length === 0)
+    return undefined;
+  return outerRings.reduce((largest, ring) => (ringArea(ring) > ringArea(largest) ? ring : largest));
+}
+
+/** Area-weighted centre of a country's largest landmass, where the camera aims at it. */
+export function mainlandCentroid(geometry: CountryGeometry): { lat: number; lon: number } {
+  const mainland = mainlandRing(geometry);
+  if (!mainland)
+    throw new Error('geometry has no polygon');
+
+  const longitudes = unwrapLongitudes(mainland.map(([lon]) => lon));
+  let twiceArea = 0;
+  let lonSum = 0;
+  let latSum = 0;
+  for (let i = 0, j = mainland.length - 1; i < mainland.length; j = i++) {
+    const cross = longitudes[j] * mainland[i][1] - longitudes[i] * mainland[j][1];
+    twiceArea += cross;
+    lonSum += (longitudes[j] + longitudes[i]) * cross;
+    latSum += (mainland[j][1] + mainland[i][1]) * cross;
+  }
+  const lon = lonSum / (3 * twiceArea);
+  const lat = latSum / (3 * twiceArea);
+
+  return { lat: round2(lat), lon: round2(lon > 180 ? lon - 360 : lon) };
+}
+
+function round2(value: number): number {
+  return Math.round(value * 100) / 100;
+}
+
 /**
  * Angular size, in degrees, of a country's largest landmass: overseas territories
  * (French Guiana for France, Alaska for the USA) would otherwise inflate its extent.
  */
 export function mainlandExtentDeg(geometry: CountryGeometry): number {
-  const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
-  const outerRings = polygons.map(polygon => polygon[0]).filter(ring => ring?.length);
-  if (outerRings.length === 0)
+  const mainland = mainlandRing(geometry);
+  if (!mainland)
     return 0;
 
-  const mainland = outerRings.reduce((largest, ring) => (ringArea(ring) > ringArea(largest) ? ring : largest));
   const longitudes = unwrapLongitudes(mainland.map(([lon]) => lon));
   const latitudes = mainland.map(([, lat]) => lat);
 
