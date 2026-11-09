@@ -84,7 +84,7 @@ onBeforeUnmount(() => clearTimeout(feedbackTimer));
 </script>
 
 <template>
-  <div class="flex flex-col">
+  <div class="min-h-0 flex flex-1 flex-col">
     <header>
       <p class="text-caption text-text-body font-bold tracking-wider uppercase">
         Final score
@@ -100,7 +100,7 @@ onBeforeUnmount(() => clearTimeout(feedbackTimer));
       </p>
     </header>
 
-    <ol class="mt-6 flex flex-col gap-1" aria-label="Rounds">
+    <ol class="rounds mt-6 min-h-32 flex flex-1 flex-col gap-1 overflow-y-auto" aria-label="Rounds">
       <li v-for="round in rounds" :key="round.country.code">
         <GGameFinishedRoundRow
           :country="round.country"
@@ -138,6 +138,11 @@ onBeforeUnmount(() => clearTimeout(feedbackTimer));
 </template>
 
 <style scoped>
+.rounds {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-bg-muted) transparent;
+}
+
 .new-best {
   padding: 2px 10px;
   font-size: 0.9375rem;

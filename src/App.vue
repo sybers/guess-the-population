@@ -46,7 +46,7 @@ useHead({
       <GGlobe class="absolute inset-0" :focus="stage" :flag-anchor="flagAnchor" />
     </ClientOnly>
 
-    <div class="shell">
+    <div class="shell" :class="{ 'is-finished': game.state === 'finished' }">
       <div ref="stage" class="stage" />
 
       <ClientOnly>
@@ -88,6 +88,21 @@ useHead({
   justify-content: flex-end;
   min-height: 0;
   padding: 0 16px 16px;
+}
+
+.shell.is-finished .stage {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+}
+
+.shell.is-finished .panel-column {
+  flex: 0 0 auto;
+}
+
+.shell.is-finished .panel {
+  height: 80dvh;
+  max-height: 100%;
 }
 
 .footer {
