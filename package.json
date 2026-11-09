@@ -20,7 +20,8 @@
     "test": "vitest",
     "test:unit": "vitest",
     "typecheck": "vue-tsc --noEmit",
-    "prepare:countries": "node scripts/prepare-countries.js"
+    "prepare:countries": "node scripts/prepare-countries.js",
+    "data:fetch": "node scripts/fetch-sources.ts"
   },
   "dependencies": {
     "@unocss/reset": "^66.6.7",

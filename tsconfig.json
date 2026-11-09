@@ -14,6 +14,7 @@
       "vitest",
       "vite/client"
     ],
+    "allowImportingTsExtensions": true,
     "allowJs": false,
     "strict": true,
     "strictNullChecks": true,
@@ -25,6 +26,6 @@
     "skipLibCheck": true,
     "ignoreDeprecations": ""
   },
-  "include": ["src/**/*", "vite.config.ts", "unocss.config.ts"],
+  "include": ["src/**/*", "scripts/**/*", "vite.config.ts", "unocss.config.ts"],
   "exclude": ["dist", "node_modules"]
 }
