@@ -29,10 +29,25 @@ const stage = ref<HTMLElement | null>(null);
 const panel = ref<InstanceType<typeof GPanel> | null>(null);
 const flagAnchor = computed(() => game.state === 'playing' ? (panel.value?.$el as HTMLElement | undefined) ?? null : null);
 
+const SITE_URL = 'https://guess-the-population.vercel.app/';
+const TITLE = 'Guess the population';
+const DESCRIPTION = 'Can you guess the population of all the countries in the world? 😏';
+const OG_IMAGE = `${SITE_URL}og-image.jpg`;
+
 useHead({
-  title: 'Guess the population',
+  title: TITLE,
   meta: [
-    { name: 'description', content: 'Can you guess the population of all the countries in the world? 😏' },
+    { name: 'description', content: DESCRIPTION },
+    { property: 'og:type', content: 'website' },
+    { property: 'og:url', content: SITE_URL },
+    { property: 'og:title', content: TITLE },
+    { property: 'og:description', content: DESCRIPTION },
+    { property: 'og:image', content: OG_IMAGE },
+    { property: 'og:image:width', content: '1200' },
+    { property: 'og:image:height', content: '630' },
+    { property: 'og:image:alt', content: 'Guess the population: a yellow question-mark flag planted in the Atlantic on a 3D globe, next to a population ruler waiting for your guess.' },
+    { name: 'twitter:card', content: 'summary_large_image' },
+    { name: 'twitter:image', content: OG_IMAGE },
     {
       name: 'theme-color',
       content: '#220d47',
